@@ -10,8 +10,7 @@ Interactive simulators and tools in Arabic, collected in one gallery.
 - [Piston, animated](https://hassansadiq44-coder.github.io/interactive-lab/piston/): حركة البستم. رسم متحرك يوضح الأشواط الأربعة خطوة خطوة.
 - [Automatic gearbox](https://hassansadiq44-coder.github.io/interactive-lab/automatic-gearbox/): الگير الأوتوماتيكي. شلون ينتقل العزم وتتبدل السرعات داخل الگير.
 - [Self-priming water pump](https://hassansadiq44-coder.github.io/interactive-lab/water-pump/): ماطور الماي. شلون يسحب الماطور الماي ويرفع ضغطه.
-- [Cinematic house](https://hassansadiq44-coder.github.io/interactive-lab/house-cinematic/): البيت السينمائي. بيت 7.5 × 20 متر، من الشروق لليل، ويا تصميم مقترح.
-- [Walk-through house model](https://hassansadiq44-coder.github.io/interactive-lab/house-model/): مجسم البيت. مجسم ومخطط تتمشى بيه غرفة غرفة.
+- [Cinematic house](https://hassansadiq44-coder.github.io/interactive-lab/house-cinematic/): البيت السينمائي. بيت 7.5 × 20 متر: الواجهة من الشروق لليل، وجولة بداخله، ومقطع بقياسات الغرف، ويا تصميم مقترح.
 
 ## علوم وتقنية | Science and technology
 
