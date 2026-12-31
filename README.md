@@ -45,6 +45,7 @@ Interactive simulators and tools in Arabic, collected in one gallery.
 
 ## تنزيل لأندرويد | Android APK downloads
 
+- [Mada](https://hassansadiq44-coder.github.io/interactive-lab/apk/mada-brain.apk): مَدى
 - [Daftari](https://hassansadiq44-coder.github.io/interactive-lab/apk/daftari.apk): دفتري
 - [Family adventures](https://hassansadiq44-coder.github.io/interactive-lab/apk/family-adventures.apk): مغامرات العائلة الكريمة
 - [Roaa and Kazim](https://hassansadiq44-coder.github.io/interactive-lab/apk/roaa-kazim.apk): مغامرات رؤى وكاظم
