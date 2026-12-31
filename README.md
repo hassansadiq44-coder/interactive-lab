@@ -38,6 +38,7 @@ Interactive simulators and tools in Arabic, collected in one gallery.
 - [Domino trainer](https://hassansadiq44-coder.github.io/domino-trainer/): مدرّب الدومينو الرباعي. العب، اقرأ كل نزلة، وتعلّم تحسبها.
 - [Second Brain, a personal workspace](https://hassansadiq44-coder.github.io/interactive-lab/second-brain/): عقلي الثاني. 33 قسم بتطبيق واحد: مهام ومصاريف وتعليم وأدوات هندسية وخزنة مشفّرة.
 - [Daftari, sixth-grade study app](https://hassansadiq44-coder.github.io/interactive-lab/daftari/): دفتري. 302 درس وأسئلة وزارية تفاعلية للمنهج العراقي.
+- [Arabic grammar workbook, grade 7](https://hassansadiq44-coder.github.io/interactive-lab/arabic-grade7/): ملزمة العربية للأول المتوسط. 23 درس و202 سؤال وجواب واختبارات.
 - [School timetable builder](https://hassansadiq44-coder.github.io/interactive-lab/school-timetable/): جدول المدرسة. يوزع حصص المدرسين والشعب ويقترح جداول، ويشتغل بلا إنترنت.
 - [Pasted-text cleaner](https://hassansadiq44-coder.github.io/interactive-lab/text-cleaner/): منظف النص المنسوخ. يشيل الرموز والمسافات المخفية من النص.
 - [Domino score](https://hassansadiq44-coder.github.io/interactive-lab/domino-score/): دومينو سكور. دفتر نتائج للدومينو، يجمع نقاط الفريقين جولة بجولة.
