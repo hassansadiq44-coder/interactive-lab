@@ -30,6 +30,7 @@ Interactive simulators and tools in Arabic, collected in one gallery.
 
 ## ألعاب وأدوات | Games and tools
 
+- [Yalla Humam, a game for my son](https://hassansadiq44-coder.github.io/interactive-lab/yalla-humam/): يلا هُمام. أربع ألعاب للأطفال بصوت عراقي، سويتها لابني.
 - [Domino trainer](https://hassansadiq44-coder.github.io/domino-trainer/): مدرّب الدومينو الرباعي. العب، اقرأ كل نزلة، وتعلّم تحسبها.
 - [School timetable builder](https://hassansadiq44-coder.github.io/interactive-lab/school-timetable/): جدول المدرسة. يوزع حصص المدرسين والشعب ويقترح جداول، ويشتغل بلا إنترنت.
 - [Pasted-text cleaner](https://hassansadiq44-coder.github.io/interactive-lab/text-cleaner/): منظف النص المنسوخ. يشيل الرموز والمسافات المخفية من النص.
