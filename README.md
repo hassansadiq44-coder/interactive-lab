@@ -29,6 +29,7 @@ Interactive simulators and tools in Arabic, collected in one gallery.
 ## ألعاب وأدوات | Games and tools
 
 - [Domino trainer](https://hassansadiq44-coder.github.io/domino-trainer/): مدرّب الدومينو الرباعي. العب، اقرأ كل نزلة، وتعلّم تحسبها.
+- [School timetable builder](https://hassansadiq44-coder.github.io/interactive-lab/school-timetable/): جدول المدرسة. يوزع حصص المدرسين والشعب ويقترح جداول، ويشتغل بلا إنترنت.
 - [Pasted-text cleaner](https://hassansadiq44-coder.github.io/interactive-lab/text-cleaner/): منظف النص المنسوخ. يشيل الرموز والمسافات المخفية من النص.
 - [Domino score](https://hassansadiq44-coder.github.io/interactive-lab/domino-score/): دومينو سكور. دفتر نتائج للدومينو، يجمع نقاط الفريقين جولة بجولة.
 - [Session Keeper](https://hassansadiq44-coder.github.io/interactive-lab/session-keeper/): حارس الجلسة. إضافة كروم تحافظ على تسجيل دخولك بالمواقع.
