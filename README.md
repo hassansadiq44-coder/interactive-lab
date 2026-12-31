@@ -17,7 +17,9 @@ Interactive simulators and tools in Arabic, collected in one gallery.
 - [Astronomy guide](https://hassansadiq44-coder.github.io/astronomy-guide/): الدليل الفلكي التفاعلي. دليل ثلاثي الأبعاد من القمر للنسبية.
 - [Cinematic Earth and Moon](https://hassansadiq44-coder.github.io/interactive-lab/astronomy-cinematic/): الأرض والقمر، بشكل سينمائي. تجربة واقعية للأرض والقمر بصور ناسا.
 - [Day, night and seasons](https://hassansadiq44-coder.github.io/interactive-lab/solar-system-seasons/): الليل والنهار والفصول. اختار دولة وشوف ليش تتغير الفصول.
-- [Inside a 2 nm chip](https://hassansadiq44-coder.github.io/interactive-lab/inside-a-chip/): داخل معالج 2 نانومتر. رحلة بالمقاييس من المتر إلى الذرة.
+- [Nano Lab, inside a 2 nm chip](https://hassansadiq44-coder.github.io/interactive-lab/inside-a-chip/): مختبر النانو. رحلة من المتر إلى الذرة، ومجسم ترانزستور واختبار.
+- [Evolution lab](https://hassansadiq44-coder.github.io/interactive-lab/evolution-lab/): رحلة التطوّر. 12 فصلاً تفاعلياً بالتاريخ الطبيعي، ويا المصادر العلمية.
+- [Madar, Arabic language encyclopedia](https://hassansadiq44-coder.github.io/interactive-lab/madar-arabic/): مَدار العربية. 84 درساً بالنحو والبلاغة والشعر، ويا 135 تدريباً.
 - [Math reference](https://hassansadiq44-coder.github.io/math-reference/): مرجع الرياضيات التفاعلي. من المتوسط إلى لابلاس، ويا مختبرات تغيّر قيمها.
 
 ## من الصخرة إلى الذكاء | From rock to AI, in three parts
