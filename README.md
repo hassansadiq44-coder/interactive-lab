@@ -31,6 +31,8 @@ Interactive simulators and tools in Arabic, collected in one gallery.
 
 ## ألعاب وأدوات | Games and tools
 
+- [Family adventures, an action game](https://hassansadiq44-coder.github.io/interactive-lab/family-adventures/): مغامرات العائلة الكريمة. لعبة قتال وحوش أبطالها عائلتي، والأب يجي ينقذهم.
+- [Roaa and Kazim, a maths and school adventure](https://hassansadiq44-coder.github.io/interactive-lab/roaa-kazim/): مغامرات رؤى وكاظم. رحلة بالعراق ويا حساب ذهني ومنهج مدرسي.
 - [Yalla Humam, a game for my son](https://hassansadiq44-coder.github.io/interactive-lab/yalla-humam/): يلا هُمام. أربع ألعاب للأطفال بصوت عراقي، سويتها لابني.
 - [Domino trainer](https://hassansadiq44-coder.github.io/domino-trainer/): مدرّب الدومينو الرباعي. العب، اقرأ كل نزلة، وتعلّم تحسبها.
 - [Second Brain, a personal workspace](https://hassansadiq44-coder.github.io/interactive-lab/second-brain/): عقلي الثاني. 33 قسم بتطبيق واحد: مهام ومصاريف وتعليم وأدوات هندسية وخزنة مشفّرة.
