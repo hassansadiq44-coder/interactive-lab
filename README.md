@@ -7,6 +7,7 @@ Interactive simulators and tools in Arabic, collected in one gallery.
 ## محاكيات ثلاثية الأبعاد | 3D simulators
 
 - [Four-cylinder engine](https://hassansadiq44-coder.github.io/interactive-lab/four-cylinder-engine/): محرك 4 سلندر. شوف المحرك من الداخل: الأشواط الأربعة والقطع بأسمائها.
+- [Piston, animated](https://hassansadiq44-coder.github.io/interactive-lab/piston/): حركة البستم. رسم متحرك يوضح الأشواط الأربعة خطوة خطوة.
 - [Automatic gearbox](https://hassansadiq44-coder.github.io/interactive-lab/automatic-gearbox/): الگير الأوتوماتيكي. شلون ينتقل العزم وتتبدل السرعات داخل الگير.
 - [Self-priming water pump](https://hassansadiq44-coder.github.io/interactive-lab/water-pump/): ماطور الماي. شلون يسحب الماطور الماي ويرفع ضغطه.
 - [Cinematic house](https://hassansadiq44-coder.github.io/interactive-lab/house-cinematic/): البيت السينمائي. بيت 7.5 × 20 متر، من الشروق لليل، ويا تصميم مقترح.
@@ -19,7 +20,7 @@ Interactive simulators and tools in Arabic, collected in one gallery.
 - [Day, night and seasons](https://hassansadiq44-coder.github.io/interactive-lab/solar-system-seasons/): الليل والنهار والفصول. اختار دولة وشوف ليش تتغير الفصول.
 - [Nano Lab, inside a 2 nm chip](https://hassansadiq44-coder.github.io/interactive-lab/inside-a-chip/): مختبر النانو. رحلة من المتر إلى الذرة، ومجسم ترانزستور واختبار.
 - [Evolution lab](https://hassansadiq44-coder.github.io/interactive-lab/evolution-lab/): رحلة التطوّر. 12 فصلاً تفاعلياً بالتاريخ الطبيعي، ويا المصادر العلمية.
-- [Madar, Arabic language encyclopedia](https://hassansadiq44-coder.github.io/interactive-lab/madar-arabic/): مَدار العربية. 84 درساً بالنحو والبلاغة والشعر، ويا 135 تدريباً.
+- [Madar, Arabic language encyclopedia](https://hassansadiq44-coder.github.io/interactive-lab/madar-arabic/): مَدار العربية. 96 درساً بالنحو والبلاغة والشعر، ويا تدريبات تفاعلية.
 - [Math reference](https://hassansadiq44-coder.github.io/math-reference/): مرجع الرياضيات التفاعلي. من المتوسط إلى لابلاس، ويا مختبرات تغيّر قيمها.
 
 ## من الصخرة إلى الذكاء | From rock to AI, in three parts
