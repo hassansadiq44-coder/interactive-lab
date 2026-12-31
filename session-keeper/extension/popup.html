@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="ui.css">
+<style>
+  body { width: 330px; padding: 12px; }
+  header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  header img { width: 24px; height: 24px; }
+  header h1 { font-size: 15px; margin: 0; flex: 1; }
+  .big { font-size: 38px; font-weight: 700; text-align: center; letter-spacing: 1px; font-variant-numeric: tabular-nums; direction: ltr; }
+  .center { text-align: center; }
+  .stack > * + * { margin-top: 10px; }
+  .pause { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .pause button { padding: 6px 4px; font-size: 12.5px; }
+  .note { background: var(--orange-soft); color: var(--orange); border-radius: 8px; padding: 7px 9px; font-size: 12.5px; }
+  .note.red { background: var(--red-soft); color: var(--red); }
+  a { color: var(--blue); text-decoration: none; }
+  .host { direction: ltr; text-align: center; font-weight: 600; word-break: break-all; }
+</style>
+</head>
+<body>
+  <header>
+    <img src="icons/icon32.png" alt="">
+    <h1>حارس الجلسة</h1>
+    <a href="#" id="openOptions">الإعدادات</a>
+  </header>
+
+  <div id="view" class="stack"></div>
+
+  <div class="card stack" style="margin-top:10px">
+    <div class="row" style="justify-content:space-between">
+      <strong style="flex:0 0 auto">إيقاف مؤقت لكل المواقع</strong>
+      <span id="pauseState" class="muted" style="text-align:left"></span>
+    </div>
+    <div class="pause" id="pauseBtns">
+      <button data-min="15">١٥ دقيقة</button>
+      <button data-min="60">ساعة</button>
+      <button data-min="240">٤ ساعات</button>
+      <button data-min="-1">لحد ما أرجّعه</button>
+    </div>
+    <button id="resumeAll" class="primary" hidden>استئناف التشغيل</button>
+  </div>
+
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

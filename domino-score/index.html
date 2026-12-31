@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0F3D2E">
+<title>دومينو سكور</title>
+<style>
+:root{
+  --felt:#0F3D2E; --felt2:#0B3226; --ink:#F4EFE3; --mute:#B9CFC4; --line:rgba(244,239,227,.12);
+  --card:rgba(255,255,255,.05); --us:#E0B252; --them:#9CCBFF; --warn:#F0A45A; --ok:#7FE0A8; --dark:#10251C;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--felt);color:var(--ink);
+  font-family:"Cairo","Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;overscroll-behavior:none}
+button,input{font-family:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 18px);gap:12px;overflow:hidden;max-width:560px;margin:0 auto}
+.screen.on{display:flex}
+.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.grow{flex:1 1 auto;min-height:0}
+.h1{font-size:22px;font-weight:800;line-height:1.3}
+.h2{font-size:18px;font-weight:800}
+.sub{font-size:13px;color:var(--mute)}
+.pill{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(224,178,82,.16);color:var(--us);white-space:nowrap}
+.icon-btn{width:44px;height:44px;flex:0 0 44px;border-radius:14px;border:1px solid rgba(244,239,227,.18);background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center}
+.btn{height:56px;border-radius:16px;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px}
+.btn.primary{background:var(--us);color:var(--dark)}
+.btn.outline{border:1.5px solid var(--us);color:var(--us)}
+.btn.ghost{border:1.5px solid rgba(244,239,227,.22)}
+.btn:disabled{opacity:.4}
+.btn.big{height:60px;font-size:18px;border-radius:18px}
+svg{flex:0 0 auto}
+/* notebook */
+.book{border-radius:22px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;padding:4px 14px 0}
+.bk-row{display:grid;grid-template-columns:40px 1fr 1fr;column-gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(244,239,227,.09)}
+.bk-head{border-bottom:2px solid var(--us);padding:8px 0}
+.bk-head div{font-size:18px;font-weight:800;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-n{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:2px}
+.bk-c{text-align:center;display:flex;flex-direction:column}
+.bk-v{font-size:22px;font-weight:700;line-height:1.3}
+.bk-r{font-size:11px;color:var(--mute);min-height:14px}
+.dim{color:rgba(244,239,227,.3)}
+.empty{padding:40px 10px;text-align:center;color:var(--mute);font-size:14px;line-height:1.9}
+.totals{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tot{border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1.5px solid rgba(244,239,227,.14)}
+.tot.lead{border-color:var(--us);background:rgba(224,178,82,.12)}
+.tot .n{font-size:44px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:99px;background:rgba(244,239,227,.12);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+/* segmented */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,.06);border-radius:16px;padding:4px}
+.seg button{height:46px;border-radius:12px;font-size:16px;font-weight:800}
+.seg button.on{background:var(--us);color:var(--dark)}
+.seg button.on.them{background:var(--them)}
+.label{font-size:13px;font-weight:700;color:var(--mute);margin-bottom:6px}
+/* keypad */
+.display{border-radius:22px;background:var(--card);border:1px solid var(--line);padding:12px 0;text-align:center}
+.display .num{font-size:72px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.keys button{border-radius:18px;background:rgba(255,255,255,.07);font-size:28px;font-weight:700;min-height:56px}
+.keys button:active{background:rgba(255,255,255,.16)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:40px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(244,239,227,.22);font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
+.chip.on{border-color:var(--us);background:rgba(224,178,82,.22)}
+/* tiles */
+.tile{background:#F6F1E6;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:space-around;box-shadow:0 2px 0 #C9BFA9}
+.half{display:grid;grid-template-columns:repeat(3,1fr)}
+.half i{border-radius:50%}
+.half i.on{background:#161616}
+.tdiv{background:#B9AE97}
+.grid28{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.tbtn{padding:4px 0;border-radius:10px;border:2px solid rgba(244,239,227,.1);display:flex;justify-content:center}
+.tbtn .tile{opacity:.5}
+.tbtn.sel{border-color:var(--us);background:rgba(224,178,82,.22)}
+.tbtn.sel .tile{opacity:1}
+.tbtn.unsure{border-color:var(--warn);background:rgba(240,164,90,.25)}
+.sumcard{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:20px;background:rgba(224,178,82,.12);border:1.5px solid var(--us)}
+.sumcard .n{font-size:50px;font-weight:800;color:var(--us);line-height:1}
+.note{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-radius:16px;font-size:13px;line-height:1.7}
+.note.warn{background:rgba(240,164,90,.14);border:1px solid var(--warn)}
+.note.info{background:rgba(255,255,255,.05);border:1px solid var(--line)}
+/* camera */
+.shot{position:relative;border-radius:22px;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center}
+.shot canvas{max-width:100%;max-height:100%;display:block}
+.spinner{width:44px;height:44px;border-radius:50%;border:4px solid rgba(244,239,227,.2);border-top-color:var(--us);animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.camhint{flex-direction:column;justify-content:center;align-items:center;gap:14px;text-align:center;padding:24px;border:2px dashed rgba(244,239,227,.3);border-radius:22px}
+/* win */
+.trophy{width:96px;height:96px;border-radius:50%;background:rgba(224,178,82,.16);display:flex;align-items:center;justify-content:center;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.chart{display:flex;align-items:flex-end;gap:6px;height:96px}
+.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%;font-size:11px;font-weight:700}
+.chart i{display:block;width:100%;border-radius:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{padding:10px;border-radius:16px;background:var(--card);text-align:center}
+.stats b{display:block;font-size:22px}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+/* settings + sheet */
+.field{display:flex;flex-direction:column;gap:6px}
+.field input{height:50px;border-radius:14px;border:1.5px solid rgba(244,239,227,.2);background:rgba(255,255,255,.05);padding:0 14px;font-size:17px;font-weight:700}
+.switch{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 4px;font-size:16px;font-weight:700}
+.sw{width:52px;height:30px;border-radius:99px;background:rgba(244,239,227,.2);position:relative}
+.sw::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--us)}
+.sw.on::after{right:25px}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.sheet-bg.on{display:flex}
+.sheet{width:100%;max-width:560px;background:#123F31;border-radius:24px 24px 0 0;padding:20px 16px calc(env(safe-area-inset-bottom) + 18px);display:flex;flex-direction:column;gap:10px}
+.danger{color:#FF9C8F;border-color:rgba(255,156,143,.5)!important}
+.toast{position:fixed;top:calc(env(safe-area-inset-top) + 70px);left:50%;transform:translateX(-50%);background:#000c;padding:10px 18px;border-radius:14px;font-size:14px;z-index:60;display:none}
+</style>
+</head>
+<body>
+
+<!-- ================= HOME (notebook) ================= -->
+<section class="screen" id="s-home">
+  <div class="row between">
+    <div>
+      <div class="h1">دفتر النتائج</div>
+      <div class="sub" id="home-sub"></div>
+    </div>
+    <div class="row" style="gap:8px">
+      <div class="pill" id="home-target"></div>
+      <button class="icon-btn" aria-label="الإعدادات" onclick="go('settings')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="book grow">
+    <div class="bk-row bk-head">
+      <div style="font-size:13px;color:var(--mute);text-align:right">#</div>
+      <div style="color:var(--us)" id="hd-0"></div>
+      <div style="color:var(--them)" id="hd-1"></div>
+    </div>
+    <div class="scroll grow" id="book-body"></div>
+  </div>
+
+  <div class="totals">
+    <div class="tot" id="tot-0"></div>
+    <div class="tot" id="tot-1"></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 56px;gap:8px">
+    <button class="btn primary" onclick="openManual()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+      تسجيل يدوي
+    </button>
+    <button class="btn outline" onclick="openCamera()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg>
+      صوّر الأحجار
+    </button>
+    <button class="btn ghost" aria-label="تراجع عن آخر جولة" onclick="undoLast()" id="undo-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- ================= MANUAL ================= -->
+<section class="screen" id="s-manual">
+  <div class="row">
+    <button class="icon-btn" aria-label="رجوع" onclick="history.back()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    <div><div class="h2" id="man-title"></div><div class="sub">اكتب النقاط مثل ما تكتبها بالدفتر</div></div>
+  </div>
+  <div class="seg" id="man-seg"></div>
+  <div class="display">
+    <div class="num" id="man-num">0</div>
+    <div class="sub" id="man-proj"></div>
+  </div>
+  <div class="chips">
+    <button class="chip" id="man-block" onclick="M.block=!M.block;renderManual()">قفلة</button>
+    <button class="chip" onclick="openCamera(true)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg>
+      صوّر بدل الكتابة
+    </button>
+    <button class="chip" onclick="openReview([],[],true)">اختيار من الأحجار</button>
+  </div>
+  <div class="keys grow" id="keys" dir="ltr"></div>
+  <button class="btn primary big" id="man-ok" onclick="submitManual()"></button>
+</section>
+
+<!-- ================= CAMERA ================= -->
+<section class="screen" id="s-camera">
+  <div class="row">
+    <button class="icon-btn" aria-label="رجوع" onclick="history.back()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    <div><div class="h2">صوّر أحجار الخاسرين</div><div class="sub">افرش الأحجار مكشوفة ومتباعدة، وصوّر من الأعلى</div></div>
+  </div>
+  <div class="shot grow" id="cam-shot"></div>
+  <div id="cam-note"></div>
+  <div class="row between" id="cam-sum" style="padding:0 4px"></div>
+  <div style="display:grid;grid-template-columns:1fr 2fr;gap:10px">
+    <button class="btn ghost" onclick="pickPhoto()" id="cam-retake">صوّر</button>
+    <button class="btn primary" id="cam-next" onclick="camToReview()" disabled>متابعة للمراجعة</button>
+  </div>
+  <input type="file" accept="image/*" capture="environment" id="cam-input" hidden>
+  <input type="file" accept="image/*" id="gal-input" hidden>
+</section>
+
+<!-- ================= REVIEW ================= -->
+<section class="screen" id="s-review">
+  <div class="row">
+    <button class="icon-btn" aria-label="رجوع" onclick="history.back()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    <div><div class="h2">راجع الأحجار</div><div class="sub">اضغط أي حجر لإضافته أو حذفه</div></div>
+  </div>
+  <div class="scroll grow" style="display:flex;flex-direction:column;gap:14px">
+    <div class="sumcard">
+      <div><div class="sub" id="rv-count"></div><div class="sub" id="rv-proj"></div></div>
+      <div class="n" id="rv-total">0</div>
+    </div>
+    <div id="rv-warn"></div>
+    <div><div class="label">تُضاف النقاط إلى</div><div class="seg" id="rv-seg"></div></div>
+    <div><div class="label">نوع نهاية الجولة</div>
+      <div class="seg" id="rv-kind">
+        <button data-k="win" onclick="R.kind='win';renderReview()">نزول</button>
+        <button data-k="block" onclick="R.kind='block';renderReview()">قفلة</button>
+      </div>
+    </div>
+    <div class="row between"><div class="h2" style="font-size:15px">الأحجار الـ28</div>
+      <button style="color:var(--us);font-weight:700;font-size:13px;min-height:44px" onclick="R.sel={};R.unsure={};renderReview()">مسح الكل</button></div>
+    <div class="grid28" id="rv-grid"></div>
+  </div>
+  <button class="btn primary big" id="rv-ok" onclick="submitReview()"></button>
+</section>
+
+<!-- ================= WIN ================= -->
+<section class="screen" id="s-win">
+  <div class="scroll grow" style="display:flex;flex-direction:column;gap:18px;padding-top:20px">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+      <div class="trophy"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#E0B252" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3"/><path d="M7 5H4v2a3 3 0 0 0 3 3"/></svg></div>
+      <div style="font-size:32px;font-weight:800" id="win-title"></div>
+      <div class="sub" id="win-sub"></div>
+    </div>
+    <div class="totals" id="win-tot"></div>
+    <div style="padding:14px;border-radius:20px;background:var(--card);display:flex;flex-direction:column;gap:10px">
+      <div style="font-weight:700;font-size:14px">مسار اللعبة</div>
+      <div class="chart" id="win-chart"></div>
+    </div>
+    <div class="stats" id="win-stats"></div>
+  </div>
+  <button class="btn primary big" onclick="newGame()">لعبة جديدة</button>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <button class="btn ghost" onclick="shareResult()">مشاركة النتيجة</button>
+    <button class="btn ghost" onclick="undoWin()">تراجع عن آخر جولة</button>
+  </div>
+</section>
+
+<!-- ================= SETTINGS ================= -->
+<section class="screen" id="s-settings">
+  <div class="row">
+    <button class="icon-btn" aria-label="رجوع" onclick="history.back()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    <div class="h2">الإعدادات</div>
+  </div>
+  <div class="scroll grow" style="display:flex;flex-direction:column;gap:16px">
+    <div class="field"><label class="label" for="set-n0">اسم الفريق الأول</label><input id="set-n0" maxlength="14"></div>
+    <div class="field"><label class="label" for="set-n1">اسم الفريق الثاني</label><input id="set-n1" maxlength="14"></div>
+    <div class="field"><label class="label" for="set-tg">النقاط المطلوبة للفوز</label><input id="set-tg" type="number" inputmode="numeric" min="20" max="999"></div>
+    <button class="switch" onclick="S.sound=!S.sound;save();renderSettings()"><span>صوت التصفيق للفائز</span><span class="sw" id="set-sound"></span></button>
+    <button class="btn ghost" onclick="applause()">جرّب صوت التصفيق</button>
+    <div class="note info" id="set-tally"></div>
+    <button class="btn ghost" onclick="askConfirm('تصفير عدّاد الألعاب؟', ()=>{S.tally=[0,0];save();renderSettings();toast('تم التصفير')})">تصفير عدّاد الألعاب</button>
+    <button class="btn ghost danger" onclick="askConfirm('مسح اللعبة الحالية وكل الجولات؟', ()=>{S.rounds=[];S.finished=null;save();toast('تم المسح');go('home',true)})">مسح اللعبة الحالية</button>
+    <div class="sub" style="text-align:center;padding:10px">دومينو سكور · يعمل بدون إنترنت</div>
+  </div>
+</section>
+
+<div class="sheet-bg" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="sheet" id="sheet-body"></div></div>
+<div class="toast" id="toast"></div>
+<div class="confetti" id="confetti"></div>
+
+<script>
+// Domino pip detector — pure JS, no dependencies. Input: grayscale Uint8Array (W*H).
+// Output: { tiles:[{a,b,cx,cy,ux,uy,len,wid,unsure,pips:[{x,y}]}], warnings:[] }
+function dsDetect(gray, W, H) {
+  const N = W * H;
+  // ---- adaptive threshold: brighter than the local mean by a contrast margin
+  const hist = new Uint32Array(256);
+  for (let i = 0; i < N; i++) hist[gray[i]]++;
+  const pct = (p) => { let c = 0; const lim = N * p; for (let t = 0; t < 256; t++) { c += hist[t]; if (c >= lim) return t; } return 255; };
+  const p50 = pct(0.5), p995 = pct(0.995);
+  const margin = Math.max(12, 0.28 * (p995 - p50));
+  const integ = new Float64Array((W + 1) * (H + 1));
+  for (let y = 0; y < H; y++) {
+    let row = 0;
+    for (let x = 0; x < W; x++) { row += gray[y * W + x]; integ[(y + 1) * (W + 1) + x + 1] = integ[y * (W + 1) + x + 1] + row; }
+  }
+  const R = Math.max(8, Math.round(Math.max(W, H) / 10));
+  const bright = new Uint8Array(N);
+  let nb = 0;
+  for (let y = 0; y < H; y++) {
+    const y0 = Math.max(0, y - R), y1 = Math.min(H, y + R + 1);
+    for (let x = 0; x < W; x++) {
+      const x0 = Math.max(0, x - R), x1 = Math.min(W, x + R + 1);
+      const sm = integ[y1 * (W + 1) + x1] - integ[y0 * (W + 1) + x1] - integ[y1 * (W + 1) + x0] + integ[y0 * (W + 1) + x0];
+      const mean = sm / ((x1 - x0) * (y1 - y0));
+      if (gray[y * W + x] > mean + margin) { bright[y * W + x] = 1; nb++; }
+    }
+  }
+  const warnings = [];
+  if (nb / N > 0.6) warnings.push('light_table');
+
+  // ---- connected components (4-conn) for a given value in mask
+  function label(val) {
+    const lab = new Int32Array(N).fill(-1);
+    const comps = [];
+    const stack = new Int32Array(N);
+    for (let s = 0; s < N; s++) {
+      if (bright[s] !== val || lab[s] !== -1) continue;
+      const id = comps.length;
+      let sp = 0; stack[sp++] = s; lab[s] = id;
+      let area = 0, sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0;
+      let minx = W, miny = H, maxx = 0, maxy = 0;
+      while (sp) {
+        const p = stack[--sp];
+        const x = p % W, y = (p - x) / W;
+        area++; sx += x; sy += y; sxx += x * x; syy += y * y; sxy += x * y;
+        if (x < minx) minx = x; if (x > maxx) maxx = x; if (y < miny) miny = y; if (y > maxy) maxy = y;
+        if (x > 0) { const q = p - 1; if (bright[q] === val && lab[q] === -1) { lab[q] = id; stack[sp++] = q; } }
+        if (x < W - 1) { const q = p + 1; if (bright[q] === val && lab[q] === -1) { lab[q] = id; stack[sp++] = q; } }
+        if (y > 0) { const q = p - W; if (bright[q] === val && lab[q] === -1) { lab[q] = id; stack[sp++] = q; } }
+        if (y < H - 1) { const q = p + W; if (bright[q] === val && lab[q] === -1) { lab[q] = id; stack[sp++] = q; } }
+      }
+      const cx = sx / area, cy = sy / area;
+      const vxx = sxx / area - cx * cx, vyy = syy / area - cy * cy, vxy = sxy / area - cx * cy;
+      const tr = vxx + vyy, det = vxx * vyy - vxy * vxy;
+      const disc = Math.sqrt(Math.max(0, tr * tr / 4 - det));
+      const l1 = tr / 2 + disc, l2 = Math.max(1e-6, tr / 2 - disc);
+      let ux = vxy, uy = l1 - vxx;
+      if (Math.abs(ux) + Math.abs(uy) < 1e-9) { ux = vxx >= vyy ? 1 : 0; uy = vxx >= vyy ? 0 : 1; }
+      const un = Math.hypot(ux, uy); ux /= un; uy /= un;
+      comps.push({ area, cx, cy, ux, uy, len: Math.sqrt(12 * l1), wid: Math.sqrt(12 * l2), minx, miny, maxx, maxy });
+    }
+    return comps;
+  }
+
+  const brightComps = label(1);
+  const minArea = N * 0.0012, maxArea = N * 0.3;
+  const tiles = [], halves = [];
+  let oddBlobs = 0;
+  for (const c of brightComps) {
+    if (c.area < minArea || c.area > maxArea) continue;
+    const ratio = c.len / c.wid;
+    const fill = c.area / (c.len * c.wid);
+    if (fill < 0.6) { oddBlobs++; continue; }
+    if (ratio >= 1.6 && ratio <= 2.7) tiles.push({ cx: c.cx, cy: c.cy, ux: c.ux, uy: c.uy, len: c.len, wid: c.wid });
+    else if (ratio < 1.6) halves.push(c);
+    else oddBlobs++;
+  }
+  // pair halves split by a full-width divider line
+  const used = new Array(halves.length).fill(false);
+  for (let i = 0; i < halves.length; i++) {
+    if (used[i]) continue;
+    let bj = -1, bd = Infinity;
+    const a = halves[i], sa = Math.sqrt(a.area);
+    for (let j = 0; j < halves.length; j++) {
+      if (j === i || used[j]) continue;
+      const b = halves[j], sb = Math.sqrt(b.area);
+      if (Math.max(sa, sb) / Math.min(sa, sb) > 1.35) continue;
+      const d = Math.hypot(a.cx - b.cx, a.cy - b.cy), side = (a.len + b.len) / 2;
+      const sc = Math.abs(d / side - 1.03);
+      if (d > 0.85 * side && d < 1.25 * side && sc < bd) { bd = sc; bj = j; }
+    }
+    if (bj >= 0) {
+      const b = halves[bj]; used[i] = used[bj] = true;
+      bd = Math.hypot(a.cx - b.cx, a.cy - b.cy);
+      const ux = (b.cx - a.cx) / bd, uy = (b.cy - a.cy) / bd, side = (a.len + b.len) / 2;
+      tiles.push({ cx: (a.cx + b.cx) / 2, cy: (a.cy + b.cy) / 2, ux, uy, len: bd + side, wid: side });
+    } else oddBlobs++;
+  }
+
+  // ---- dark holes (pips)
+  const darkComps = label(0);
+  const per = [];
+  const roundAreas = [];
+  for (const t of tiles) {
+    const w2 = t.wid * t.wid;
+    const blobs = [];
+    let strange = 0;
+    for (const d of darkComps) {
+      const dx = d.cx - t.cx, dy = d.cy - t.cy;
+      const s = dx * t.ux + dy * t.uy, q = -dx * t.uy + dy * t.ux;
+      if (Math.abs(s) > t.len / 2 * 0.95 || Math.abs(q) > t.wid / 2 * 0.92) continue;
+      if (d.area > w2 * 0.25) continue; // background / divider touching edges
+      const bw = d.maxx - d.minx + 1, bh = d.maxy - d.miny + 1;
+      const asp = Math.max(bw, bh) / Math.min(bw, bh), fill = d.area / (bw * bh);
+      const rel = d.area / w2;
+      if (rel < 0.003) continue; // speck
+      if (Math.abs(s) < 0.06 * t.len) continue; // centre spinner / divider
+      const elong = d.len / d.wid;
+      if (elong <= 1.6 && fill >= 0.45 && rel <= 0.07) { blobs.push({ s, d, k: 1 }); roundAreas.push(d.area); }
+      else if (elong <= 4.8 && rel <= 0.2) blobs.push({ s, d, k: 0 }); // probably touching pips
+      else if (rel > 0.006) strange++;
+    }
+    per.push({ t, blobs, strange });
+  }
+  roundAreas.sort((x, y) => x - y);
+  const out = [];
+  for (const { t, blobs, strange } of per) {
+    const single = roundAreas.length >= 3 ? roundAreas[roundAreas.length >> 1] : 0.027 * t.wid * t.wid;
+    const halfCnt = [0, 0], pips = [];
+    let unsure = strange > 0;
+    for (const bl of blobs) {
+      let n = 1;
+      if (bl.k === 0) {
+        const r = bl.d.area / single;
+        n = Math.round(r);
+        if (n < 1 || n > 3 || Math.abs(r - n) > 0.3) unsure = true;
+        n = Math.max(1, Math.min(3, n));
+      } else if (bl.d.area > single * 1.6 || bl.d.area < single * 0.5) unsure = true;
+      halfCnt[bl.s < 0 ? 0 : 1] += n;
+      pips.push({ x: bl.d.cx, y: bl.d.cy, n });
+    }
+    if (halfCnt[0] > 6) { halfCnt[0] = 6; unsure = true; }
+    if (halfCnt[1] > 6) { halfCnt[1] = 6; unsure = true; }
+    out.push({ a: Math.max(halfCnt[0], halfCnt[1]), b: Math.min(halfCnt[0], halfCnt[1]), cx: t.cx, cy: t.cy, ux: t.ux, uy: t.uy, len: t.len, wid: t.wid, unsure, pips });
+  }
+  // duplicates are impossible in a real set
+  const seen = {};
+  for (const t of out) { const k = t.a + '-' + t.b; if (seen[k]) { t.unsure = true; t.dup = true; } seen[k] = true; }
+  if (oddBlobs) warnings.push('odd_blobs:' + oddBlobs);
+  return { tiles: out, warnings };
+}
+
+
+</script>
+<script>
+// ---------------- state ----------------
+const KEY = 'domino151.v1';
+const DEF = { names: ['لنا', 'لهم'], target: 151, sound: true, tally: [0, 0], game: 1, rounds: [], finished: null, lastTeam: 0 };
+let S;
+try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = Object.assign({}, DEF); }
+S.names = S.names.slice(); S.tally = S.tally.slice(); S.rounds = S.rounds.slice();
+let flowActive = false;
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+const $ = (id) => document.getElementById(id);
+const COLORS = ['var(--us)', 'var(--them)'];
+const HEX = ['#E0B252', '#9CCBFF'];
+function totals(rounds) { const t = [0, 0]; for (const r of (rounds || S.rounds)) t[r.t] += r.p; return t; }
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+// ---------------- router ----------------
+const SCREENS = ['home', 'manual', 'camera', 'review', 'win', 'settings'];
+function show(name) {
+  for (const s of SCREENS) $('s-' + s).classList.toggle('on', s === name);
+  ({ home: renderHome, manual: renderManual, camera: () => {}, review: renderReview, win: renderWin, settings: renderSettings })[name]();
+}
+function go(name, replace) {
+  if (replace) history.replaceState({ s: name }, '', '#' + name); else history.pushState({ s: name }, '', '#' + name);
+  show(name);
+}
+window.addEventListener('popstate', () => {
+  let n = (location.hash || '#home').slice(1);
+  if (SCREENS.indexOf(n) < 0) n = 'home';
+  if (S.finished !== null && n !== 'win' && n !== 'settings') { history.pushState({ s: 'win' }, '', '#win'); n = 'win'; }
+  else if (!flowActive && (n === 'manual' || n === 'camera' || n === 'review')) { history.replaceState({ s: 'home' }, '', '#home'); n = 'home'; }
+  if (n === 'home') flowActive = false;
+  show(n);
+});
+
+// ---------------- tiles ----------------
+const PIPS = { 0: [], 1: [4], 2: [2, 6], 3: [2, 4, 6], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+function tileHTML(a, b, w) {
+  const d = Math.round(w * 0.18), gap = Math.max(1, Math.round(w * 0.06));
+  const half = (n) => '<div class="half" style="width:' + (d * 3 + gap * 2) + 'px;gap:' + gap + 'px">' +
+    [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => '<i style="width:' + d + 'px;height:' + d + 'px" class="' + (PIPS[n].indexOf(i) >= 0 ? 'on' : '') + '"></i>').join('') + '</div>';
+  return '<div class="tile" style="width:' + w + 'px;height:' + (w * 2) + 'px">' + half(a) + '<div class="tdiv" style="width:' + Math.round(w * 0.72) + 'px;height:1px"></div>' + half(b) + '</div>';
+}
+const ALL_TILES = []; for (let a = 0; a <= 6; a++) for (let b = a; b <= 6; b++) ALL_TILES.push([b, a]);
+
+// ---------------- home ----------------
+function renderHome() {
+  const t = totals();
+  $('home-sub').textContent = 'اللعبة ' + S.game + ' · الألعاب: ' + S.names[0] + ' ' + S.tally[0] + ' – ' + S.tally[1] + ' ' + S.names[1];
+  $('home-target').textContent = 'الهدف ' + S.target;
+  $('hd-0').textContent = S.names[0]; $('hd-1').textContent = S.names[1];
+  const body = $('book-body');
+  if (!S.rounds.length) {
+    body.innerHTML = '<div class="empty">ما اكو جولات بعد.<br>سجّل أول جولة يدوياً، أو صوّر أحجار الفريق الخاسر.</div>';
+  } else {
+    const run = [0, 0];
+    body.innerHTML = S.rounds.map((r, i) => {
+      run[r.t] += r.p;
+      const cam = r.s === 'camera' ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B9CFC4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="بالكاميرا"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg>' : '';
+      const cell = (k) => r.t === k
+        ? '<div class="bk-c"><div class="bk-v" style="color:' + COLORS[k] + '">' + r.p + '</div><div class="bk-r">' + run[k] + (r.k === 'block' ? ' · قفلة' : '') + '</div></div>'
+        : '<div class="bk-c"><div class="bk-v dim">—</div><div class="bk-r"></div></div>';
+      return '<button class="bk-row" style="width:100%;text-align:inherit" onclick="roundMenu(' + i + ')"><div class="bk-n">' + (i + 1) + cam + '</div>' + cell(0) + cell(1) + '</button>';
+    }).join('');
+    body.scrollTop = body.scrollHeight;
+  }
+  for (const k of [0, 1]) {
+    const lead = t[k] > t[1 - k];
+    const pct = Math.min(100, t[k] / S.target * 100);
+    $('tot-' + k).className = 'tot' + (lead ? ' lead' : '');
+    $('tot-' + k).innerHTML = '<div class="row between" style="align-items:baseline"><div style="font-size:14px;font-weight:700;color:' + COLORS[k] + ';overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(S.names[k]) + '</div><div class="n">' + t[k] + '</div></div>' +
+      '<div class="bar"><i style="width:' + pct + '%;background:' + COLORS[k] + '"></i></div><div class="sub" style="font-size:12px">باقي ' + Math.max(0, S.target - t[k]) + '</div>';
+  }
+  $('undo-btn').disabled = !S.rounds.length;
+}
+function roundMenu(i) {
+  const r = S.rounds[i];
+  openSheet('<div class="h2">الجولة ' + (i + 1) + '</div><div class="sub">' + esc(S.names[r.t]) + ' +' + r.p + (r.k === 'block' ? ' · قفلة' : '') + (r.s === 'camera' ? ' · بالكاميرا' : '') + '</div>' +
+    '<button class="btn ghost danger" onclick="S.rounds.splice(' + i + ',1);save();closeSheet();renderHome();toast(\'انحذفت الجولة\')">حذف هذه الجولة</button>' +
+    '<button class="btn ghost" onclick="closeSheet()">إلغاء</button>');
+}
+function undoLast() {
+  if (!S.rounds.length) return;
+  const r = S.rounds.pop(); save(); renderHome();
+  toast('انحذفت آخر جولة: ' + S.names[r.t] + ' ' + r.p);
+}
+
+// ---------------- adding a round ----------------
+function addRound(team, pts, kind, src, tiles) {
+  ensureAudio();
+  flowActive = false;
+  S.rounds.push({ t: team, p: pts, k: kind, s: src, tiles: tiles || null });
+  S.lastTeam = team;
+  const t = totals();
+  if (t[team] >= S.target) {
+    S.finished = team; S.tally[team]++; save();
+    history.replaceState({ s: 'win' }, '', '#win');
+    show('win');
+    celebrate();
+  } else {
+    save();
+    // drop back to the notebook, clearing entry screens from history
+    const back = history.state && history.state.depth ? history.state.depth : 1;
+    history.go(-back);
+    toast('انضافت ' + pts + ' إلى ' + S.names[team]);
+  }
+}
+
+// ---------------- manual ----------------
+let M = { team: 0, val: '', block: false };
+function openManual() { flowActive = true; M = { team: S.lastTeam || 0, val: '', block: false }; history.pushState({ s: 'manual', depth: 1 }, '', '#manual'); show('manual'); }
+function segHTML(cur, fn) {
+  const t = totals();
+  return [0, 1].map((k) => '<button class="' + (cur === k ? 'on' + (k ? ' them' : '') : '') + '" onclick="' + fn + '(' + k + ')">' + esc(S.names[k]) + ' · ' + t[k] + '</button>').join('');
+}
+function renderManual() {
+  $('man-title').textContent = 'تسجيل الجولة ' + (S.rounds.length + 1);
+  $('man-seg').innerHTML = segHTML(M.team, 'manTeam');
+  const n = parseInt(M.val || '0', 10), t = totals(), after = t[M.team] + n;
+  $('man-num').textContent = M.val || '0';
+  $('man-num').style.color = HEX[M.team];
+  $('man-proj').textContent = S.names[M.team] + ': ' + t[M.team] + ' ← ' + after + (after >= S.target ? ' · فوز باللعبة' : '');
+  $('man-block').classList.toggle('on', M.block);
+  const ok = $('man-ok'); ok.disabled = n <= 0;
+  ok.textContent = n > 0 ? 'سجّل ' + n + ' إلى ' + S.names[M.team] + (M.block ? ' (قفلة)' : '') : 'اكتب النقاط';
+  if (!$('keys').children.length) {
+    const ks = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', '⌫'];
+    $('keys').innerHTML = ks.map((k) => '<button aria-label="' + (k === 'C' ? 'مسح' : k === '⌫' ? 'حذف رقم' : k) + '" onclick="key(\'' + k + '\')">' + k + '</button>').join('');
+  }
+}
+function manTeam(k) { M.team = k; renderManual(); }
+function key(k) {
+  if (k === 'C') M.val = '';
+  else if (k === '⌫') M.val = M.val.slice(0, -1);
+  else if (M.val.length < 3) M.val = (M.val === '0' ? '' : M.val) + k;
+  renderManual();
+}
+function submitManual() {
+  const n = parseInt(M.val || '0', 10); if (n <= 0) return;
+  addRound(M.team, n, M.block ? 'block' : 'win', 'manual');
+}
+
+// ---------------- camera ----------------
+let CAM = null; // {tiles, ids, unsure}
+let camFromManual = false;
+function openCamera(fromManual) {
+  camFromManual = !!fromManual; flowActive = true;
+  CAM = null;
+  history.pushState({ s: 'camera', depth: fromManual ? 2 : 1 }, '', '#camera');
+  show('camera');
+  $('cam-shot').innerHTML = '<div class="camhint row" style="width:100%;height:100%"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#E0B252" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg>' +
+    '<div style="font-size:16px;font-weight:700">صوّر الأحجار من الأعلى</div><div class="sub" style="line-height:1.9">طاولة غامقة · إضاءة بدون لمعة · الأحجار مكشوفة وما لازكة ببعض</div>' +
+    '<div class="row"><button class="btn primary" onclick="pickPhoto()">فتح الكاميرا</button><button class="btn ghost" onclick="$(\'gal-input\').click()">من المعرض</button></div></div>';
+  $('cam-note').innerHTML = ''; $('cam-sum').innerHTML = ''; $('cam-next').disabled = true;
+  pickPhoto();
+}
+function pickPhoto() { const i = $('cam-input'); i.value = ''; i.click(); }
+$('cam-input').addEventListener('change', (e) => { if (e.target.files[0]) processPhoto(e.target.files[0]); });
+$('gal-input').addEventListener('change', (e) => { if (e.target.files[0]) processPhoto(e.target.files[0]); });
+
+function processPhoto(file) {
+  $('cam-shot').innerHTML = '<div class="spinner"></div>';
+  $('cam-note').innerHTML = ''; $('cam-sum').innerHTML = ''; $('cam-next').disabled = true;
+  $('cam-retake').textContent = 'إعادة التصوير';
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => setTimeout(() => { try { analyse(img); } catch (err) { camFail('صار خطأ أثناء التحليل. جرّب صورة ثانية.'); } URL.revokeObjectURL(url); }, 30);
+  img.onerror = () => camFail('ما كدرت أفتح الصورة.');
+  img.src = url;
+}
+function camFail(msg) {
+  $('cam-shot').innerHTML = '<div class="empty">' + msg + '</div>';
+}
+function analyse(img) {
+  const MAX = 1400;
+  const sc = Math.min(1, MAX / Math.max(img.naturalWidth, img.naturalHeight));
+  const W = Math.round(img.naturalWidth * sc), H = Math.round(img.naturalHeight * sc);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const cx = cv.getContext('2d', { willReadFrequently: true });
+  cx.drawImage(img, 0, 0, W, H);
+  const data = cx.getImageData(0, 0, W, H).data;
+  const g = new Uint8Array(W * H);
+  for (let i = 0, j = 0; i < g.length; i++, j += 4) g[i] = (data[j] * 77 + data[j + 1] * 150 + data[j + 2] * 29) >> 8;
+  const res = dsDetect(g, W, H);
+  // overlay
+  const lw = Math.max(4, Math.round(Math.max(W, H) / 220));
+  const fpx = Math.max(22, Math.round(Math.max(W, H) / 38));
+  cx.lineWidth = lw; cx.font = 'bold ' + fpx + 'px sans-serif';
+  cx.textAlign = 'center'; cx.textBaseline = 'middle';
+  for (const t of res.tiles) {
+    const col = t.unsure ? '#F0A45A' : '#7FE0A8';
+    const hx = t.ux * t.len / 2, hy = t.uy * t.len / 2, wx = -t.uy * t.wid / 2, wy = t.ux * t.wid / 2;
+    const pad = 1.12;
+    cx.strokeStyle = col; cx.beginPath();
+    cx.moveTo(t.cx + (hx + wx) * pad, t.cy + (hy + wy) * pad);
+    cx.lineTo(t.cx + (hx - wx) * pad, t.cy + (hy - wy) * pad);
+    cx.lineTo(t.cx + (-hx - wx) * pad, t.cy + (-hy - wy) * pad);
+    cx.lineTo(t.cx + (-hx + wx) * pad, t.cy + (-hy + wy) * pad);
+    cx.closePath(); cx.stroke();
+    const label = t.a + '|' + t.b + ' = ' + (t.a + t.b);
+    const lx = t.cx, ly = t.cy + Math.max(Math.abs(hy), Math.abs(wy)) * 1.25 + fpx;
+    const tw = cx.measureText(label).width + 16, th = fpx * 1.3 + 6;
+    cx.fillStyle = col; cx.fillRect(lx - tw / 2, ly - th / 2, tw, th);
+    cx.fillStyle = '#10251C'; cx.fillText(label, lx, ly);
+  }
+  cv.style.maxWidth = '100%'; cv.style.maxHeight = '100%';
+  $('cam-shot').innerHTML = ''; $('cam-shot').appendChild(cv);
+
+  const ids = [], unsure = [];
+  let total = 0;
+  for (const t of res.tiles) {
+    const id = t.a + '-' + t.b;
+    if (ids.indexOf(id) < 0) { ids.push(id); total += t.a + t.b; }
+    if (t.unsure && unsure.indexOf(id) < 0) unsure.push(id);
+  }
+  CAM = { ids, unsure };
+  let note = '';
+  if (!res.tiles.length) {
+    note = '<div class="note warn">ما لكيت أحجار بالصورة. تأكد إن الطاولة غامقة والأحجار مكشوفة ومتباعدة، أو اختار الأحجار يدوياً.</div>';
+  } else if (unsure.length || res.warnings.some((w) => w.indexOf('odd') === 0)) {
+    const parts = [];
+    if (unsure.length) parts.push(unsure.length + ' حجر غير واضح (ملوّن بالبرتقالي)');
+    if (res.warnings.some((w) => w.indexOf('odd') === 0)) parts.push('بالصورة شي أبيض ما انعرف — يمكن أحجار لازكة ببعض');
+    note = '<div class="note warn">' + parts.join('، ') + '. راجعها بالخطوة الجاية.</div>';
+  }
+  if (res.warnings.indexOf('light_table') >= 0) note += '<div class="note warn">الخلفية فاتحة؛ الطاولة الغامقة تعطي دقة أعلى.</div>';
+  $('cam-note').innerHTML = note;
+  $('cam-sum').innerHTML = '<div class="sub">' + ids.length + ' أحجار مكتشفة</div><div class="row" style="align-items:baseline;gap:6px"><div class="sub">المجموع</div><div style="font-size:44px;font-weight:800;color:var(--us);line-height:1">' + total + '</div></div>';
+  $('cam-next').disabled = false;
+}
+function camToReview() { if (CAM) openReview(CAM.ids, CAM.unsure, false, 'camera'); }
+
+// ---------------- review ----------------
+let R = { sel: {}, unsure: {}, team: 0, kind: 'win', src: 'tiles' };
+function openReview(ids, unsure, fromManual, src) {
+  flowActive = true;
+  R = { sel: {}, unsure: {}, team: fromManual ? M.team : (S.lastTeam || 0), kind: fromManual && M.block ? 'block' : 'win', src: src || 'tiles' };
+  for (const i of ids) R.sel[i] = true;
+  for (const i of unsure) R.unsure[i] = true;
+  const prev = history.state && history.state.depth ? history.state.depth : 0;
+  history.pushState({ s: 'review', depth: prev + 1 }, '', '#review');
+  show('review');
+}
+function rvTeam(k) { R.team = k; renderReview(); }
+function rvToggle(id) {
+  if (R.sel[id]) delete R.sel[id]; else R.sel[id] = true;
+  delete R.unsure[id];
+  renderReview();
+}
+function renderReview() {
+  let total = 0, count = 0;
+  for (const id in R.sel) { const [a, b] = id.split('-').map(Number); total += a + b; count++; }
+  const t = totals(), after = t[R.team] + total;
+  $('rv-total').textContent = total;
+  $('rv-count').textContent = count + ' أحجار محددة';
+  $('rv-proj').textContent = S.names[R.team] + ': ' + t[R.team] + ' ← ' + after + (after >= S.target ? ' · فوز باللعبة' : '');
+  const nu = Object.keys(R.unsure).length;
+  $('rv-warn').innerHTML = nu ? '<div class="note warn">الأحجار البرتقالية غير مؤكدة. تأكد منها: اضغطها لحذفها إذا غلط، واختار الصحيح.</div>' : '';
+  $('rv-seg').innerHTML = segHTML(R.team, 'rvTeam');
+  for (const b of $('rv-kind').children) b.classList.toggle('on', b.dataset.k === R.kind);
+  const w = Math.max(22, Math.min(34, Math.floor((Math.min(window.innerWidth, 560) - 32 - 36) / 7) - 14));
+  $('rv-grid').innerHTML = ALL_TILES.map(([a, b]) => {
+    const id = a + '-' + b;
+    const cls = 'tbtn' + (R.sel[id] ? ' sel' : '') + (R.unsure[id] ? ' unsure' : '');
+    return '<button class="' + cls + '" aria-label="' + a + ' و ' + b + '" aria-pressed="' + (R.sel[id] ? 'true' : 'false') + '" onclick="rvToggle(\'' + id + '\')">' + tileHTML(a, b, w) + '</button>';
+  }).join('');
+  const ok = $('rv-ok'); ok.disabled = total <= 0;
+  ok.textContent = total > 0 ? 'إضافة ' + total + ' نقطة إلى ' + S.names[R.team] : 'اختار الأحجار';
+}
+function submitReview() {
+  let total = 0; const ids = Object.keys(R.sel);
+  for (const id of ids) { const [a, b] = id.split('-').map(Number); total += a + b; }
+  if (total <= 0) return;
+  addRound(R.team, total, R.kind, R.src, ids);
+}
+
+// ---------------- win ----------------
+function renderWin() {
+  if (S.finished === null) { go('home', true); return; }
+  const w = S.finished, t = totals();
+  $('win-title').textContent = 'الفائز: ' + S.names[w];
+  $('win-sub').textContent = t[w] + ' نقطة · ' + S.rounds.length + ' جولات · مبروك!';
+  $('win-tot').innerHTML = [0, 1].map((k) => '<div class="tot' + (k === w ? ' lead' : '') + '" style="align-items:center"><div style="font-weight:700;color:' + COLORS[k] + '">' + esc(S.names[k]) + '</div><div class="n" style="font-size:56px">' + t[k] + '</div></div>').join('');
+  const mx = Math.max(1, ...S.rounds.map((r) => r.p));
+  $('win-chart').innerHTML = S.rounds.slice(-14).map((r) => '<div style="color:' + COLORS[r.t] + '">' + r.p + '<i style="height:' + Math.round(r.p / mx * 70) + 'px;background:' + COLORS[r.t] + '"></i></div>').join('');
+  const blocks = S.rounds.filter((r) => r.k === 'block').length;
+  $('win-stats').innerHTML = '<div><b>' + mx + '</b><span class="sub">أكبر يد</span></div><div><b>' + blocks + '</b><span class="sub">قفلات</span></div><div><b>' + S.tally[0] + ' – ' + S.tally[1] + '</b><span class="sub">الألعاب</span></div>';
+}
+function newGame() {
+  S.rounds = []; S.finished = null; S.game++; save();
+  history.replaceState({ s: 'home' }, '', '#home');
+  show('home');
+}
+function undoWin() {
+  if (S.finished === null) return;
+  S.tally[S.finished] = Math.max(0, S.tally[S.finished] - 1);
+  S.finished = null; S.rounds.pop(); save();
+  history.replaceState({ s: 'home' }, '', '#home'); show('home');
+  toast('انحذفت آخر جولة');
+}
+function shareResult() {
+  const t = totals();
+  const txt = 'دومينو سكور — اللعبة ' + S.game + '\n' + S.names[0] + ' ' + t[0] + ' – ' + t[1] + ' ' + S.names[1] + '\nالفائز: ' + S.names[S.finished] + '\nالألعاب: ' + S.tally[0] + ' – ' + S.tally[1];
+  if (navigator.share) navigator.share({ text: txt }).catch(() => {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => toast('انسخت النتيجة'));
+}
+
+// ---------------- celebration: applause + confetti ----------------
+let AC = null;
+function ensureAudio() {
+  try {
+    if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === 'suspended') AC.resume();
+  } catch (e) {}
+}
+document.addEventListener('pointerdown', ensureAudio, { once: true });
+function applause(dur) {
+  ensureAudio(); if (!AC) return;
+  dur = dur || 4.5;
+  const now = AC.currentTime + 0.05;
+  const len = Math.floor(AC.sampleRate * 0.12);
+  const buf = AC.createBuffer(1, len, AC.sampleRate), ch = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+  const master = AC.createGain(); master.gain.value = 0.9; master.connect(AC.destination);
+  // crowd of claps: density rises fast then fades out
+  const claps = Math.round(dur * 55);
+  for (let i = 0; i < claps; i++) {
+    const u = Math.random();
+    const tt = now + dur * (u < 0.15 ? u * 0.5 : u);
+    const env = tt - now < 0.4 ? (tt - now) / 0.4 : Math.max(0.05, 1 - Math.pow((tt - now) / dur, 2.2));
+    const src = AC.createBufferSource(); src.buffer = buf; src.playbackRate.value = 0.8 + Math.random() * 0.6;
+    const bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 900 + Math.random() * 1800; bp.Q.value = 0.9 + Math.random();
+    const gn = AC.createGain(); gn.gain.value = (0.25 + Math.random() * 0.55) * env;
+    src.connect(bp); bp.connect(gn); gn.connect(master);
+    src.start(tt);
+  }
+  // a couple of cheering "whoo" sweeps
+  for (let i = 0; i < 3; i++) {
+    const t0 = now + 0.3 + i * 0.7 + Math.random() * 0.3;
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(420 + Math.random() * 120, t0); o.frequency.exponentialRampToValueAtTime(900 + Math.random() * 200, t0 + 0.35); o.frequency.exponentialRampToValueAtTime(600, t0 + 0.8);
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.05, t0 + 0.1); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.85);
+    o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + 0.9);
+  }
+}
+function celebrate() {
+  $('toast').style.display = 'none';
+  if (S.sound) applause();
+  if (navigator.vibrate) navigator.vibrate([80, 60, 80, 60, 160]);
+  const box = $('confetti'); box.innerHTML = '';
+  const cols = ['#E0B252', '#9CCBFF', '#F4EFE3', '#7FE0A8', '#F0A45A'];
+  for (let i = 0; i < 90; i++) {
+    const c = document.createElement('i');
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = cols[i % cols.length];
+    c.style.animationDuration = (2.2 + Math.random() * 2.2) + 's';
+    c.style.animationDelay = (Math.random() * 0.8) + 's';
+    c.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+    box.appendChild(c);
+  }
+  setTimeout(() => { box.innerHTML = ''; }, 5500);
+}
+
+// ---------------- settings ----------------
+function renderSettings() {
+  $('set-n0').value = S.names[0]; $('set-n1').value = S.names[1]; $('set-tg').value = S.target;
+  $('set-sound').classList.toggle('on', !!S.sound);
+  $('set-tally').textContent = 'عدّاد الألعاب: ' + S.names[0] + ' ' + S.tally[0] + ' – ' + S.tally[1] + ' ' + S.names[1];
+}
+$('set-n0').addEventListener('change', (e) => { S.names[0] = e.target.value.trim() || DEF.names[0]; save(); });
+$('set-n1').addEventListener('change', (e) => { S.names[1] = e.target.value.trim() || DEF.names[1]; save(); });
+$('set-tg').addEventListener('change', (e) => { const v = parseInt(e.target.value, 10); if (v >= 20 && v <= 999) S.target = v; save(); renderSettings(); });
+
+// ---------------- sheet / toast ----------------
+function openSheet(html) { $('sheet-body').innerHTML = html; $('sheet').classList.add('on'); }
+function closeSheet() { $('sheet').classList.remove('on'); }
+function askConfirm(q, fn) {
+  window.__cf = fn;
+  openSheet('<div class="h2">' + esc(q) + '</div><button class="btn ghost danger" onclick="closeSheet();window.__cf()">نعم</button><button class="btn ghost" onclick="closeSheet()">إلغاء</button>');
+}
+let toastT;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => { t.style.display = 'none'; }, 2200); }
+
+// ---------------- boot ----------------
+history.replaceState({ s: 'home' }, '', '#home');
+if (S.finished !== null) { history.pushState({ s: 'win' }, '', '#win'); show('win'); } else show('home');
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>إعدادات حارس الجلسة</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  body { padding: 24px 16px 60px; }
+  main { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+  h1 img { width: 36px; height: 36px; }
+  h2 { font-size: 15px; margin: 18px 0 8px; }
+  .add { display: flex; gap: 8px; margin: 18px 0; }
+  .add input { flex: 1; direction: ltr; text-align: left; }
+  .site { margin-bottom: 14px; }
+  .site-head { display: flex; align-items: center; gap: 10px; }
+  .site-head input.name { font-weight: 700; font-size: 15px; border-color: transparent; background: transparent; padding-inline: 4px; }
+  .site-head input.name:focus { border-color: var(--line); background: var(--card); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin-top: 12px; }
+  .grid .full { grid-column: 1 / -1; }
+  .ltr { direction: ltr; text-align: left; }
+  .lbl { font-size: 12.5px; color: var(--muted); margin-bottom: 4px; display: block; }
+  details { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  .days { display: flex; flex-wrap: wrap; gap: 6px; }
+  .days label { display: flex; align-items: center; gap: 4px; border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px; font-size: 13px; }
+  .interval { display: flex; gap: 6px; }
+  .interval input { flex: 2; } .interval select { flex: 1; }
+  .empty { text-align: center; padding: 30px; }
+  .help li { margin-bottom: 6px; }
+  .saved { position: fixed; bottom: 16px; left: 16px; background: var(--green); color: #fff; padding: 6px 14px; border-radius: 8px; opacity: 0; transition: .2s; }
+  .saved.show { opacity: 1; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1><img src="icons/icon48.png" alt="">حارس الجلسة</h1>
+  <div class="muted">يحافظ على جلستك بالمواقع حتى ما يطلعك الموقع كل شوية. كل تغيير ينحفظ تلقائياً.</div>
+
+  <div class="add">
+    <input type="text" id="newPattern" placeholder="example.com  أو  example.com/app  أو  *://*.example.com/*">
+    <button class="primary" id="addBtn">أضف موقع</button>
+  </div>
+
+  <div id="sites"></div>
+
+  <details class="card" style="margin-top:20px">
+    <summary>شلون أختار الطريقة الصح؟</summary>
+    <ul class="help">
+      <li><b>الهدف الأساسي:</b> ما ينتهي تسجيل دخولك أبداً، فما تحتاج تسجل من جديد. وإذا سجلت دخول وانفتحت نافذة popup، الإضافة تنقلها لتبويب عادي بدالك.</li>
+      <li><b>مهم:</b> إذا الـ popup ينفتح على نطاق (دومين) غير الموقع الأساسي، أضف نطاقه هم للقائمة حتى تلتقطه الإضافة.</li>
+      <li><b>نبضة + نشاط (الافتراضي):</b> أحسن خيار لأغلب المواقع. الصفحة ما تتحدث ولا يضيع شي كتبته. ترسل طلب صامت للسيرفر وتحرك الماوس وهمياً.</li>
+      <li><b>نبضة خلفية فقط:</b> إذا الموقع يطلعك من السيرفر (الجلسة تنتهي بالسيرفر).</li>
+      <li><b>محاكاة نشاط فقط:</b> إذا الموقع عنده عداد خمول بالصفحة نفسها ويطلع رسالة "هل ما زلت موجود؟".</li>
+      <li><b>رفرشة كاملة:</b> الأقوى، تعيد تحميل الصفحة وتبقى مسجّل دخول. إذا كنت شغّال أو كاتب شي، تتحول تلقائياً لنبضة صامتة.</li>
+      <li>خلي المدة أقل من وقت الطرد. مثلاً إذا يطلعك بعد 10 دقائق، خليها كل 4 أو 5 دقائق.</li>
+    </ul>
+  </details>
+</main>
+<div class="saved" id="saved">انحفظ ✓</div>
+
+<template id="tpl">
+  <div class="card site">
+    <div class="site-head">
+      <label class="switch" title="تشغيل/إيقاف"><input type="checkbox" data-k="enabled"><span></span></label>
+      <input type="text" class="name" data-k="name" placeholder="اسم الموقع">
+      <button class="danger" data-act="del">حذف</button>
+    </div>
+    <div class="grid">
+      <label class="full"><span class="lbl">الرابط أو النطاق</span><input type="text" class="ltr" data-k="pattern"></label>
+      <label><span class="lbl">الطريقة</span><select data-k="mode"></select></label>
+      <div><span class="lbl">كل كم؟</span>
+        <div class="interval"><input type="number" min="1" data-iv="num"><select data-iv="unit"><option value="1">ثانية</option><option value="60">دقيقة</option><option value="3600">ساعة</option></select></div>
+      </div>
+      <div class="full">
+        <label class="check"><input type="checkbox" data-k="pauseWhileActive"><span>لا تحدّث أثناء نشاطي — إذا تحركت أو كتبت خلال آخر
+          <input type="number" min="5" data-k="idleSec" style="width:70px;display:inline-block;padding:2px 6px"> ثانية</span></label>
+        <label class="check"><input type="checkbox" data-k="protectForms"><span>حماية النماذج — لا رفرشة إذا عندي كتابة غير محفوظة (تتحول لنبضة صامتة)</span></label>
+        <label class="check"><input type="checkbox" data-k="popupToTab"><span>إذا انفتحت نافذة popup لهذا الموقع، افتحها بتبويب عادي وسد النافذة تلقائياً</span></label>
+        <label class="check"><input type="checkbox" data-k="notifyLogout"><span>نبّهني إذا الموقع طلّعني</span></label>
+      </div>
+    </div>
+
+    <details>
+      <summary>جدول أوقات التشغيل</summary>
+      <label class="check"><input type="checkbox" data-s="enabled"><span>شغّل بس بالأيام والساعات هذي</span></label>
+      <div class="days" data-days></div>
+      <div class="row" style="margin-top:8px; max-width:340px">
+        <label><span class="lbl">من</span><input type="time" data-s="start"></label>
+        <label><span class="lbl">إلى</span><input type="time" data-s="end"></label>
+      </div>
+    </details>
+
+    <details>
+      <summary>إعدادات متقدمة</summary>
+      <div class="grid">
+        <label class="full"><span class="lbl">رابط النبضة (اتركه فارغ = نفس الصفحة)</span><input type="text" class="ltr" data-k="pingUrl" placeholder="https://example.com/api/keepalive"></label>
+        <label><span class="lbl">كلمات بالرابط تعني إنك انطردت (افصل بفاصلة)</span><textarea class="ltr" data-k="logoutUrlKeywords"></textarea></label>
+        <label><span class="lbl">عبارات بالصفحة تعني انتهاء الجلسة</span><textarea data-k="logoutTextKeywords"></textarea></label>
+      </div>
+    </details>
+  </div>
+</template>
+
+<script src="common.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
