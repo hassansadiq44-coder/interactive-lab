@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شجرة الصناعة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a craftsman's workshop game — warm, playful, never childish
+   IDEA: a forge: two materials go into the fire, a new invention comes out
+   PICTURE: the forge itself — two slots, the furnace mouth, the result card glowing in its era colour
+   COLOUR+TYPE: same earth-black and molten orange as part one, era colours on tiles; Reem Kufi + IBM Plex Sans Arabic
+   LAYOUT: progress line, forge, discovery note, then the store of materials, then the map of all discoveries */
+:root{color-scheme:dark;--bg:#120c08;--panel:#1f160f;--panel2:#2a1e15;--ink:#f6ede4;--mute:#c2ad9b;--fire:#ff7a1a;--line:#3d2c1f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:auto;padding:0 max(5vw,16px)}
+header{padding-top:22px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:flex-end;justify-content:space-between}
+h1{font:700 clamp(28px,5vw,46px)/1.1 "Reem Kufi",sans-serif;margin:0}
+header p{margin:4px 0 0;color:var(--mute)}
+.prog{min-width:220px;flex:1;max-width:360px}
+.prog b{font:700 30px/1 "Reem Kufi";color:var(--fire)}
+.prog small{color:var(--mute)}
+.track{height:8px;border-radius:9px;background:var(--panel2);overflow:hidden;margin-top:6px}
+.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd23f,var(--fire));transition:width .8s}
+.forge{margin-top:20px;border-radius:22px;padding:clamp(18px,3vw,32px);background:radial-gradient(120% 90% at 50% 110%,#7a2e0c 0%,#3a1a0b 40%,#1a110b 75%);box-shadow:inset 0 0 0 1px #4a2c18,0 24px 60px rgba(0,0,0,.5);position:relative;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.15fr);gap:clamp(6px,2vw,18px);align-items:center;max-width:720px;margin:auto}
+.op{font:700 clamp(22px,4vw,34px) "Reem Kufi";color:#ffb37a}
+.slot{aspect-ratio:3/4;border-radius:16px;border:2px dashed #6a4128;display:grid;place-items:center;text-align:center;padding:8px;background:rgba(0,0,0,.25);cursor:pointer;color:var(--mute);font-size:14px;transition:transform .35s cubic-bezier(.3,1.4,.5,1),border-color .3s}
+.slot.full{border:2px solid var(--c);background:var(--panel);color:var(--ink);box-shadow:0 0 18px color-mix(in srgb,var(--c) 45%,transparent)}
+.slot .nm{font:700 clamp(16px,3vw,22px)/1.25 "Reem Kufi"}
+.slot .sym{font:600 13px system-ui,sans-serif;color:var(--c);direction:ltr;display:block;margin-bottom:6px}
+#res{border-style:solid;border-color:#5a3520}
+#res.full{animation:pop .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+.forge.go #a{transform:translateX(-14px) scale(.96)}.forge.go #b{transform:translateX(14px) scale(.96)}
+.forge.bad .row{animation:shake .45s}
+@keyframes shake{25%{transform:translateX(-10px)}50%{transform:translateX(10px)}75%{transform:translateX(-5px)}}
+.flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,200,120,.55),transparent 60%);opacity:0;pointer-events:none}
+.forge.win .flash{animation:fl .9s}
+@keyframes fl{20%{opacity:1}100%{opacity:0}}
+.note{max-width:720px;margin:18px auto 0;min-height:4.6em;text-align:center}
+.note h2{font:700 clamp(20px,3vw,26px)/1.3 "Reem Kufi";margin:0;color:var(--c,var(--fire))}
+.note p{margin:4px 0 0;color:#ecdccb}
+.tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--fire);outline-offset:2px}
+.tools .main{background:var(--fire);color:#1a0d04;border:0;font-weight:600}
+h3{font:700 22px/1.3 "Reem Kufi";margin:34px 0 4px}
+.sub{color:var(--mute);margin:0 0 12px;font-size:15px}
+.era{margin-top:16px}
+.era h4{margin:0 0 8px;font:600 15px "IBM Plex Sans Arabic";color:var(--c);display:flex;gap:8px;align-items:center}
+.era h4::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.tile{position:relative;text-align:center;padding:10px 6px 9px;border-radius:12px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);min-height:72px;line-height:1.3}
+.tile .sym{display:block;font:600 13px system-ui,sans-serif;color:var(--c);direction:ltr;margin-bottom:3px}
+.tile .nm{font-weight:600;font-size:15px}
+.tile.sel{background:color-mix(in srgb,var(--c) 22%,var(--panel));border-color:var(--c)}
+.tile.new::after{content:"";position:absolute;top:6px;left:6px;width:8px;height:8px;border-radius:50%;background:var(--fire);box-shadow:0 0 8px var(--fire)}
+.map .tile{min-height:52px;padding:8px 4px}
+.map .tile.lock{border-top-color:#3d2c1f;color:#6b5848;background:#18110c}
+.map .tile.lock .nm{font:700 18px "Reem Kufi"}
+.info{min-height:1.7em;color:var(--mute);margin-top:12px}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);margin:40px 0 0;padding:14px 0 40px}
+footer a{color:#ffb37a}
+.end{position:fixed;inset:0;background:rgba(10,6,4,.85);display:none;place-items:center;padding:20px;z-index:9}
+.end.on{display:grid}
+.end div{max-width:440px;text-align:center;background:var(--panel);border:1px solid #a78bfa;border-radius:20px;padding:28px;box-shadow:0 0 60px rgba(167,139,250,.35)}
+.end h2{font:700 34px/1.2 "Reem Kufi";margin:0 0 8px;color:#c4b5fd}
+@media(max-width:600px){.slot .nm{font-size:16px}.slot{border-radius:12px;padding:4px}.op{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div><h1>شجرة الصناعة</h1><p>ابدأ بالحجر والخشب والطين… وابنِ طريقك إلى الذكاء الاصطناعي.</p></div>
+<div class="prog"><b id="cnt">٥</b> <small id="cnt2">من ٥٤ اكتشافاً</small><div class="track"><i id="trk"></i></div><small id="era"></small></div>
+</header>
+
+<section class="forge" id="forge">
+<div class="flash"></div>
+<div class="row">
+<div class="slot" id="a" role="button" tabindex="0">اختر مادة</div>
+<div class="op">+</div>
+<div class="slot" id="b" role="button" tabindex="0">اختر مادة</div>
+<div class="op">=</div>
+<div class="slot" id="res">؟</div>
+</div>
+<div class="note" id="note" aria-live="polite"><h2>المسبك جاهز</h2><p>اختر مادتين من المخزن بالأسفل وسيحاول الإنسان دمجهما. جرّب أولاً: حجر + حجر.</p></div>
+<div class="tools"><button class="main" id="hint">تلميح</button><button id="clear">تفريغ</button></div>
+</section>
+
+<h3>المخزن</h3>
+<p class="sub">المس مادة لتضعها في المسبك. يمكنك اختيار المادة نفسها مرتين.</p>
+<div id="inv"></div>
+
+<section class="map">
+<h3>خريطة الاكتشافات</h3>
+<p class="sub">كل ما يمكن اكتشافه في هذه الرحلة، مرتباً حسب العصر. المس أي اكتشاف لترى كيف صُنع.</p>
+<div id="map"></div>
+<div class="info" id="info"></div>
+</section>
+
+<footer>
+التواريخ تقريبية والوصفات مبسّطة: كل اكتشاف حقيقي احتاج مواد وخطوات أكثر بكثير.
+· <a href="../rock-to-ai/">الجزء الأول: من الصخرة إلى الذكاء</a>
+· <a href="../take-it-apart/">الجزء الثالث: فكّك أي شيء</a>
+· <button id="reset" style="min-height:36px;margin-inline-start:6px">ابدأ من جديد</button>
+</footer>
+</div>
+<div class="end" id="end"><div><h2>وصلت!</h2><p id="endp"></p><button class="main" id="endc" style="background:#a78bfa;color:#140b05;border:0;font-weight:600">أكمل الاستكشاف</button></div></div>
+
+<script>
+{
+const ERAS=[['الطبيعة','#b9a58a'],['الحجر والنار','#ff8a3d'],['عصر المعادن','#d9a25a'],['الثورة الصناعية','#ef6f5a'],['الإلكترونيات والفضاء','#67e8f9'],['الذكاء الاصطناعي','#a78bfa']];
+// id, name, era, elements, fact
+const IT=[
+['stone','حجر',0,'Si O','أول مادة خام في تاريخ الإنسان.'],
+['wood','خشب',0,'C H O','وقود الإنسان الأول ومادة أدواته الأولى.'],
+['clay','طين',0,'Al Si O','تراب ناعم غني بالألمنيوم والسيليكون.'],
+['water','ماء',0,'H O','بلا ماء لا بخار ولا صناعة.'],
+['sand','رمل',0,'Si O','معظمه ثاني أكسيد السيليكون: أصل الزجاج والرقائق.'],
+['axe','فأس حجري',1,'Si O','أدوات الحجر المشظّى عمرها نحو ٢٫٦ مليون سنة.'],
+['fire','نار',1,'C','ترويض النار غيّر طعام الإنسان وليله وصناعته.'],
+['coal','فحم',1,'C','فحم الخشب يحترق أسخن من الخشب، وبه صُهرت المعادن الأولى.'],
+['pot','فخار',1,'Al Si','من أقدم الفخار في العالم ما عمره نحو ٢٠ ألف سنة.'],
+['pick','معول',1,'Si C','بالمعول بدأ الإنسان يحفر بحثاً عن صخور غريبة.'],
+['cuore','خام النحاس',2,'Cu','صخور خضراء (ملكيت) يختبئ فيها النحاس.'],
+['gold','ذهب',2,'Au','يوجد لامعاً نقياً في الطبيعة، فكان أول معدن يلفت النظر.'],
+['copper','نحاس',2,'Cu','من أوائل المعادن التي صهرها الإنسان من خامها، نحو ٥٠٠٠ ق.م.'],
+['kiln','فرن',2,'Al Si C','الفرن يحبس الحرارة فيصل إلى درجات لا تبلغها النار المكشوفة.'],
+['cupick','معول نحاسي',2,'Cu','أداة معدنية تحفر أعمق فتكشف خامات جديدة.'],
+['snore','خام القصدير',2,'Sn','معدن نادر نسبياً، كان يُنقل لمسافات بعيدة.'],
+['feore','خام الحديد',2,'Fe','من أكثر الخامات انتشاراً على الأرض.'],
+['tin','قصدير',2,'Sn','يذوب عند ٢٣٢ درجة فقط.'],
+['bronze','برونز',2,'Cu Sn','نحاس مع نحو ١٠٪ قصدير: أقسى من النحاس وحده.'],
+['wheel','عجلة',2,'C Cu Sn','من أقدم العجلات ما ظهر في بلاد الرافدين نحو ٣٥٠٠ ق.م.'],
+['iron','حديد',2,'Fe','يذوب عند ١٥٣٨ درجة، لذلك تأخر عصره عن النحاس.'],
+['glass','زجاج',2,'Si Na Ca','صُنع الزجاج في بلاد الرافدين قبل أكثر من ٤٠٠٠ سنة.'],
+['salt','ملح',2,'Na Cl Li','أحواض التبخير تركّز الأملاح، ومنها يُستخرج الليثيوم اليوم.'],
+['coin','عملة ذهبية',2,'Au','من أقدم العملات ما سُكّ في ليديا بالأناضول نحو ٦٠٠ ق.م.'],
+['steel','فولاذ',3,'Fe C','حديد مع قليل من الكربون، أقل من ٢٪ تقريباً.'],
+['steam','بخار',3,'H O','الماء يتمدد نحو ١٧٠٠ مرة حين يصير بخاراً.'],
+['engine','محرك بخاري',3,'Fe','محرك نيوكومن ١٧١٢ ثم تحسينات واط ١٧٦٩.'],
+['train','قطار',3,'Fe C','أول خط قطار بخاري للركاب افتُتح في بريطانيا سنة ١٨٢٥.'],
+['crane','رافعة',3,'Fe Mn','الرافعات والفولاذ رفعت المدن نحو السماء.'],
+['power','كهرباء',3,'Cu','المولّد يحوّل الحركة إلى كهرباء عبر ملفات النحاس.'],
+['bulb','مصباح',3,'W','مصباح إديسون ١٨٧٩، ثم فتيل التنغستن الأطول عمراً.'],
+['alu','ألمنيوم',3,'Al','طريقة هول-هيرو ١٨٨٦ جعلت الألمنيوم رخيصاً بعد أن عومل كمعدن ثمين.'],
+['drill','حفّار',3,'Fe','أوائل آبار النفط حُفرت بآلات تعمل بالبخار.'],
+['oil','نفط',3,'C H','بقايا كائنات بحرية قديمة تحولت عبر ملايين السنين.'],
+['fuel','وقود',3,'C H','التكرير يفصل النفط إلى بنزين وديزل وكيروسين.'],
+['ice','محرك احتراق',3,'Fe Al','يحرق الوقود داخل الأسطوانة نفسها، فهو أخف بكثير من محرك البخار.'],
+['car','سيارة',3,'Fe Al Cu','سيارة بنز ١٨٨٦ تُعدّ أول سيارة بمحرك احتراق.'],
+['plane','طائرة',3,'Al Ti','طار الأخوان رايت سنة ١٩٠٣، ومحرك طائرتهما من الألمنيوم.'],
+['plastic','بلاستك',3,'C H Cl','التكسير بالبخار يحوّل النفط إلى مواد أولية للبلاستك.'],
+['radio','راديو',3,'Cu','موجات كهرومغناطيسية تنقل الصوت دون أسلاك.'],
+['si','سيليكون نقي',4,'Si','الأفران الكهربائية تنزع الأكسجين من الرمل فيبقى السيليكون.'],
+['tr','ترانزستور',4,'Si B P','اختُرع سنة ١٩٤٧: مفتاح كهربائي صغير بلا أجزاء متحركة.'],
+['chip','رقاقة',4,'Si Cu Au','الدائرة المتكاملة (١٩٥٨–١٩٥٩) جمعت ترانزستورات كثيرة على قطعة واحدة.'],
+['pc','حاسوب',4,'Si Cu Au','أول معالج تجاري (١٩٧١) كان فيه نحو ٢٣٠٠ ترانزستور.'],
+['reng','محرك صاروخي',4,'Nb Ni','يحمل وقوده ومؤكسده معه، فيعمل حتى في الفضاء.'],
+['rocket','صاروخ',4,'Al Ti','سبوتنيك ١٩٥٧ ثم الهبوط على القمر ١٩٦٩.'],
+['sat','قمر صناعي',4,'Si Ga','آلاف الأقمار اليوم تنقل الاتصالات وتحدد موقعك.'],
+['li','ليثيوم',4,'Li','أخف المعادن، ويُستخرج بالتحليل الكهربائي لأملاحه.'],
+['bat','بطارية',4,'Li Co C','بطارية الليثيوم أيون التجارية ظهرت سنة ١٩٩١، وقطبها السالب من الغرافيت (كربون).'],
+['phone','هاتف ذكي',4,'Li In Nd','يحوي نحو ٦٠ عنصراً من الجدول الدوري.'],
+['net','إنترنت',4,'Si Er','شبكة تربط الحواسيب بالأسلاك والألياف والموجات.'],
+['data','بيانات ضخمة',4,'Si','النصوص والصور التي نشرها البشر صارت مادة لتعليم الآلات.'],
+['gpu','معالج رسوميات',4,'Si Hf Cu','صُمّم للألعاب ثم صار محرك تدريب الذكاء الاصطناعي.'],
+['ai','ذكاء اصطناعي',5,'Si Hf','آلة تتعلم من البيانات. وبدأت القصة كلها بحجرين.']];
+const R=[['stone','stone','axe'],['wood','wood','fire'],['fire','wood','coal'],['clay','fire','pot'],['axe','wood','pick'],
+['cuore','coal','copper'],['pot','coal','kiln'],['copper','pick','cupick'],['snore','coal','tin'],['copper','tin','bronze'],['bronze','wood','wheel'],['feore','kiln','iron'],['sand','fire','glass'],['water','kiln','salt'],['gold','fire','coin'],
+['iron','coal','steel'],['water','fire','steam'],['steam','iron','engine'],['engine','wheel','train'],['steel','engine','crane'],['copper','engine','power'],['power','glass','bulb'],['clay','power','alu'],['steel','steam','drill'],['drill','stone','oil'],['oil','fire','fuel'],['fuel','steel','ice'],['ice','wheel','car'],['ice','alu','plane'],['oil','steam','plastic'],['power','copper','radio'],
+['sand','power','si'],['si','copper','tr'],['tr','tr','chip'],['chip','power','pc'],['ice','fuel','reng'],['reng','alu','rocket'],['rocket','pc','sat'],['salt','power','li'],['li','coal','bat'],['pc','bat','phone'],['pc','radio','net'],['net','phone','data'],['chip','chip','gpu'],['gpu','data','ai']];
+const UNL={pick:['cuore','gold'],cupick:['snore','feore']};
+const BY={};IT.forEach(([id,n,e,s,f])=>BY[id]={id,n,e,s,f});
+const KEY=(a,b)=>[a,b].sort().join('+');const RM={},HOW={};R.forEach(([a,b,o])=>{RM[KEY(a,b)]=o;HOW[o]=[a,b]});
+const $=id=>document.getElementById(id);const ar=n=>n.toLocaleString('ar-EG');
+const BASE=['stone','wood','clay','water','sand'];
+let S={have:[...BASE],fresh:[],tries:0,hints:0,done:false};
+try{const v=JSON.parse(localStorage.getItem('tech-tree-v1'));if(v&&Array.isArray(v.have))S=Object.assign(S,v)}catch(e){}
+const save=()=>{try{localStorage.setItem('tech-tree-v1',JSON.stringify(S))}catch(e){}};
+let A=null,B=null,busy=false,hintT=null;
+const col=id=>ERAS[BY[id].e][1];
+const tile=(id,extra='')=>{const it=BY[id];return `<button class="tile ${extra}" data-id="${id}" style="--c:${col(id)}"><span class="sym">${it.s}</span><span class="nm">${it.n}</span></button>`};
+function fill(el,id){if(!id){el.className='slot';el.style.removeProperty('--c');el.textContent=el.id=='res'?'؟':'اختر مادة';return}const it=BY[id];el.className='slot full';el.style.setProperty('--c',col(id));el.innerHTML=`<div><span class="sym">${it.s}</span><span class="nm">${it.n}</span></div>`}
+function note(h,p,c){const n=$('note');n.style.setProperty('--c',c||'var(--fire)');n.innerHTML=`<h2></h2><p></p>`;n.querySelector('h2').textContent=h;n.querySelector('p').textContent=p}
+function render(){
+  const have=new Set(S.have);
+  $('inv').innerHTML=ERAS.map(([en,c],e)=>{const ids=IT.filter(x=>x[2]==e&&have.has(x[0])).map(x=>x[0]);return ids.length?`<div class="era" style="--c:${c}"><h4>${en}</h4><div class="tiles">${ids.map(id=>tile(id,(S.fresh.includes(id)?'new ':'')+((id==A||id==B)?'sel':''))).join('')}</div></div>`:''}).join('');
+  $('map').innerHTML=ERAS.map(([en,c],e)=>`<div class="era" style="--c:${c}"><h4>${en}</h4><div class="tiles">${IT.filter(x=>x[2]==e).map(x=>have.has(x[0])?tile(x[0]):`<button class="tile lock" data-lock="${x[0]}" style="--c:${c}"><span class="nm">؟</span></button>`).join('')}</div></div>`).join('');
+  const n=S.have.length;$('cnt').textContent=ar(n);$('cnt2').textContent=`من ${ar(IT.length)} اكتشافاً`;$('trk').style.width=(n/IT.length*100)+'%';
+  const top=Math.max(...S.have.map(id=>BY[id].e));$('era').textContent='العصر الذي وصلته: '+ERAS[top][0];
+}
+function pick(id){
+  if(busy)return;S.fresh=S.fresh.filter(x=>x!=id);
+  if(!A){A=id;fill($('a'),id)}else if(!B){B=id;fill($('b'),id)}else{A=id;B=null;fill($('a'),id);fill($('b'),null);fill($('res'),null)}
+  render();if(A&&B)combine();
+}
+function combine(){
+  busy=true;const f=$('forge'),r=f.getBoundingClientRect();
+  if(r.top<0||r.top>innerHeight*.4){f.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(doCombine,450)}else doCombine();
+}
+function doCombine(){
+  const f=$('forge');f.classList.remove('bad','win');void f.offsetWidth;f.classList.add('go');S.tries++;
+  setTimeout(()=>{
+    f.classList.remove('go');const out=RM[KEY(A,B)];
+    if(!out){f.classList.add('bad');fill($('res'),null);note('لا شيء…','هذا الدمج لم يُنتج شيئاً. فكّر كيف صنع الإنسان الأشياء فعلاً، أو اطلب تلميحاً.')}
+    else if(S.have.includes(out)){fill($('res'),out);note(`سبق أن اكتشفت «${BY[out].n}»`,BY[out].f,col(out))}
+    else{
+      S.have.push(out);S.fresh.push(out);let extra='';
+      if(UNL[out]){UNL[out].forEach(u=>{if(!S.have.includes(u)){S.have.push(u);S.fresh.push(u)}});extra=' وبالحفر ظهر تحت الأرض: '+UNL[out].map(u=>BY[u].n).join(' و')+'.'}
+      f.classList.add('win');fill($('res'),out);note(`اكتشاف جديد: ${BY[out].n}`,BY[out].f+extra,col(out));hintT=null;
+      if(out=='ai'&&!S.done){S.done=true;setTimeout(()=>{$('endp').textContent=`من حجرين إلى ذكاء اصطناعي في ${ar(S.tries)} محاولة دمج و${ar(S.hints)} تلميح. وفي الخريطة اكتشافات جانبية ربما لم تجدها بعد.`;$('end').classList.add('on')},1100)}
+    }
+    A=B=null;setTimeout(()=>{fill($('a'),null);fill($('b'),null)},250);
+    save();render();busy=false;
+  },420);
+}
+$('inv').addEventListener('click',ev=>{const t=ev.target.closest('.tile');if(t)pick(t.dataset.id)});
+$('map').addEventListener('click',ev=>{const t=ev.target.closest('.tile');if(!t)return;const i=$('info');
+  if(t.dataset.lock){i.textContent='اكتشاف مقفل من '+ERAS[BY[t.dataset.lock].e][0]+'. استمر في الدمج لتصل إليه.';return}
+  const id=t.dataset.id,h=HOW[id];i.textContent=h?`${BY[id].n} = ${BY[h[0]].n} + ${BY[h[1]].n}. ${BY[id].f}`:(Object.keys(UNL).find(k=>UNL[k].includes(id))?`${BY[id].n}: ظهر عند الحفر بأداة جديدة. ${BY[id].f}`:`${BY[id].n}: مادة من الطبيعة. ${BY[id].f}`)});
+['a','b'].forEach(k=>{const el=$(k);const clr=()=>{if(busy)return;if(k=='a'){A=B;B=null;fill($('a'),A);fill($('b'),null)}else{B=null;fill($('b'),null)}render()};el.onclick=clr;el.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();clr()}}});
+$('clear').onclick=()=>{if(busy)return;A=B=null;fill($('a'),null);fill($('b'),null);fill($('res'),null);render()};
+$('hint').onclick=()=>{
+  const have=new Set(S.have);const c=R.filter(([a,b,o])=>have.has(a)&&have.has(b)&&!have.has(o));
+  if(!c.length){note('لا تلميحات','اكتشفت كل شيء في هذه الشجرة!');return}
+  if(hintT&&c.some(r=>r[2]==hintT[2])){note('التلميح كاملاً',`ادمج «${BY[hintT[0]].n}» مع «${BY[hintT[1]].n}».`);return}
+  hintT=c.find(r=>r[2]=='ai')||c.sort((x,y)=>BY[x[2]].e-BY[y[2]].e)[0];S.hints++;save();
+  note('تلميح',`جرّب أن تدمج «${BY[hintT[0]].n}» مع مادة أخرى. اضغط «تلميح» مرة ثانية لتعرف المادة الأخرى.`);
+};
+$('reset').onclick=()=>{S={have:[...BASE],fresh:[],tries:0,hints:0,done:false};A=B=null;hintT=null;save();['a','b','res'].forEach(k=>fill($(k),null));note('بداية جديدة','عاد الإنسان إلى حجره الأول. اختر مادتين.');render();scrollTo({top:0,behavior:'smooth'})};
+$('endc').onclick=()=>$('end').classList.remove('on');
+if(S.have.length>5)note('أهلاً بعودتك','تقدّمك محفوظ في هذا المتصفح. أكمل من حيث توقفت.');
+render();
+}
+</script>
+</body>
+</html>

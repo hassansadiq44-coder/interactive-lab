@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>من الصخرة إلى الذكاء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: documentary told by firelight — warm, epic, simple
+   IDEA: a geological cross-section: ore veins below, the thing man made above
+   PICTURE: one stage whose sky changes per era; veins glow and their particles rise into the object
+   COLOUR+TYPE: earth-black ground, molten orange accent, ore colours; Reem Kufi titles + IBM Plex Sans Arabic
+   LAYOUT: stage first, then caption + controls beside the periodic table that fills up over time */
+:root{color-scheme:dark;--bg:#120c08;--panel:#1f160f;--ink:#f6ede4;--mute:#c2ad9b;--fire:#ff7a1a;--line:#3d2c1f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+header{max-width:1200px;margin:auto;padding:22px max(5vw,16px) 12px}
+h1{font:700 clamp(28px,5vw,46px)/1.1 "Reem Kufi",sans-serif;margin:0;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--mute)}
+main{max-width:1200px;margin:auto;padding:0 max(5vw,16px) 40px}
+.stage{position:relative;width:100%;aspect-ratio:16/10;max-height:66vh;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+@media(max-width:600px){.stage{aspect-ratio:4/3;border-radius:14px}}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.yr{position:absolute;top:10px;right:16px;font:700 clamp(18px,3.6vw,36px)/1.2 "Reem Kufi";text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.num{position:absolute;top:14px;left:14px;font-size:13px;background:rgba(0,0,0,.4);padding:3px 10px;border-radius:99px}
+.bar{position:absolute;bottom:0;right:0;height:4px;width:0;background:var(--fire)}
+.below{display:grid;gap:28px;margin-top:22px}
+@media(min-width:900px){.below{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+.cap h2{font:700 clamp(26px,4vw,38px)/1.15 "Reem Kufi";margin:0 0 8px;color:var(--fire)}
+.cap p{margin:0 0 14px;max-width:62ch;min-height:6.8em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-height:34px}
+.chip{display:inline-flex;gap:6px;align-items:baseline;padding:3px 11px;border-radius:99px;background:var(--panel);border:1px solid var(--c);font-size:14px;white-space:nowrap}
+.chip b{color:var(--c);font-family:system-ui,sans-serif;direction:ltr}
+.ctl{display:flex;gap:10px;align-items:center;margin:18px 0 10px;flex-wrap:wrap}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:44px;height:44px;padding:0 14px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--fire);outline-offset:2px}
+#play{background:var(--fire);color:#1a0d04;border:0;font-weight:600;padding:0 22px}
+.tl{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}
+.tl button{flex:none;height:38px;font-size:14px;border-radius:99px;color:var(--mute)}
+.tl button.done{color:var(--ink);border-color:#5a3f2b}
+.tl button.on{color:#1a0d04;background:var(--fire);border-color:var(--fire)}
+.pthead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.pthead h3{font:700 20px/1.3 "Reem Kufi";margin:0}
+.pthead small{color:var(--mute);font-size:14px}
+.cnt{font:700 clamp(40px,7vw,60px)/1 "Reem Kufi";color:var(--fire);white-space:nowrap}
+.cnt span{font:400 15px "IBM Plex Sans Arabic";color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:2px;direction:ltr}
+.cell{aspect-ratio:1;border:0;padding:0;min-width:0;height:auto;border-radius:3px;background:#2a1f17;color:#6b5848;font:600 13px/1 system-ui,sans-serif;transition:background .6s,color .6s,box-shadow .6s}
+.cell span{display:none}
+@media(min-width:1000px){.cell span{display:inline}}
+.cell.lit{background:var(--c);color:#140b05;box-shadow:0 0 8px var(--c)}
+.cell.new{animation:pop 1.1s ease}
+@keyframes pop{0%{transform:scale(2);z-index:2}100%{transform:scale(1)}}
+.spacer{grid-column:1/-1;height:8px}
+.info{min-height:1.7em;color:var(--mute);font-size:15px;margin-top:10px}
+.note{color:var(--mute);font-size:13px;margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+#obj .o{transform-box:fill-box;transform-origin:50% 100%;animation:rise 1.2s .55s both cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.7)}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl .5s ease-in-out infinite alternate}
+@keyframes fl{to{transform:scaleY(1.1) scaleX(.92)}}
+.spin{transform-box:fill-box;transform-origin:center;animation:sp .12s linear infinite}
+@keyframes sp{50%{transform:scaleY(.1)}}
+.smoke{animation:sm 3s ease-out infinite}
+@keyframes sm{from{opacity:.7;transform:translate(0,0)}to{opacity:0;transform:translate(-30px,-60px) scale(1.8)}}
+.wire{stroke-dasharray:5 9;animation:da 1.2s linear infinite}
+@keyframes da{to{stroke-dashoffset:-28}}
+#sky stop{transition:stop-color 1.6s}
+#stars,#sun,#city{transition:opacity 1.6s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>من الصخرة إلى الذكاء</h1>
+<p>رحلة الإنسان مع عناصر الأرض: من أول حجر كسره إلى العقل الاصطناعي.</p>
+</header>
+<main>
+<div class="stage" id="stage">
+<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" style="stop-color:#3a2340"/><stop id="s2" offset="1" style="stop-color:#e08a4f"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffd36b" stop-opacity=".85"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
+<linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#a855f7"/></linearGradient>
+<filter id="bl"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<rect width="800" height="320" fill="url(#sky)"/>
+<g id="stars"></g>
+<circle id="sun" cx="300" cy="78" r="28" fill="#ffe3a1"/>
+<path d="M0,320 C120,268 220,292 320,300 C430,258 560,286 640,294 C710,278 760,290 800,284 L800,320Z" fill="#000" opacity=".28"/>
+<g id="city"></g>
+<rect y="316" width="800" height="10" fill="#7a5532"/>
+<rect y="326" width="800" height="50" fill="#5a3b22"/>
+<rect y="376" width="800" height="50" fill="#452c19"/>
+<rect y="426" width="800" height="74" fill="#2f1e11"/>
+<g id="veins"></g>
+<g transform="translate(170,320)" fill="#120c08" stroke="#120c08" stroke-linecap="round" stroke-width="7">
+<circle cy="-80" r="10" stroke="none"/><path d="M0,-68 L0,-30 M0,-60 L-15,-38 M0,-60 L17,-44 M0,-30 L-11,0 M0,-30 L11,0" fill="none"/>
+</g>
+<g id="obj" transform="translate(450,205)"></g>
+<g id="pt"></g>
+</svg>
+<div class="yr" id="yr"></div>
+<div class="num" id="num"></div>
+<div class="bar" id="bar"></div>
+</div>
+
+<div class="below">
+<section class="cap" aria-live="polite">
+<h2 id="tt"></h2>
+<p id="dd"></p>
+<div class="chips" id="chips"></div>
+<div class="ctl">
+<button id="prev" aria-label="السابق">→</button>
+<button id="play">إيقاف</button>
+<button id="next" aria-label="التالي">←</button>
+</div>
+<nav class="tl" id="tl" aria-label="العصور"></nav>
+</section>
+<section class="pt">
+<div class="pthead">
+<div><h3>الجدول الدوري يمتلئ</h3><small>العناصر التي سخّرها الإنسان حتى هذا العصر</small></div>
+<div class="cnt" id="cnt">٠ <span>من ١١٨</span></div>
+</div>
+<div class="grid" id="grid"></div>
+<div class="info" id="info">المس أي خانة لتعرف العنصر ومتى دخل القصة.</div>
+</section>
+</div>
+<p class="note">التواريخ تقريبية، والعناصر المضاءة هي أهم ما دخل صناعة كل عصر وليست قائمة كاملة. الهاتف الذكي وحده يحوي نحو ستين عنصراً. · <a style="color:#ffb37a" href="../industry-tree/">الجزء الثاني: شجرة الصناعة</a> · <a style="color:#ffb37a" href="../take-it-apart/">الجزء الثالث: فكّك أي شيء</a></p>
+</main>
+
+<script>
+{
+const SYM="H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og".split(' ');
+const AR={Si:'سيليكون',O:'أكسجين',C:'كربون',Al:'ألمنيوم',Ca:'كالسيوم',Na:'صوديوم',Cu:'نحاس',Au:'ذهب',Sn:'قصدير',As:'زرنيخ',Pb:'رصاص',Ag:'فضة',Fe:'حديد',Hg:'زئبق',S:'كبريت',Zn:'زنك',Ni:'نيكل',Co:'كوبالت',H:'هيدروجين',N:'نيتروجين',Pt:'بلاتين',Mn:'منغنيز',Cr:'كروم',W:'تنغستن',K:'بوتاسيوم',Ne:'نيون',Mg:'مغنيسيوم',F:'فلور',Cl:'كلور',Br:'بروم',Ti:'تيتانيوم',Nb:'نيوبيوم',Mo:'موليبدنوم',V:'فاناديوم',Be:'بيريليوم',Re:'رينيوم',Xe:'زينون',Ga:'غاليوم',Ge:'جرمانيوم',B:'بورون',P:'فسفور',Sb:'أنتيمون',Ar:'أرغون',Li:'ليثيوم',In:'إنديوم',Ta:'تانتالوم',Nd:'نيوديميوم',Pr:'براسيوديميوم',Dy:'ديسبروسيوم',Tb:'تيربيوم',Eu:'يوروبيوم',Y:'إيتريوم',La:'لانثانوم',Gd:'غادولينيوم',Ce:'سيريوم',Hf:'هافنيوم',Ru:'روثينيوم',Er:'إربيوم',He:'هيليوم',Kr:'كريبتون',Pd:'بالاديوم',Zr:'زركونيوم',Cs:'سيزيوم'};
+const E=[
+{y:'قبل ~٢٫٦ مليون سنة',s:'الحجر',t:'الحجر الأول',c:'#a9b8c8',sky:['#3a2340','#e08a4f'],k:0,o:'axe',el:['Si','O'],d:'أول ما فعله الإنسان: كسر حجر الصوّان ليصنع حافة حادة يقطع بها. والصوّان في أصله سيليكون وأكسجين، وهما نفس العنصرين اللذين ستُصنع منهما رقائق الكمبيوتر بعد ملايين السنين.'},
+{y:'قبل ~مليون سنة',s:'النار',t:'ترويض النار',c:'#ff8a3d',sky:['#140f24','#7a3524'],k:1,o:'fire',el:['C'],d:'سيطر الإنسان على النار فصار يطبخ ويتدفأ ويحمي نفسه. وما تبقّى منها، أي الفحم، هو كربون شبه خالص. الكربون نفسه سيصنع لاحقاً الفولاذ والنفط والبلاستك.'},
+{y:'قبل ~٢٠ ألف سنة',s:'الطين',t:'الطين والفخار',c:'#d98a55',sky:['#4a6a8f','#e7c08b'],k:0,o:'pot',el:['Al','Ca','Na'],d:'شوى الإنسان الطين بالنار فصار فخاراً، وفي سومر جنوب العراق صار الطين أول «ورق» تُكتب عليه الكتابة المسمارية. والطين غني بالألمنيوم، لكن استخراجه سيتأخر آلاف السنين.'},
+{y:'~٥٠٠٠ ق.م',s:'النحاس',t:'النحاس والذهب',c:'#e0894a',sky:['#5b88b5','#f0d39a'],k:0,o:'ingot',el:['Cu','Au'],d:'وجد الإنسان الذهب لامعاً جاهزاً على الأرض. أما النحاس فتعلّم أن يصهره بالنار من صخور خضراء، وهذه أول عملية تعدين حقيقية في التاريخ.'},
+{y:'~٣٣٠٠ ق.م',s:'البرونز',t:'البرونز والعجلة',c:'#c9a25f',sky:['#6b9cc8','#f3dca8'],k:0,o:'wheel',el:['Sn','As','Pb','Ag'],d:'خلط الإنسان النحاس بالزرنيخ ثم بالقصدير فحصل على البرونز، وهو أقسى وأمتن. وفي بلاد الرافدين ظهرت من أقدم العجلات في التاريخ.'},
+{y:'~١٢٠٠ ق.م',s:'الحديد',t:'عصر الحديد',c:'#b8c2cc',sky:['#577fa8','#e6c58d'],k:0,o:'sword',el:['Fe','Hg','S'],d:'الحديد أكثر انتشاراً من النحاس بكثير لكنه يحتاج حرارة أعلى. حين أتقنه الإنسان صار السيف والمحراث في يد الجميع، واكتملت معه المعادن السبعة التي عرفها القدماء.'},
+{y:'١٧١٢–١٧٦٩م',s:'البخار',t:'الفحم والبخار',c:'#9aa0a8',sky:['#55555c','#c4a27a'],k:0,o:'train',el:['Zn','Ni','Co','H','N','Pt'],d:'محرك نيوكومن ثم محرك واط: الفحم يغلي الماء والبخار يحرّك الآلات والقطارات. وخلال القرن الثامن عشر بدأ العلماء يكتشفون عناصر جديدة واحداً بعد آخر: الزنك والنيكل والكوبالت والهيدروجين والنيتروجين.'},
+{y:'١٨٥٦م',s:'الفولاذ',t:'الفولاذ والكرينات',c:'#f0b429',sky:['#4f5a66','#b9a58a'],k:0,o:'crane',el:['Mn','Cr'],d:'طريقة بسمر حوّلت الحديد إلى فولاذ رخيص بكميات هائلة، فقامت السكك والجسور والكرينات وناطحات السحاب. أضيف المنغنيز ليقوّيه، ثم الكروم ليصير فولاذاً لا يصدأ.'},
+{y:'١٨٠٠–١٨٧٩م',s:'الكهرباء',t:'الكهرباء والضوء',c:'#ffd36b',sky:['#141b33','#3d3a5c'],k:1,o:'bulb',el:['W','K','Ne'],d:'بطارية فولتا ثم مصباح إديسون. صار النحاس عروق الكهرباء، والتحليل الكهربائي كشف عناصر مخفية كالبوتاسيوم، والتنغستن صار فتيلاً يتوهج دون أن يذوب.'},
+{y:'١٨٨٦–١٩٠٣م',s:'الطيران',t:'الألمنيوم والطيران',c:'#cfd8e3',sky:['#3f86c9','#bfe0f5'],k:0,o:'plane',el:['Mg','F'],d:'عام ١٨٨٦ صار الألمنيوم رخيصاً بالتحليل الكهربائي مع الكريوليت الذي يحوي الفلور. وبعد ١٧ سنة طار الأخوان رايت ومحرك طائرتهم من الألمنيوم. العنصر الذي كان في الطين منذ ٢٠ ألف سنة صار يطير.'},
+{y:'١٨٥٩–١٩٠٧م',s:'النفط',t:'النفط والبلاستك',c:'#5fb3a8',sky:['#2f4a6b','#d69a5b'],k:0,o:'oil',el:['Cl','Br'],d:'حُفرت من أوائل آبار النفط التجارية سنة ١٨٥٩، ثم ظهر أول بلاستك صناعي (الباكلايت) سنة ١٩٠٧. النفط كربون وهيدروجين، أي الفحم القديم بشكل جديد. ودخل الكلور في بلاستك PVC.'},
+{y:'١٩٥٧–١٩٦٩م',s:'الفضاء',t:'الصواريخ والفضاء',c:'#ff5d4a',sky:['#03040c','#1c2350'],k:1,o:'rocket',el:['Ti','Nb','Mo','V','Be','Re','Xe'],d:'من سبوتنيك إلى الهبوط على القمر. الصاروخ يحتاج سبائك تتحمل حرارة وضغطاً هائلين: تيتانيوم ونيوبيوم ورينيوم وموليبدنوم، وغاز الزينون لمحركات الدفع الأيوني.'},
+{y:'١٩٤٧–١٩٧١م',s:'الرقائق',t:'السيليكون والرقائق',c:'#5ad19a',sky:['#0c1a2a','#1f4a5a'],k:1,o:'chip',el:['Ga','Ge','B','P','Sb','Ar'],d:'الترانزستور سنة ١٩٤٧، ثم أول معالج سنة ١٩٧١ بنحو ٢٣٠٠ ترانزستور. عاد الإنسان إلى الرمل، إلى السيليكون نفسه الذي كان في حجره الأول، وطعّمه بالبورون والفسفور ليصنع عقلاً إلكترونياً.'},
+{y:'١٩٩١–٢٠٠٧م',s:'الموبايل',t:'الموبايل والليثيوم',c:'#a78bfa',sky:['#141433','#3b2f6b'],k:1,o:'phone',el:['Li','In','Ta','Nd','Pr','Dy','Tb','Eu','Y','La','Gd','Ce'],d:'بطارية الليثيوم أيون سنة ١٩٩١ ثم الهاتف الذكي سنة ٢٠٠٧. في جيبك اليوم نحو ٦٠ عنصراً: إنديوم في الشاشة، وتانتالوم في المكثفات، ونيوديميوم في السماعة والهزّاز.'},
+{y:'٢٠١٢–اليوم',s:'الذكاء',t:'الذكاء الاصطناعي',c:'#67e8f9',sky:['#060a1c','#24145a'],k:1,o:'ai',el:['Hf','Ru','Er','He','Kr','Pd','Zr','Cs'],d:'شرائح اليوم تحمل عشرات المليارات من الترانزستورات وتدرّب نماذج تفهم اللغة وتكتب وترسم. الهافنيوم في بوابات الترانزستور، والإربيوم في ألياف نقل البيانات، والهيليوم والكريبتون في مصانع الرقائق.'},
+{y:'الخلاصة',s:'الخلاصة',t:'كل شيء… من الأرض',c:'#ff7a1a',sky:['#0b1530','#c96a2a'],k:0,o:'globe',el:[],d:'من حجر صوّان إلى عقل اصطناعي: لم تتغير العناصر، بل زادت معرفتنا بها. كل ما تراه في الشارع كان يوماً صخرة تحت أقدامنا. التالي: «شجرة الصناعة»، حيث تبني هذه الرحلة بيدك.'}];
+const V=[[90,350,26,8],[300,358,30,9],[620,352,24,7],[720,395,30,9],[180,402,34,10],[470,384,28,8],[560,432,32,9],[60,444,26,8],[380,448,36,10],[690,468,28,8],[250,474,30,9],[140,486,24,7],[520,482,26,8],[770,440,20,7],[30,384,18,6],[420,412,22,7]];
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const ar=n=>n.toLocaleString('ar-EG');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SH='<ellipse cx="0" cy="114" rx="95" ry="10" fill="#000" opacity=".35"/>';
+const O={
+axe:()=>SH+`<g class="o"><path d="M0,-90 C45,-60 62,30 36,95 C16,114 -16,114 -36,95 C-62,30 -45,-60 0,-90Z" fill="#7d8590"/><path d="M0,-90 C10,-30 6,40 0,108" stroke="#5c636c" stroke-width="3" fill="none"/><path d="M-32,-22 L0,0 L32,-26 M-42,40 L0,56 L44,38" stroke="#b3bac2" stroke-width="2" fill="none" opacity=".7"/></g>`,
+fire:()=>`<circle cx="0" cy="40" r="140" fill="url(#glow)" opacity=".7"/>`+SH+`<g class="o"><rect x="-85" y="88" width="170" height="20" rx="10" fill="#5b3a20" transform="rotate(-10 0 98)"/><rect x="-85" y="88" width="170" height="20" rx="10" fill="#6d4526" transform="rotate(10 0 98)"/><path class="flame" d="M0,92 C-62,62 -42,0 -12,-62 C0,-22 20,-32 14,-84 C62,-22 72,52 0,92Z" fill="#ff7a1a"/><path class="flame" d="M0,92 C-30,72 -20,30 0,2 C10,30 25,20 22,-10 C46,30 36,76 0,92Z" fill="#ffd23f"/></g>`,
+pot:()=>SH+`<g class="o"><path d="M-55,-82 L15,-82 L10,-66 C62,-40 66,62 20,108 L-90,108 C-136,62 -130,-40 -60,-66Z" fill="#b5643a"/><ellipse cx="-20" cy="-82" rx="36" ry="7" fill="#7a3d1f"/><path d="M-110,10 l12,-14 12,14 12,-14 12,14 12,-14 12,14 12,-14 12,14 12,-14 12,14" stroke="#e9b48a" stroke-width="4" fill="none"/><rect x="50" y="40" width="58" height="70" rx="8" fill="#caa073"/><path d="M60,56 l8,4 M74,56 l8,4 M88,56 l8,4 M60,72 l8,4 M80,72 l8,4 M64,88 l8,4 M84,88 l8,4" stroke="#7d5a37" stroke-width="3"/></g>`,
+ingot:()=>SH+`<g class="o"><path d="M-95,110 L95,110 L72,60 L-72,60Z" fill="#c8743a"/><path d="M-72,60 L72,60 L64,50 L-64,50Z" fill="#e59a62"/><circle cx="0" cy="-20" r="42" fill="none" stroke="#f2c14e" stroke-width="15"/><path d="M-28,-48 A42,42 0 0 1 20,-56" stroke="#fff4c2" stroke-width="4" fill="none"/></g>`,
+wheel:()=>SH+`<g class="o"><circle cx="0" cy="18" r="88" fill="#8b5a2b" stroke="#c9a25f" stroke-width="10"/><path d="M-32,-64 V100 M32,-64 V100" stroke="#6b4220" stroke-width="5"/><circle cx="0" cy="18" r="18" fill="#c9a25f"/><circle cx="0" cy="18" r="6" fill="#5a3a1c"/></g>`,
+sword:()=>SH+`<g class="o"><path d="M-12,48 L12,48 L10,-96 L0,-118 L-10,-96Z" fill="#a9b2bb"/><path d="M0,-112 V46" stroke="#7d8790" stroke-width="2"/><rect x="-44" y="48" width="88" height="11" rx="4" fill="#5d4a3a"/><rect x="-7" y="59" width="14" height="36" fill="#3d2b1f"/><circle cx="0" cy="102" r="10" fill="#5d4a3a"/></g>`,
+train:()=>SH+`<g class="o"><circle class="smoke" cx="-66" cy="-48" r="14" fill="#bbb"/><circle class="smoke" cx="-60" cy="-62" r="18" fill="#999" style="animation-delay:1s"/><rect x="-80" y="-34" width="24" height="46" fill="#222"/><rect x="-86" y="-40" width="36" height="10" fill="#333"/><rect x="-100" y="10" width="130" height="54" rx="26" fill="#2b2b2f"/><rect x="28" y="-24" width="66" height="88" fill="#8b2a1e"/><rect x="22" y="-32" width="78" height="10" fill="#5a1a12"/><rect x="42" y="-12" width="36" height="26" fill="#ffd36b" opacity=".85"/><path d="M-100,64 L-122,100 L-96,100Z" fill="#555"/><g fill="#3a3a3a" stroke="#a0a0a0" stroke-width="4"><circle cx="-66" cy="86" r="22"/><circle cx="-12" cy="86" r="22"/><circle cx="62" cy="80" r="28"/></g></g>`,
+crane:()=>{let m='',j='';for(let y=105;y>-90;y-=20)m+=`${y%40?-70:-45},${y} `;for(let x=-130;x<110;x+=20)j+=`${x},${x%40?-95:-80} `;return SH+`<g class="o" stroke="#f0b429" stroke-width="5" fill="none"><path d="M-70,110 V-95 M-45,110 V-95 M-130,-95 H110 M-130,-80 H110"/><polyline points="${m}"/><polyline points="${j}"/><rect x="-140" y="-80" width="34" height="34" fill="#666" stroke="none"/><path d="M80,-80 V12" stroke="#ccc" stroke-width="2"/><path d="M80,12 q-8,10 0,16" stroke="#ccc" stroke-width="3"/><rect x="40" y="30" width="80" height="12" fill="#c0c6cc" stroke="none"/></g>`},
+bulb:()=>`<circle cx="0" cy="-30" r="150" fill="url(#glow)"/>`+SH+`<g class="o"><circle cx="0" cy="-30" r="62" fill="#fff3c4" fill-opacity=".25" stroke="#ffe9a8" stroke-width="3"/><path d="M-26,24 L-24,44 H24 L26,24" fill="#fff3c4" fill-opacity=".2" stroke="#ffe9a8" stroke-width="3"/><path d="M-12,30 L-8,-30 L-2,-14 L4,-34 L8,-14 L12,30" stroke="#ffd36b" stroke-width="4" fill="none" filter="url(#bl)"/><path d="M-12,30 L-8,-30 L-2,-14 L4,-34 L8,-14 L12,30" stroke="#fff" stroke-width="2" fill="none"/><rect x="-26" y="44" width="52" height="44" rx="5" fill="#9aa0a7"/><path d="M-26,56 H26 M-26,68 H26 M-26,80 H26" stroke="#6c7178" stroke-width="3"/><path d="M-12,88 H12 L6,102 H-6Z" fill="#444"/></g>`,
+plane:()=>`<ellipse cx="0" cy="114" rx="70" ry="7" fill="#000" opacity=".18"/><g class="o"><g transform="translate(0,-40) rotate(-6)"><path d="M-160,-20 H-130 M-170,4 H-135 M-150,26 H-125" stroke="#fff" stroke-width="3" opacity=".6"/><path d="M-110,-6 C-60,-15 60,-16 100,-8 C116,-5 116,8 100,10 C60,16 -60,12 -110,4Z" fill="#e3e8ee"/><path d="M-108,-4 L-94,-4 L-116,-50 L-128,-50Z" fill="#c4ccd5"/><ellipse cx="-102" cy="6" rx="24" ry="4" fill="#aab3bd"/><ellipse cx="10" cy="5" rx="56" ry="9" fill="#b3bcc6"/><g fill="#3a6fa8"><circle cx="60" cy="-4" r="4"/><circle cx="40" cy="-5" r="4"/><circle cx="20" cy="-5" r="4"/><circle cx="0" cy="-5" r="4"/></g><ellipse class="spin" cx="116" cy="1" rx="3" ry="34" fill="#555"/></g></g>`,
+oil:()=>SH+`<g class="o"><g stroke="#2b2b2b" stroke-width="6" fill="none"><path d="M-50,110 L-12,-100 H12 L50,110 M-40,60 H40 M-30,10 H30 M-21,-40 H21 M-40,60 L30,10 M-30,10 L21,-40"/></g><rect x="-20" y="-110" width="40" height="10" fill="#2b2b2b"/><rect x="-115" y="50" width="44" height="60" rx="5" fill="#1f4e79"/><path d="M-115,70 H-71 M-115,90 H-71" stroke="#173a5c" stroke-width="4"/><path d="M82,110 H118 V50 C118,38 108,34 106,24 V12 H94 V24 C92,34 82,38 82,50Z" fill="#7fd0ff" fill-opacity=".55" stroke="#bfe8ff" stroke-width="2"/><rect x="92" y="4" width="16" height="9" fill="#5fb3a8"/></g>`,
+rocket:()=>`<g class="o"><circle cx="-50" cy="110" r="30" fill="#bbb" opacity=".5"/><circle cx="45" cy="112" r="34" fill="#ccc" opacity=".5"/><g transform="translate(0,-20)"><path class="flame" d="M-18,62 Q0,150 18,62Z" fill="#ff7a1a"/><path class="flame" d="M-10,62 Q0,118 10,62Z" fill="#ffd23f"/><rect x="-26" y="-90" width="52" height="152" rx="10" fill="#eef1f4"/><path d="M-26,-88 Q0,-152 26,-88Z" fill="#d9443a"/><path d="M-26,20 L-52,66 L-26,56Z M26,20 L52,66 L26,56Z" fill="#d9443a"/><circle cx="0" cy="-46" r="11" fill="#4aa3df" stroke="#9aa5b1" stroke-width="3"/></g></g>`,
+chip:()=>{let p='';for(let k=0;k<7;k++){const q=-60+k*20;p+=`<rect x="${q-4}" y="-94" width="8" height="18"/><rect x="${q-4}" y="76" width="8" height="18"/><rect x="-94" y="${q-4}" width="18" height="8"/><rect x="76" y="${q-4}" width="18" height="8"/>`}return SH+`<g class="o"><g fill="#d4ad55">${p}</g><rect x="-78" y="-78" width="156" height="156" rx="8" fill="#1d2024"/><rect x="-42" y="-42" width="84" height="84" rx="4" fill="#2f5d4c" stroke="#5ad19a" stroke-width="2"/><path d="M-42,-14 H42 M-42,14 H42 M-14,-42 V42 M14,-42 V42" stroke="#5ad19a" stroke-width="1.5" opacity=".7"/></g>`},
+phone:()=>{let g='';for(let r=0;r<4;r++)for(let c=0;c<3;c++)g+=`<rect x="${-36+c*28}" y="${-76+r*32}" width="20" height="20" rx="6" fill="#fff" opacity=".8"/>`;return SH+`<g class="o"><rect x="-56" y="-112" width="112" height="220" rx="20" fill="#111" stroke="#666" stroke-width="3"/><rect x="-48" y="-100" width="96" height="196" rx="12" fill="url(#scr)"/><rect x="-14" y="-96" width="28" height="7" rx="4" fill="#111"/>${g}</g>`},
+ai:()=>{const L=[[-110,[-66,-22,22,66]],[0,[-88,-44,0,44,88]],[110,[-44,0,44]]];let l='',n='';for(let a=0;a<2;a++)for(const y1 of L[a][1])for(const y2 of L[a+1][1])l+=`<path class="wire" d="M${L[a][0]},${y1} L${L[a+1][0]},${y2}"/>`;for(const [x,ys] of L)for(const y of ys)n+=`<circle cx="${x}" cy="${y}" r="11"/>`;return `<circle cx="0" cy="0" r="150" fill="url(#glow)" opacity=".35"/><g class="o"><g stroke="#67e8f9" stroke-width="2" opacity=".75" fill="none">${l}</g><g fill="#0b1a33" stroke="#67e8f9" stroke-width="4">${n}</g></g>`},
+globe:()=>`<circle cx="0" cy="10" r="140" fill="url(#glow)" opacity=".45"/><g class="o"><circle cx="0" cy="10" r="96" fill="#1e5aa8" stroke="#9fd3ff" stroke-width="3"/><g fill="#3f9b5a"><path d="M-50,-50 C-20,-70 10,-50 0,-25 C-10,-5 -40,-10 -45,10 C-50,30 -70,10 -75,-15 C-78,-35 -65,-45 -50,-50Z"/><path d="M20,0 C45,-10 70,10 60,40 C50,70 30,80 20,60 C10,40 0,20 20,0Z"/><path d="M-30,50 C-10,45 0,65 -15,80 C-30,90 -45,70 -30,50Z"/></g></g>`};
+
+// static scene layers
+let st='';for(let i=0;i<70;i++){const x=(i*137.5)%800,y=(i*71.3)%290,r=(i%3?1:1.8);st+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="#fff" opacity="${.4+(i%5)/10}"/>`}
+$('stars').innerHTML=st;
+$('veins').innerHTML=V.map((v,i)=>`<ellipse id="v${i}" cx="${v[0]}" cy="${v[1]}" rx="${v[2]}" ry="${v[3]}" fill="#4a3626"/>`).join('');
+function city(i){if(i<6)return '';let s='',r=7;const lvl=Math.min(i,14)-5;for(let k=0;k<23;k++){r=(r*9301+49297)%233280;const q=r/233280,x=k*36-6,h=12+q*(16+lvl*15),w=24+q*12;s+=`<rect x="${x}" y="${(320-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="#0d0a10" opacity=".6"/>`;if(i<8&&k%5==1)s+=`<rect x="${x+6}" y="${(300-h).toFixed(1)}" width="7" height="22" fill="#0d0a10" opacity=".6"/><circle class="smoke" cx="${x+10}" cy="${(292-h).toFixed(1)}" r="9" fill="#888"/>`;if(i>=8)for(let wy=320-h+8;wy<312;wy+=12)if(((k*7+wy)|0)%3==0)s+=`<rect x="${x+5}" y="${wy.toFixed(1)}" width="5" height="5" fill="#ffd27a" opacity=".85"/>`}return s}
+
+// periodic table
+function pos(z){if(z==1)return[1,1];if(z==2)return[1,18];if(z<=4)return[2,z-2];if(z<=10)return[2,z+8];if(z<=12)return[3,z-10];if(z<=18)return[3,z];if(z<=36)return[4,z-18];if(z<=54)return[5,z-36];if(z<=56)return[6,z-54];if(z<=71)return[9,z-54];if(z<=86)return[6,z-68];if(z<=88)return[7,z-86];if(z<=103)return[10,z-86];return[7,z-100]}
+const EI={};E.forEach((e,i)=>e.el.forEach(s=>EI[s]=i));
+$('grid').innerHTML='<div class="spacer" style="grid-row:8"></div>'+SYM.map((s,i)=>{const[r,c]=pos(i+1);return `<button class="cell" id="c-${s}" style="grid-row:${r};grid-column:${c}" aria-label="${s}"><span>${s}</span></button>`}).join('');
+$('grid').addEventListener('click',ev=>{const b=ev.target.closest('.cell');if(!b)return;const s=b.id.slice(2),k=EI[s];$('info').textContent=(k!=null&&k<=cur)?`${s} — ${AR[s]} — دخل القصة في عصر «${E[k].t}»`:(k!=null?`${s} — ${AR[s]} — سيظهر في عصر «${E[k].t}»`:`${s} — لم يدخل هذه القصة بعد`)});
+
+$('tl').innerHTML=E.map((e,i)=>`<button data-i="${i}">${e.s}</button>`).join('');
+$('tl').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)go(+b.dataset.i)});
+
+let cur=-1,playing=true,el=0,last=performance.now(),tok=0;const DUR=9000;
+function go(i,first){
+  const prev=cur;cur=i;el=0;const e=E[i];
+  $('s1').style.stopColor=e.sky[0];$('s2').style.stopColor=e.sky[1];
+  $('stars').style.opacity=e.k?1:0;
+  const sun=$('sun');sun.setAttribute('r',e.k?18:30);sun.setAttribute('fill',e.k?'#e9e4d6':'#ffe3a1');sun.style.opacity=i==11?0:1;
+  $('city').innerHTML=city(i);
+  V.forEach((v,k)=>{const ve=$('v'+k);ve.setAttribute('fill',k<=i?E[k].c:'#4a3626');ve.style.filter=k==i?'drop-shadow(0 0 6px '+E[k].c+')':''});
+  $('obj').innerHTML=O[e.o]();
+  $('yr').textContent=e.y;$('num').textContent=`${ar(i+1)} / ${ar(E.length)}`;
+  $('tt').textContent=e.t;$('dd').textContent=e.d;
+  $('chips').innerHTML=e.el.map(s=>`<span class="chip" style="--c:${e.c}"><b>${s}</b>${AR[s]}</span>`).join('');
+  let n=0;SYM.forEach(s=>{const c=$('c-'+s),k=EI[s];const on=k!=null&&k<=i;c.classList.toggle('lit',on);c.classList.remove('new');if(on){n++;c.style.setProperty('--c',E[k].c)}});
+  if(prev!=i)e.el.forEach(s=>{const c=$('c-'+s);void c.offsetWidth;c.classList.add('new')});
+  $('cnt').innerHTML=`${ar(n)} <span>من ${ar(118)}</span>`;
+  document.querySelectorAll('#tl button').forEach((b,k)=>{b.classList.toggle('on',k==i);b.classList.toggle('done',k<i)});
+  if(!first){const ab=document.querySelector('#tl .on');const tl=$('tl');tl.scrollTo({left:ab.offsetLeft-tl.clientWidth/2+ab.clientWidth/2,behavior:'smooth'})}
+  if(i<15)burst(i);
+  if(i==E.length-1){playing=false}
+  upd();
+}
+function burst(i){
+  if(reduce)return;const my=++tok,g=$('pt');g.innerHTML='';const[vx,vy,rx,ry]=V[i],col=E[i].c,P=[];
+  for(let k=0;k<36;k++){const c=document.createElementNS(NS,'circle');c.setAttribute('r',2+Math.random()*2.5);c.setAttribute('fill',col);g.appendChild(c);P.push({c,x:vx+(Math.random()-.5)*rx*2,y:vy+(Math.random()-.5)*ry*2,d:k*28,cx:vx+(Math.random()-.5)*200})}
+  const t0=performance.now();
+  const step=now=>{if(my!=tok)return;let alive=0;for(const p of P){let t=(now-t0-p.d)/1300;if(t<0){p.c.setAttribute('opacity',0);alive++;continue}if(t>1){p.c.setAttribute('opacity',0);continue}alive++;const u=1-t,x=u*u*p.x+2*u*t*p.cx+t*t*450,y=u*u*p.y+2*u*t*170+t*t*205;p.c.setAttribute('cx',x.toFixed(1));p.c.setAttribute('cy',y.toFixed(1));p.c.setAttribute('opacity',(1-t*t).toFixed(2))}if(alive)requestAnimationFrame(step);else g.innerHTML=''};
+  requestAnimationFrame(step);
+}
+function upd(){$('play').textContent=playing?'إيقاف':(cur==E.length-1?'إعادة':'تشغيل')}
+$('play').onclick=()=>{if(!playing&&cur==E.length-1){playing=true;go(0);return}playing=!playing;upd()};
+$('next').onclick=()=>{if(cur<E.length-1)go(cur+1)};
+$('prev').onclick=()=>{if(cur>0)go(cur-1)};
+document.addEventListener('keydown',ev=>{if(ev.key=='ArrowLeft')$('next').click();else if(ev.key=='ArrowRight')$('prev').click()});
+const bar=$('bar');
+function tick(now){const dt=now-last;last=now;if(playing){el+=dt;if(el>=DUR&&cur<E.length-1)go(cur+1)}bar.style.width=(cur==E.length-1?100:Math.min(el/DUR,1)*100)+'%';requestAnimationFrame(tick)}
+go(0,true);requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

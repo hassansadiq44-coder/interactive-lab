@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فكّك أي شيء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an engineer's teardown bench — precise, curious, calm
+   IDEA: an exploded-view drawing from a workshop manual, traced back to the mines
+   PICTURE: the object on a dark blueprint bench; on «فكّك» its parts drift apart, labelled
+   COLOUR+TYPE: same earth-black and molten orange as parts one and two, blueprint lines, ore colours; Reem Kufi + IBM Plex Sans Arabic
+   LAYOUT: picker, stage, the three totals, then part → element → the countries it comes from */
+:root{color-scheme:dark;--bg:#120c08;--panel:#1f160f;--panel2:#2a1e15;--ink:#f6ede4;--mute:#c2ad9b;--fire:#ff7a1a;--line:#3d2c1f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1150px;margin:auto;padding:0 max(5vw,16px)}
+header{padding-top:22px}
+h1{font:700 clamp(28px,5vw,46px)/1.1 "Reem Kufi",sans-serif;margin:0}
+header p{margin:6px 0 0;color:var(--mute)}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--fire);outline-offset:2px}
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px}
+.pick button{border-radius:99px;font-weight:600}
+.pick button.on{background:var(--fire);color:#1a0d04;border-color:var(--fire)}
+.stage{position:relative;width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:radial-gradient(90% 80% at 50% 40%,#1c2a3a,#0d141d 70%);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+@media(max-width:600px){.stage{border-radius:14px}.lab{font-size:32px!important}}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;direction:ltr}
+.bar{display:flex;align-items:center;gap:14px;margin-top:12px;flex-wrap:wrap}.bar span{color:var(--mute);font-size:15px}
+.go{background:var(--fire);color:#1a0d04;border:0;font-weight:700;padding:0 28px;box-shadow:0 6px 24px rgba(255,122,26,.45)}
+.part{cursor:pointer;transition:transform 1s cubic-bezier(.5,0,.2,1),opacity .4s}
+.x .part{transform:translate(calc(var(--dx)*1px),calc(var(--dy)*1px))}
+.part:nth-child(2){transition-delay:.05s}.part:nth-child(3){transition-delay:.1s}.part:nth-child(4){transition-delay:.15s}.part:nth-child(5){transition-delay:.2s}.part:nth-child(6){transition-delay:.25s}.part:nth-child(7){transition-delay:.3s}.part:nth-child(8){transition-delay:.35s}
+.lab{opacity:0;transition:opacity .5s;pointer-events:none;font:600 24px "IBM Plex Sans Arabic",sans-serif;fill:#f6ede4;paint-order:stroke;stroke:#0d141d;stroke-width:6px}
+.x .lab{opacity:1;transition-delay:.9s}
+.lead{stroke:#ffb37a;stroke-width:2;opacity:0;transition:opacity .5s}.x .lead{opacity:.8;transition-delay:.9s}
+.xonly{opacity:0;transition:opacity .6s}.x .xonly{opacity:1;transition-delay:.6s}
+.sel-on .part{opacity:.4}.sel-on .part.sel{opacity:1}
+.part.sel .body{filter:drop-shadow(0 0 7px #ffb37a)}
+.tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.tot div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.tot b{display:block;font:700 clamp(28px,5vw,42px)/1.1 "Reem Kufi";color:var(--fire)}
+.tot span{color:var(--mute);font-size:14px}
+.cols{display:grid;gap:24px;margin-top:24px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+h2{font:700 22px/1.3 "Reem Kufi";margin:0 0 10px}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.parts button{min-height:40px;font-size:14px;border-radius:99px}
+.parts button.on{border-color:var(--fire);color:#ffb37a}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-height:120px}
+.card h3{font:700 21px/1.3 "Reem Kufi";margin:0;color:#ffb37a}
+.card p{margin:4px 0 12px}
+.els{display:flex;flex-wrap:wrap;gap:6px}
+.el{display:inline-flex;gap:7px;align-items:baseline;min-height:40px;border-radius:10px;padding:0 12px;font-size:14px}
+.el b{font-family:system-ui,sans-serif;direction:ltr;color:#ffd38a;font-size:15px}
+.el.on{background:#3a2412;border-color:var(--fire)}
+.elcard{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px;min-height:6em}
+.elcard .big{display:flex;gap:12px;align-items:center}
+.elcard .sym{font:700 34px/1 system-ui,sans-serif;direction:ltr;color:var(--fire);background:var(--panel2);border-radius:12px;padding:10px 12px;min-width:64px;text-align:center}
+.elcard h4{margin:0;font:700 19px "Reem Kufi"}
+.elcard small{color:var(--mute);font-size:14px}
+.hint{color:var(--mute)}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.cont{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;transition:background .4s,border-color .4s,opacity .4s}
+.cont h4{margin:0;font:600 15px "IBM Plex Sans Arabic";display:flex;justify-content:space-between;gap:6px}
+.cont h4 i{font-style:normal;color:var(--fire);font-weight:700}
+.cont.off{opacity:.35}
+.cont.hot{background:#3a2412;border-color:var(--fire)}
+.cs{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.cs span{font-size:13px;padding:1px 8px;border-radius:99px;background:var(--panel2);color:var(--mute)}
+.cs span.hot{background:var(--fire);color:#1a0d04;font-weight:600}
+.iraq{outline:1px solid #ffb37a}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);margin:40px 0 0;padding:14px 0 40px}
+footer a{color:#ffb37a}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>فكّك أي شيء</h1>
+<p>اختر شيئاً حديثاً، فكّكه إلى قطعه، ثم تتبّع كل قطعة إلى عناصرها وإلى الأرض التي جاءت منها.</p>
+</header>
+<nav class="pick" id="pick" aria-label="اختر شيئاً"></nav>
+<div class="stage">
+<svg id="sv" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet">
+<defs>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40,0 H0 V40" fill="none" stroke="#2a3b50" stroke-width="1"/></pattern>
+<linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#a855f7"/></linearGradient>
+</defs>
+<rect width="800" height="500" fill="url(#grid)" opacity=".6"/>
+<g id="obj"></g>
+</svg>
+</div>
+<div class="bar"><button class="go" id="go">فكّك</button><span>المس أي قطعة لتعرف عناصرها.</span></div>
+<div class="tot">
+<div><b id="t1">٠</b><span>عنصراً</span></div>
+<div><b id="t2">٠</b><span>دولة تستخرجها</span></div>
+<div><b id="t3">٠</b><span>مناطق من العالم</span></div>
+</div>
+<div class="cols">
+<section>
+<h2>القطع وعناصرها</h2>
+<div class="parts" id="parts"></div>
+<div class="card" id="card"><p class="hint">اضغط «فكّك» ثم المس أي قطعة في الرسم أو من الأزرار أعلاه.</p></div>
+</section>
+<section>
+<h2 id="bt">من أين جاء؟</h2>
+<div class="board" id="board"></div>
+</section>
+</div>
+<footer>
+الدول المذكورة هي أكبر منتجي كل مادة خام حسب بيانات هيئة المسح الجيولوجي الأمريكية (USGS) للسنوات الأخيرة؛ والقطع والعناصر مبسّطة، فالشيء الحقيقي يحوي أكثر بكثير.
+· <a href="../rock-to-ai/">الجزء الأول: من الصخرة إلى الذكاء</a>
+· <a href="../industry-tree/">الجزء الثاني: شجرة الصناعة</a>
+</footer>
+</div>
+
+<script>
+{
+const REG={'آسيا':['الصين','إندونيسيا','ميانمار','الفلبين','كوريا الجنوبية','اليابان','فيتنام','كازاخستان','تايلاند'],'أفريقيا':['الكونغو الديمقراطية','رواندا','غينيا','جنوب أفريقيا','الغابون','زيمبابوي','موزمبيق'],'أمريكا الجنوبية':['تشيلي','بيرو','البرازيل','الأرجنتين'],'أمريكا الشمالية':['الولايات المتحدة','كندا','المكسيك'],'أوروبا وروسيا':['روسيا','النرويج','بولندا'],'أستراليا':['أستراليا'],'الشرق الأوسط':['السعودية','العراق','تركيا']};
+const C2R={};for(const r in REG)REG[r].forEach(c=>C2R[c]=r);
+const RE='خامات الباستناسيت والمونازيت (عناصر أرضية نادرة)';
+const EL={
+Si:['Si','سيليكون','رمل الكوارتز النقي',['الصين','البرازيل','النرويج'],'الصين تنتج معظم السيليكون المعدني في العالم.'],
+Al:['Al','ألمنيوم','خام البوكسيت',['غينيا','أستراليا','الصين'],'البوكسيت يُستخرج في غينيا وأستراليا، أما صهر الألمنيوم فأغلبه في الصين.'],
+Cu:['Cu','نحاس','خامات كبريتيد النحاس',['تشيلي','الكونغو الديمقراطية','بيرو'],'تشيلي أكبر منتج للنحاس في العالم.'],
+Au:['Au','ذهب','عروق الكوارتز ورواسب الأنهار',['الصين','روسيا','أستراليا'],'لا يصدأ، فيبقي التوصيلات الدقيقة نظيفة لسنوات.'],
+Ag:['Ag','فضة','تُستخرج غالباً مع الرصاص والزنك والنحاس',['المكسيك','الصين','بيرو'],'المكسيك أكبر منتج للفضة في العالم.'],
+Sn:['Sn','قصدير','خام الكاسيتيرايت',['الصين','إندونيسيا','ميانمار'],'جزء كبير من قصدير العالم يذهب إلى لحام الدوائر الإلكترونية.'],
+Li:['Li','ليثيوم','صخور السبودومين ومحاليل أحواض الملح',['أستراليا','تشيلي','الصين','الأرجنتين'],'أستراليا تستخرجه من الصخور، وتشيلي والأرجنتين من أحواض الملح.'],
+Co:['Co','كوبالت','يُستخرج مع النحاس والنيكل',['الكونغو الديمقراطية','إندونيسيا'],'الكونغو الديمقراطية تنتج نحو ثلاثة أرباع كوبالت العالم.'],
+Cg:['C','غرافيت (كربون)','مناجم الغرافيت، أو يُصنع من مشتقات النفط',['الصين','موزمبيق'],'القطب السالب في بطارية الليثيوم مصنوع من الغرافيت.'],
+Ni:['Ni','نيكل','خامات اللاتيريت والكبريتيد',['إندونيسيا','الفلبين','روسيا'],'إندونيسيا وحدها تنتج أكثر من نصف نيكل العالم.'],
+In:['In','إنديوم','ناتج جانبي من تكرير الزنك',['الصين','كوريا الجنوبية','اليابان'],'طبقة شفافة رقيقة من أكسيد الإنديوم والقصدير تجعل الشاشة تحس بإصبعك.'],
+Ta:['Ta','تانتالوم','خام الكولتان',['الكونغو الديمقراطية','رواندا','البرازيل'],'مكثفات التانتالوم صغيرة جداً وتخزّن شحنة كبيرة.'],
+Nd:['Nd','نيوديميوم',RE,['الصين','الولايات المتحدة','ميانمار','أستراليا'],'مغناطيس النيوديميوم أقوى مغناطيس دائم شائع، وهو سر صغر السماعات والمحركات.'],
+Dy:['Dy','ديسبروسيوم',RE,['الصين','ميانمار'],'يُضاف إلى المغناطيس ليتحمل الحرارة دون أن يفقد قوته.'],
+Ga:['Ga','غاليوم','ناتج جانبي من تكرير البوكسيت والزنك',['الصين'],'الصين تنتج نحو ٩٨٪ من غاليوم العالم.'],
+W:['W','تنغستن','خامات الولفراميت والشيليت',['الصين','فيتنام'],'ثقل صغير من التنغستن يدور في محرك الهزاز فيهتز الهاتف.'],
+Fe:['Fe','حديد','خام الهيماتيت',['أستراليا','البرازيل','الصين'],'أستراليا والبرازيل أكبر مصدّرين لخام الحديد.'],
+Mn:['Mn','منغنيز','خام البيرولوسيت',['جنوب أفريقيا','الغابون','أستراليا'],'لا يكاد يوجد فولاذ حديث بلا منغنيز.'],
+Cr:['Cr','كروم','خام الكروميت',['جنوب أفريقيا','كازاخستان','تركيا'],'الكروم يجعل الفولاذ لا يصدأ ويتحمل الحرارة.'],
+Pt:['Pt','بلاتين','صخور نارية عميقة مع النيكل والنحاس',['جنوب أفريقيا','روسيا','زيمبابوي'],'جنوب أفريقيا تنتج معظم بلاتين العالم.'],
+Pd:['Pd','بالاديوم','صخور نارية عميقة مع النيكل والنحاس',['روسيا','جنوب أفريقيا'],'يحوّل غازات العادم السامة إلى غازات أقل ضرراً.'],
+Pb:['Pb','رصاص','خام الغالينا',['الصين','أستراليا','بيرو'],'بطارية السيارة التقليدية من الرصاص وحمض الكبريتيك.'],
+Zn:['Zn','زنك','خام السفاليريت',['الصين','بيرو','أستراليا'],'طبقة زنك (جلفنة) تحمي الفولاذ من الصدأ.'],
+S:['S','كبريت','يُستخرج من تنقية النفط والغاز',['الصين','الولايات المتحدة','روسيا','السعودية'],'الكبريت يقوّي المطاط في الإطارات، وهذه العملية اسمها الفلكنة.'],
+oil:['C H','نفط','حقول النفط',['الولايات المتحدة','السعودية','روسيا','العراق'],'العراق من أكبر منتجي النفط في العالم. ومن النفط يأتي الوقود والبلاستك والأكريليك.'],
+rub:['C H','مطاط طبيعي','عصارة شجرة المطاط',['تايلاند','إندونيسيا','فيتنام'],'الإطار خليط من مطاط طبيعي ومطاط صناعي من النفط وأسود الكربون.'],
+Ti:['Ti','تيتانيوم','خامات الإلمنيت والروتيل',['الصين','موزمبيق','جنوب أفريقيا'],'قوي كالفولاذ وأخف منه بنحو ٤٠٪.'],
+Re:['Re','رينيوم','ناتج جانبي من الموليبدنوم',['تشيلي','الولايات المتحدة','بولندا'],'من أندر العناصر، ويجعل شفرات المحرك النفاث تتحمل حرارة هائلة.'],
+Nb:['Nb','نيوبيوم','خام البيروكلور',['البرازيل','كندا'],'البرازيل تنتج نحو ٩٠٪ من نيوبيوم العالم.'],
+O:['O','أكسجين سائل','يُفصل من الهواء بالتبريد الشديد',[],'يُبرَّد الهواء إلى نحو ١٨٣ درجة تحت الصفر فيصير الأكسجين سائلاً. مصدره الهواء في كل مكان.'],
+Cf:['C','ألياف الكربون','تُصنع من مشتقات النفط',['اليابان','الولايات المتحدة','الصين'],'نحو نصف وزن هيكل طائرة مثل بوينغ ٧٨٧ من مواد مركبة.'],
+As:['As','زرنيخ','ناتج جانبي من صهر النحاس والذهب',['بيرو','الصين'],'خلايا الغاليوم-أرسنيد الشمسية أكفأ من خلايا السيليكون، لذلك تُستخدم في الفضاء.']};
+const lab=(x,y,t,a='middle')=>`<text class="lab" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+// phone layers (isometric)
+const ISO='matrix(.7,.36,-.7,.36,0,0)';
+const layer=(i,flat,name)=>{const ya=250+(2.5-i)*6;return {dx:0,dy:(2.5-i)*46,svg:`<g transform="translate(360,${ya})"><g class="body" transform="${ISO}">${flat}</g><path class="lead" d="M154,-25 H172"/>${lab(178,-16,name,'start')}</g>`}};
+const P={
+phone:{n:'هاتف ذكي',parts:[
+['الهيكل والكاميرا','إطار معدني يحمي كل شيء، وعدسات وحسّاس صورة من السيليكون.',['Al','Si'],`<rect x="-75" y="-145" width="150" height="290" rx="22" fill="#8d96a0"/><circle cx="-38" cy="-112" r="15" fill="#111" stroke="#c9d1d9" stroke-width="4"/><circle cx="-38" cy="-74" r="15" fill="#111" stroke="#c9d1d9" stroke-width="4"/>`],
+['البطارية','ليثيوم أيون: تخزّن الطاقة بين قطب من الغرافيت وقطب من أكسيد الكوبالت والنيكل.',['Li','Co','Cg','Ni','Cu','Al'],`<rect x="-62" y="-118" width="124" height="230" rx="10" fill="#2f3b4a"/><rect x="-62" y="-30" width="124" height="34" fill="#a78bfa"/>`],
+['السماعة والهزاز','مغناطيس صغير قوي، ومحرك يدير ثقلاً غير متوازن ليهتز الهاتف.',['Nd','Dy','W','Cu','Fe'],`<rect x="-75" y="-145" width="150" height="290" rx="22" fill="none" stroke="#5b6b7d" stroke-width="3" stroke-dasharray="8 8"/><rect x="-50" y="112" width="70" height="22" rx="6" fill="#4b5563"/><circle cx="45" cy="105" r="18" fill="#9ca3af"/><circle cx="45" cy="105" r="7" fill="#374151"/>`],
+['اللوحة الأم والمعالج','عقل الهاتف: مليارات الترانزستورات، وأسلاك نحاس، ولحام، ومكثفات.',['Si','Cu','Au','Ag','Sn','Ta','Ga'],`<path d="M-70,-140 H70 V-10 H10 V40 H-70Z" fill="#1f6b4a"/><rect x="-40" y="-110" width="44" height="44" rx="4" fill="#111" stroke="#d4ad55" stroke-width="3"/><rect x="20" y="-118" width="30" height="22" fill="#d4ad55"/><rect x="18" y="-60" width="34" height="26" fill="#333"/><rect x="-55" y="-30" width="20" height="40" fill="#333"/>`],
+['الشاشة','بكسلات مضيئة، وطبقة شفافة موصلة تحس بلمستك.',['In','Sn','Si'],`<rect x="-72" y="-142" width="144" height="284" rx="20" fill="url(#scr)"/>`],
+['زجاج الشاشة','زجاج ألومينوسيليكات مقوّى كيميائياً ليقاوم الخدش والكسر.',['Si','Al'],`<rect x="-75" y="-145" width="150" height="290" rx="22" fill="#dbeafe" fill-opacity=".18" stroke="#e0f2fe" stroke-width="3"/>`]
+].map((p,i)=>Object.assign({n:p[0],r:p[1],els:p[2]},layer(i,p[3],['الهيكل','البطارية','السماعة والهزاز','اللوحة الأم','الشاشة','الزجاج'][i])))},
+car:{n:'سيارة',parts:[
+{n:'المحرك',r:'كتلة من الألمنيوم أو الحديد الزهر، يحرق الوقود ليحرّك العجلات.',els:['Al','Fe','Cr','Ni'],dx:140,dy:-150,svg:`<g class="body"><rect x="515" y="318" width="60" height="34" rx="5" fill="#6b7280"/><rect x="522" y="306" width="46" height="13" fill="#9ca3af"/></g>${lab(545,385,'المحرك')}`},
+{n:'البطارية',r:'بطارية رصاص وحمض كبريتيك لتشغيل المحرك والأضواء.',els:['Pb','S'],dx:205,dy:-20,svg:`<g class="body"><rect x="486" y="324" width="34" height="26" rx="3" fill="#1f2937" stroke="#9ca3af" stroke-width="2"/><rect x="491" y="318" width="6" height="6" fill="#d9443a"/><rect x="509" y="318" width="6" height="6" fill="#9ca3af"/></g>${lab(503,377,'البطارية')}`},
+{n:'المحوّل الحفّاز',r:'خلية دقيقة مطلية بمعادن ثمينة تنظّف غازات العادم.',els:['Pt','Pd'],dx:0,dy:78,svg:`<g class="body"><rect x="372" y="362" width="56" height="18" rx="9" fill="#a8a29e"/><path d="M340,371 H372 M428,371 H470" stroke="#78716c" stroke-width="5"/></g>${lab(400,402,'المحوّل الحفّاز')}`},
+{n:'خزان الوقود',r:'بنزين من تكرير النفط.',els:['oil'],dx:-200,dy:-40,svg:`<g class="body"><rect x="268" y="348" width="64" height="22" rx="7" fill="#b45309"/></g>${lab(300,396,'خزان الوقود')}`},
+{n:'الأسلاك والإلكترونيات',r:'أكثر من كيلومتر من أسلاك النحاس، وعشرات الحواسيب الصغيرة.',els:['Cu','Si','Au','Sn'],dx:-265,dy:-150,svg:`<g class="body"><path d="M330,330 C360,310 400,345 440,325 M335,342 C370,330 410,357 445,338" stroke="#f59e0b" stroke-width="3" fill="none"/><rect x="376" y="320" width="24" height="16" fill="#1f6b4a"/></g>${lab(388,368,'الأسلاك')}`},
+{n:'الهيكل',r:'فولاذ مجلفن بالزنك، وألمنيوم في بعض الألواح لتخفيف الوزن.',els:['Fe','Mn','Zn','Al'],dx:0,dy:-72,svg:`<g class="body"><path d="M200,372 L200,332 Q205,316 230,313 L300,305 L340,256 Q350,248 370,248 L450,248 Q468,250 480,262 L522,305 L585,315 Q600,321 600,340 L600,372 L561,372 A36,36 0 0 0 489,372 L311,372 A36,36 0 0 0 239,372Z" fill="#d9443a"/><path d="M318,303 L349,263 H398 V303Z M408,263 H452 L486,303 H408Z" fill="#3b1d1a"/><path d="M210,335 H590" stroke="#f08a7e" stroke-width="2"/></g>${lab(400,397,'الهيكل')}`},
+{n:'الزجاج',r:'زجاج أمامي من طبقتين بينهما بلاستك حتى لا يتناثر عند الكسر.',els:['Si','oil'],dx:0,dy:-150,svg:`<g class="body"><path d="M318,303 L349,263 H398 V303Z M408,263 H452 L486,303 H408Z" fill="#9fd3ff" fill-opacity=".75" stroke="#dbeafe" stroke-width="2"/></g>${lab(400,250,'الزجاج')}`},
+{n:'الإطارات والعجلات',r:'مطاط وأسود الكربون والكبريت، وجنوط من الألمنيوم أو الفولاذ.',els:['rub','oil','S','Zn','Al'],dx:0,dy:70,svg:`<g class="body"><circle cx="275" cy="372" r="34" fill="#111" stroke="#2b2b2b" stroke-width="4"/><circle cx="275" cy="372" r="15" fill="#c0c6cc"/><circle cx="525" cy="372" r="34" fill="#111" stroke="#2b2b2b" stroke-width="4"/><circle cx="525" cy="372" r="15" fill="#c0c6cc"/></g>${lab(232,380,'الإطارات','end')}`}]},
+plane:{n:'طائرة',parts:[
+{n:'الإلكترونيات والملاحة',r:'حواسيب ورادار وأجهزة اتصال.',els:['Si','Cu','Au','Ga'],dx:55,dy:-170,svg:`<g class="body"><rect x="640" y="240" width="28" height="18" fill="#1f6b4a" stroke="#d4ad55" stroke-width="2"/></g>${lab(654,283,'الإلكترونيات')}`},
+{n:'وقود الطائرات',r:'كيروسين من تكرير النفط، محفوظ داخل الأجنحة.',els:['oil'],dx:-250,dy:130,svg:`<g class="body"><rect x="340" y="256" width="90" height="12" rx="6" fill="#b45309"/></g>${lab(385,293,'الوقود')}`},
+{n:'جسم الطائرة',r:'سبائك ألمنيوم-ليثيوم خفيفة أو ألياف كربون.',els:['Al','Li','Cf','Ti'],dx:0,dy:-30,svg:`<g class="body"><path d="M150,230 L118,150 H162 L216,228Z" fill="#d9443a"/><path d="M130,250 C130,232 160,226 200,226 L640,226 C672,226 698,240 705,252 C698,262 672,272 640,272 L200,272 C160,272 130,266 130,250Z" fill="#e8edf2"/><ellipse cx="165" cy="262" rx="45" ry="7" fill="#c4ccd5"/></g>${lab(440,292,'جسم الطائرة')}`},
+{n:'النوافذ',r:'طبقات من الأكريليك المصنوع من النفط، أخف من الزجاج.',els:['oil'],dx:0,dy:-110,svg:`<g class="body" fill="#3a6fa8">${Array.from({length:15},(_,k)=>`<rect x="${230+k*26}" y="236" width="12" height="15" rx="5"/>`).join('')}<path d="M655,236 L680,236 L692,248 L660,248Z"/></g>${lab(440,228,'النوافذ')}`},
+{n:'الأجنحة',r:'ألمنيوم وتيتانيوم وألياف كربون، وفي داخلها خزانات الوقود.',els:['Al','Ti','Cf'],dx:0,dy:80,svg:`<g class="body"><ellipse cx="400" cy="263" rx="140" ry="12" fill="#b8c4cf"/></g>${lab(400,300,'الأجنحة')}`},
+{n:'المحرك النفاث',r:'شفرات من سبائك النيكل تعمل في حرارة أعلى من درجة ذوبانها بفضل التبريد.',els:['Ni','Co','Re','Cr','Ti'],dx:0,dy:150,svg:`<g class="body"><ellipse cx="380" cy="288" rx="48" ry="17" fill="#9aa5b1"/><ellipse cx="427" cy="288" rx="6" ry="15" fill="#222"/><path d="M332,282 L318,288 L332,294Z" fill="#555"/></g>${lab(380,325,'المحرك النفاث')}`},
+{n:'عجلات الهبوط',r:'فولاذ فائق القوة، ومكابح من الكربون.',els:['Fe','Ni','Cr','Cf'],dx:0,dy:130,svg:`<g class="body"><path d="M270,270 V308 M600,270 V308" stroke="#666" stroke-width="5"/><circle cx="270" cy="316" r="10" fill="#222"/><circle cx="600" cy="316" r="10" fill="#222"/></g>${lab(600,348,'عجلات الهبوط')}`}]},
+rocket:{n:'صاروخ',parts:[
+{n:'الوقود والأكسجين السائل',r:'كيروسين يحترق مع أكسجين سائل شديد البرودة.',els:['oil','O'],dx:210,dy:60,svg:`<g class="body"><rect x="378" y="200" width="44" height="70" rx="8" fill="#f59e0b"/><rect x="378" y="280" width="44" height="70" rx="8" fill="#7dd3fc"/></g>${lab(400,368,'الوقود')}`},
+{n:'الكبسولة',r:'حجرة الطاقم من الألمنيوم والتيتانيوم.',els:['Al','Ti'],dx:-210,dy:20,svg:`<g class="body"><path d="M372,130 L384,74 Q400,56 416,74 L428,130Z" fill="#e5e7eb"/><circle cx="400" cy="102" r="7" fill="#4aa3df"/></g>${lab(400,162,'الكبسولة')}`},
+{n:'الدرع الحراري',r:'مادة كربونية تتآكل ببطء فتحمي الكبسولة من حرارة العودة إلى الأرض.',els:['Cf','Si'],dx:-210,dy:72,svg:`<g class="body"><rect x="368" y="130" width="64" height="9" rx="3" fill="#57534e"/></g>${lab(400,163,'الدرع')}`},
+{n:'وحدة الخدمة والألواح الشمسية',r:'ألواح من الغاليوم-أرسنيد تولّد الكهرباء في الفضاء.',els:['Ga','As','Al'],dx:210,dy:-50,svg:`<g class="body"><g class="xonly"><rect x="300" y="150" width="70" height="26" fill="#1e3a8a" stroke="#93c5fd" stroke-width="2"/><rect x="430" y="150" width="70" height="26" fill="#1e3a8a" stroke="#93c5fd" stroke-width="2"/><path d="M323,150 V176 M346,150 V176 M453,150 V176 M476,150 V176" stroke="#93c5fd"/></g><rect x="372" y="139" width="56" height="49" fill="#cbd5e1"/></g>${lab(400,212,'الألواح الشمسية')}`},
+{n:'خزانات الوقود',r:'جدران رقيقة من ألمنيوم-ليثيوم تحمل مئات الأطنان من الوقود.',els:['Al','Li'],dx:0,dy:-10,svg:`<g class="body"><rect x="370" y="188" width="60" height="170" rx="4" fill="#f3f4f6"/><path d="M370,275 H430" stroke="#9ca3af" stroke-width="3"/><rect x="370" y="300" width="60" height="10" fill="#d9443a"/></g>${lab(360,282,'الخزانات','end')}`},
+{n:'حاسوب التوجيه',r:'يعدّل اتجاه الصاروخ مرات كثيرة في كل ثانية.',els:['Si','Cu','Au'],dx:-210,dy:-20,svg:`<g class="body"><rect x="370" y="358" width="60" height="12" fill="#1f6b4a" stroke="#d4ad55" stroke-width="2"/></g>${lab(400,397,'حاسوب التوجيه')}`},
+{n:'المحركات',r:'غرفة احتراق مبطّنة بالنحاس للتبريد، وسبائك نيكل، وفوهات من النيوبيوم.',els:['Ni','Cr','Cu','Nb','Fe'],dx:0,dy:55,svg:`<g class="body"><rect x="380" y="370" width="40" height="8" fill="#a8a29e"/><path d="M384,378 L372,425 H396 L392,378Z M408,378 L404,425 H428 L416,378Z" fill="#78716c"/></g>${lab(440,412,'المحركات','start')}`}]}};
+const $=id=>document.getElementById(id);const ar=n=>n.toLocaleString('ar-EG');
+let cur='phone',ex=false,sp=-1,se=null;
+$('pick').innerHTML=Object.entries(P).map(([k,o])=>`<button data-k="${k}">${o.n}</button>`).join('');
+$('pick').onclick=e=>{const b=e.target.closest('button');if(b)load(b.dataset.k)};
+function allEls(){return [...new Set(P[cur].parts.flatMap(p=>p.els))]}
+function load(k){
+  cur=k;ex=false;sp=-1;se=null;const o=P[k];
+  document.querySelectorAll('#pick button').forEach(b=>b.classList.toggle('on',b.dataset.k==k));
+  $('obj').className='';$('obj').innerHTML=o.parts.map((p,i)=>`<g class="part" data-i="${i}" style="--dx:${p.dx};--dy:${p.dy}">${p.svg}</g>`).join('');
+  $('go').textContent='فكّك';
+  $('parts').innerHTML=o.parts.map((p,i)=>`<button data-i="${i}">${p.n}</button>`).join('');
+  const els=allEls(),cs=new Set(els.flatMap(e=>EL[e][3])),rs=new Set([...cs].map(c=>C2R[c]));
+  $('t1').textContent=ar(els.length);$('t2').textContent=ar(cs.size);$('t3').textContent=ar(rs.size);
+  $('bt').textContent=`من أين جاء ${o.n}؟`;
+  $('card').innerHTML=`<p class="hint">اضغط «فكّك» ثم المس أي قطعة في الرسم أو من الأزرار أعلاه.</p>`;
+  board();
+}
+function explode(v){ex=v;$('obj').classList.toggle('x',ex);$('go').textContent=ex?'ركّب':'فكّك'}
+$('go').onclick=()=>explode(!ex);
+$('obj').addEventListener('click',e=>{const g=e.target.closest('.part');if(g){if(!ex)explode(true);part(+g.dataset.i)}});
+$('parts').onclick=e=>{const b=e.target.closest('button');if(b){if(!ex)explode(true);part(+b.dataset.i)}};
+function part(i){
+  sp=i;se=null;const p=P[cur].parts[i];
+  $('obj').classList.add('sel-on');document.querySelectorAll('#obj .part').forEach(g=>g.classList.toggle('sel',+g.dataset.i==i));
+  document.querySelectorAll('#parts button').forEach(b=>b.classList.toggle('on',+b.dataset.i==i));
+  $('card').innerHTML=`<h3></h3><p></p><div class="els">${p.els.map(e=>`<button class="el" data-e="${e}"><b>${EL[e][0]}</b>${EL[e][1]}</button>`).join('')}</div><div class="elcard" id="elc"><p class="hint">المس عنصراً لترى من أي صخر يأتي ومن أي دول.</p></div>`;
+  $('card').querySelector('h3').textContent=p.n;$('card').querySelector('p').textContent=p.r;
+  board();
+}
+$('card').addEventListener('click',e=>{const b=e.target.closest('.el');if(!b)return;se=b.dataset.e;
+  document.querySelectorAll('.el').forEach(x=>x.classList.toggle('on',x==b));
+  const [s,n,src,cs,f]=EL[se];
+  $('elc').innerHTML=`<div class="big"><div class="sym">${s}</div><div><h4>${n}</h4><small>المصدر: ${src}</small></div></div><p style="margin:10px 0 4px">${f}</p><small>${cs.length?'أكبر الدول المنتجة: '+cs.join('، '):'لا يحتاج منجماً: يُؤخذ من الهواء.'}</small>`;
+  board();if(innerWidth<900)$('board').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+function board(){
+  const hot=se?new Set(EL[se][3]):sp>=0?new Set(P[cur].parts[sp].els.flatMap(e=>EL[e][3])):null;
+  const used=new Set(allEls().flatMap(e=>EL[e][3]));
+  $('board').innerHTML=Object.entries(REG).map(([r,cs])=>{const u=cs.filter(c=>used.has(c));const h=hot?u.filter(c=>hot.has(c)):u;
+    return `<div class="cont ${!u.length||(hot&&!h.length)?'off':''} ${hot&&h.length?'hot':''}"><h4>${r}<i>${ar(h.length)}</i></h4><div class="cs">${u.map(c=>`<span class="${hot&&hot.has(c)?'hot':''} ${c=='العراق'?'iraq':''}">${c}</span>`).join('')||'<span>لا شيء هنا</span>'}</div></div>`}).join('');
+}
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&ex)explode(false)});
+load('phone');
+}
+</script>
+</body>
+</html>

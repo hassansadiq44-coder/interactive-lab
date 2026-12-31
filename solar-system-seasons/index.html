@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الشمس والأرض والقمر: الليل والنهار والفصول</title>
+<style>
+:root{--text:#1f1f1e;--text2:#5f5e5a;--bg:#faf9f5;--card:#efede6;--border:rgba(0,0,0,.18);--accbg:#e6f1fb;--acc:#185fa5;--accb:#85b7eb}
+@media (prefers-color-scheme:dark){:root{--text:#ececea;--text2:#a6a49d;--bg:#1a1a19;--card:#262624;--border:rgba(255,255,255,.2);--accbg:#0c447c;--acc:#b5d4f4;--accb:#378add}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:13px}
+.ss{max-width:1400px;margin:0 auto;padding:10px}
+h1{font-size:16px;font-weight:500;margin:0 0 8px}
+h2{font-size:14px;font-weight:500;margin:14px 0 6px}
+button{font:inherit;font-size:12px;color:var(--text);background:transparent;border:.5px solid var(--border);border-radius:8px;padding:4px 10px;cursor:pointer}
+button:hover{background:var(--card)}
+.on{background:var(--accbg)!important;color:var(--acc)!important;border-color:var(--accb)!important}
+.row{display:flex;align-items:center;gap:8px;margin:0 0 4px}
+.row label{min-width:70px;font-size:11px}
+.row input[type=range]{flex:1;direction:ltr}
+.val{min-width:90px;font-weight:500;font-size:11px;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;margin:6px 0 10px}
+.card{background:var(--card);border-radius:8px;padding:6px 10px}
+.card .l{font-size:11px;color:var(--text2)}
+.card .n{font-size:14px;font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+#wrap{position:relative;width:100%;height:calc(100vh - 60px);min-height:520px;border-radius:12px;overflow:hidden;background:#05070d}
+.ov{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(10,12,20,.72);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 10px 4px;color:#e8e6df}
+.ov button{font-size:11px;padding:3px 8px;color:#e8e6df;border-color:rgba(255,255,255,.28)}
+.ov button:hover{background:rgba(255,255,255,.12)}
+.ov .on{background:rgba(55,138,221,.35)!important;color:#fff!important;border-color:#85B7EB!important}
+.ov .row label{color:#B4B2A9}
+.ov .val{color:#fff}
+.lbl{position:absolute;transform:translate(-50%,-50%);font-size:12px;padding:2px 8px;border-radius:10px;background:rgba(10,12,20,.75);color:#fff;border:1px solid rgba(255,255,255,.35);cursor:pointer;white-space:nowrap;user-select:none}
+.lbl.sel{background:#FFE14D;color:#412402;border-color:#FFE14D;font-weight:500}
+.plbl{position:absolute;transform:translate(-50%,-100%);font-size:11px;color:#D3D1C7;cursor:pointer;white-space:nowrap;user-select:none;padding:2px 4px}
+.plbl:hover{color:#fff}
+#pinfo{background:var(--card);border-radius:12px;padding:10px 14px;line-height:1.8;font-size:13px;margin-top:8px}
+#pinfo .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px 16px;margin:6px 0}
+#pinfo .k{font-size:12px;color:var(--text2)}
+#pinfo .v{font-weight:500}
+.note{font-size:12px;color:var(--text2);line-height:1.8}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+.cc{background:var(--card);border-radius:8px;padding:8px 10px;cursor:pointer;border:1.5px solid transparent}
+.cc.sel{border-color:var(--accb);background:var(--accbg)}
+.cc .nm{font-weight:500;display:flex;align-items:center;gap:6px}
+.cc .sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+.cc .se{font-size:13px;font-weight:500;margin-top:2px}
+.cc .sm{font-size:11px;color:var(--text2)}
+.cc{padding:6px 10px!important}
+#why{background:var(--card);border-radius:12px;padding:10px 14px;line-height:1.8;font-size:13px}
+#why b{font-weight:500}
+</style>
+</head>
+<body>
+<div class="ss">
+  <h1>المجموعة الشمسية: الليل والنهار والفصول الأربعة</h1>
+  <div id="wrap">
+    <div id="labels"></div>
+    <div id="hud" style="position:absolute;top:10px;right:12px;font-size:12px;color:#D3D1C7;line-height:1.6;pointer-events:none"></div>
+    <div style="position:absolute;top:10px;left:12px;font-size:11px;color:#888780;pointer-events:none">اسحب للتدوير · العجلة أو إصبعين للتقريب · اضغط على دولة لاختيارها</div>
+    <div class="ov" id="ov">
+      <div class="btns">
+        <button id="ovt">إخفاء التحكم</button>
+        <button id="play">إيقاف</button>
+        <button id="follow">تتبّع الأرض</button>
+        <button id="tilt" class="on">ميل المحور 23.4°</button>
+        <button data-d="80">اعتدال الربيع (21 مارس)</button>
+        <button data-d="172">انقلاب الصيف (21 يونيو)</button>
+        <button data-d="266">اعتدال الخريف (23 سبتمبر)</button>
+        <button data-d="355">انقلاب الشتاء (21 ديسمبر)</button>
+      </div>
+      <div id="ovb">
+        <div class="btns">
+          <button id="clbl">إظهار أسماء الدول</button>
+          <button id="plblb" class="on">أسماء الكواكب</button>
+          <button id="others" class="on">الكواكب الأخرى</button>
+        </div>
+        <div class="row"><label>سرعة الزمن</label><input type="range" id="spd" min="0.1" max="30" step="0.1" value="2"><span class="val" id="spdv">2 يوم/ثانية</span></div>
+        <div class="row"><label>يوم السنة</label><input type="range" id="day" min="0" max="365" step="0.05" value="80"><span class="val" id="dayv"></span></div>
+        <div class="row"><label>خط العرض</label><input type="range" id="lat" min="-90" max="90" step="1" value="33"><span class="val" id="latv"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>الكواكب</h2>
+  <div class="cgrid" id="pgrid"></div>
+  <div id="pinfo"></div>
+
+  <h2>اختر دولة</h2>
+  <div class="cgrid" id="cgrid"></div>
+
+  <h2>ليش هذا الفصل؟</h2>
+  <div id="why"></div>
+
+  <h2>الموقع المختار الآن</h2>
+  <div class="cards">
+    <div class="card"><div class="l">فصل النصف الشمالي</div><div class="n" id="sn"></div></div>
+    <div class="card"><div class="l">فصل النصف الجنوبي</div><div class="n" id="ssouth"></div></div>
+    <div class="card"><div class="l">طول النهار عند الموقع المختار</div><div class="n" id="dl"></div></div>
+    <div class="card"><div class="l">ارتفاع الشمس وقت الظهر</div><div class="n" id="alt"></div></div>
+    <div class="card"><div class="l">الشمس عمودية فوق خط عرض</div><div class="n" id="dec"></div></div>
+  </div>
+  <div class="note">
+    <span style="color:#EF9F27">●</span> النقطة البرتقالية: الموقع المختار، تدور مع الأرض بين النهار والليل ·
+    <span style="color:#85B7EB">━</span> خط الاستواء ·
+    <span style="color:#F0997B">━</span> مدارا السرطان والجدي ·
+    <span style="color:#F09595">━</span> محور الأرض
+  </div>
+  <p class="note">الأحجام والمسافات ليست بمقياس الرسم الحقيقي، وحدود الدول والقارات تقريبية. معلومة: الأرض تكون أقرب ما يمكن للشمس في أوائل يناير، وهذا وقت الشتاء في العراق، يعني القرب والبعد ليسا سبب الفصول.</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+const COUNTRIES=[
+ {id:'iq',name:'العراق',lat:33,lon:44,col:'#D85A30',poly:[[38.8,33.4],[41,34.5],[42.4,37.1],[44.8,37.2],[46,35.8],[45.4,34],[46.1,33],[47.8,31.4],[48.5,30],[47.4,29.4],[46.5,29.1],[44.7,29.2],[42,31.1],[39,32.2]]},
+ {id:'ca',name:'كندا',lat:57,lon:-100,col:'#D4537E',poly:[[-141,69.6],[-141,60.3],[-130,55],[-123.3,49],[-95,49],[-83,46],[-76.8,43.6],[-71,45],[-67,45],[-64,46],[-60,46.5],[-56,52],[-61,56],[-64.5,60.3],[-78,62.5],[-82,68],[-95,72],[-120,71],[-135,69.5]],extra:[[[-120,74],[-90,74],[-75,80],[-95,82],[-120,78]]]},
+ {id:'no',name:'النرويج',lat:64,lon:13,col:'#7F77DD',poly:[[5,58],[7,58],[10.5,59],[11.5,59],[12.5,61],[12,63.5],[14.5,65.5],[16.5,68],[20,69],[23,68.6],[25,69],[28.5,69.2],[31,70.3],[25,71.1],[19,70.2],[15,68.5],[12.5,66],[10,64],[5,62],[4.8,60]]},
+ {id:'jp',name:'اليابان',lat:37,lon:138,col:'#ED93B1',poly:[[130.9,31.3],[131.5,33.5],[132.5,35.4],[135.7,35.7],[137,37],[139.8,38.5],[140,40.6],[141.5,41.4],[142,39.5],[141,37],[140.8,35.7],[139.8,35],[138.5,34.6],[136.8,34.3],[135,33.5],[134,34.2],[132,33],[131,32.6],[130.2,31.3]],extra:[[[140,41.5],[141.3,43.3],[141.8,45.5],[145.5,43.3],[143,42],[140.5,42.5]]]},
+ {id:'au',name:'أستراليا',lat:-25,lon:134,col:'#EF9F27',poly:[[113.5,-22],[114,-26],[115,-34],[118,-35],[124,-33.8],[131,-31.5],[135.5,-34.8],[138,-35.6],[140,-38],[144,-38.3],[146.5,-39],[150,-37.5],[153.5,-28],[153,-25],[146,-19],[145.4,-15],[142.5,-10.7],[141.5,-14],[140,-17.5],[136,-15],[137,-12],[132,-11.3],[129,-15],[125,-14],[122,-17.5],[117,-20.5]],extra:[[[144.6,-40.7],[148.3,-40.9],[148,-43.2],[146,-43.6]]]},
+ {id:'ar',name:'الأرجنتين',lat:-36,lon:-65,col:'#5DCAA5',poly:[[-65.7,-22],[-62.8,-22],[-57.6,-25.3],[-54.6,-25.6],[-53.7,-27],[-55.8,-28],[-58,-30],[-58.4,-33.5],[-57,-36.3],[-62,-39],[-62.3,-41],[-65,-41],[-63.5,-42.7],[-66,-46],[-67.5,-46.5],[-65.8,-47.8],[-69,-51],[-68.6,-52.3],[-71.9,-52.3],[-72.2,-50],[-71.6,-44],[-71.8,-40],[-70.6,-36],[-70,-33],[-70.5,-28],[-68.5,-24.5],[-67,-22.8]]},
+ {id:'za',name:'جنوب أفريقيا',lat:-29,lon:25,col:'#378ADD',poly:[[16.5,-28.6],[19.8,-28.4],[20,-24.8],[22,-25.9],[25.6,-25.5],[27,-23.6],[29.4,-22.1],[31.3,-22.4],[32,-25.5],[32.9,-26.8],[32.4,-28.5],[30.6,-31],[28,-33],[25.6,-34],[22.5,-34],[20,-34.8],[18.4,-34.2],[18,-32],[17.4,-30.3]]}
+];
+let selected=COUNTRIES[0];
+
+const wrap=document.getElementById('wrap');
+const W=()=>wrap.clientWidth,H=()=>wrap.clientHeight;
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.setSize(W(),H());
+wrap.insertBefore(renderer.domElement,wrap.firstChild);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(45,W()/H(),0.1,4000);
+const HOME=new THREE.Vector3(0,130,190);
+camera.position.copy(HOME);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.minDistance=3;controls.maxDistance=700;
+scene.add(new THREE.AmbientLight(0xffffff,0.09));
+scene.add(new THREE.PointLight(0xffffff,1.6,0,0));
+
+const sg=new THREE.BufferGeometry(),sp=[];
+for(let i=0;i<1500;i++){const v=new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize().multiplyScalar(1200+Math.random()*600);sp.push(v.x,v.y,v.z)}
+sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+scene.add(new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:1.2,sizeAttenuation:false})));
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(8,48,48),new THREE.MeshBasicMaterial({color:0xFFC94D})));
+
+const R=40;
+const orbitPts=[];for(let i=0;i<=128;i++){const a=i/128*Math.PI*2;orbitPts.push(new THREE.Vector3(R*Math.cos(a),0,-R*Math.sin(a)))}
+scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(orbitPts),new THREE.LineBasicMaterial({color:0x444441})));
+
+const tc=document.createElement('canvas');tc.width=4096;tc.height=2048;const g=tc.getContext('2d');
+const TX=lon=>(lon+180)/360*tc.width,TY=lat=>(90-lat)/180*tc.height;
+function path(p){g.beginPath();p.forEach((q,i)=>i?g.lineTo(TX(q[0]),TY(q[1])):g.moveTo(TX(q[0]),TY(q[1])));g.closePath()}
+const LAND=[
+ [[-165,65],[-140,70],[-95,72],[-75,62],[-60,50],[-70,42],[-80,30],[-81,25],[-97,18],[-87,15],[-80,8],[-105,22],[-117,32],[-125,40],[-130,55],[-150,60]],
+ [[-80,10],[-60,8],[-35,-7],[-40,-22],[-58,-38],[-70,-55],[-75,-40],[-70,-18],[-81,-5]],
+ [[-10,36],[-9,44],[-2,48],[-5,58],[10,63],[25,71],[60,70],[100,77],[140,72],[170,66],[160,58],[140,52],[130,40],[122,30],[120,22],[108,12],[104,1],[98,15],[90,22],[80,8],[72,20],[66,25],[58,25],[50,30],[36,36],[28,40],[24,36],[15,38],[3,42]],
+ [[35,30],[48,30],[57,24],[59,22],[52,16],[44,12],[38,20]],
+ [[-17,21],[-10,35],[10,37],[32,31],[35,28],[43,12],[51,12],[40,-15],[32,-28],[20,-35],[12,-18],[9,4],[-8,5],[-17,14]],
+ [[113,-22],[123,-14],[136,-12],[145,-15],[153,-28],[146,-39],[135,-34],[115,-34]],
+ [[-55,60],[-20,70],[-30,83],[-60,80],[-70,77]],
+ [[44,-13],[50,-15],[48,-25],[44,-23]],
+ [[-6,50],[2,51],[-3,58],[-6,56]],
+ [[95,5],[105,-6],[120,-9],[140,-8],[150,-6],[130,0],[118,5],[108,2]]
+];
+function drawTexture(){
+  g.fillStyle='#1f5fa8';g.fillRect(0,0,tc.width,tc.height);
+  g.fillStyle='#4f7d3a';LAND.forEach(p=>{path(p);g.fill()});
+  g.globalAlpha=.35;g.fillStyle='#b8995a';
+  [[[-15,30],[30,30],[35,18],[-10,16]],[[40,30],[55,22],[50,18],[42,20]],[[120,-20],[140,-22],[135,-30],[122,-28]]].forEach(p=>{path(p);g.fill()});
+  g.globalAlpha=1;g.fillStyle='#f2f4f7';
+  g.fillRect(0,TY(-68),tc.width,tc.height-TY(-68));g.fillRect(0,0,tc.width,TY(82));
+  COUNTRIES.forEach(c=>{
+    const sel=c===selected;
+    [c.poly].concat(c.extra||[]).forEach(p=>{
+      path(p);g.fillStyle=sel?'#FFE14D':c.col;g.fill();
+      g.lineJoin='round';g.lineWidth=sel?7:3;g.strokeStyle=sel?'#ffffff':'rgba(255,255,255,.85)';g.stroke();
+    });
+  });
+  earthTex.needsUpdate=true;
+}
+const earthTex=new THREE.CanvasTexture(tc);
+earthTex.anisotropy=renderer.capabilities.getMaxAnisotropy();
+function moonTexture(){
+  const c=document.createElement('canvas');c.width=512;c.height=256;const m=c.getContext('2d');
+  m.fillStyle='#9a9892';m.fillRect(0,0,512,256);
+  for(let i=0;i<140;i++){m.fillStyle=Math.random()<.5?'#7f7d77':'#b0aea7';m.globalAlpha=.6;m.beginPath();m.arc(Math.random()*512,Math.random()*256,2+Math.random()*14,0,Math.PI*2);m.fill()}
+  return new THREE.CanvasTexture(c);
+}
+const earthMat=new THREE.MeshPhongMaterial({map:earthTex,shininess:8});
+const moonMat=new THREE.MeshPhongMaterial({map:moonTexture(),shininess:2});
+
+const ER=3;
+const earthPos=new THREE.Group();scene.add(earthPos);
+const tiltG=new THREE.Group();earthPos.add(tiltG);
+const spin=new THREE.Mesh(new THREE.SphereGeometry(ER,96,96),earthMat);tiltG.add(spin);
+const ring=(lat,col)=>{const pts=[],r=ER*Math.cos(lat*Math.PI/180)*1.005,y=ER*Math.sin(lat*Math.PI/180)*1.005;for(let i=0;i<=96;i++){const a=i/96*Math.PI*2;pts.push(new THREE.Vector3(r*Math.cos(a),y,r*Math.sin(a)))}return new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:col}))};
+tiltG.add(ring(0,0x85B7EB));
+const tropN=ring(23.44,0xF0997B),tropS=ring(-23.44,0xF0997B);tiltG.add(tropN);tiltG.add(tropS);
+tiltG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,-ER*1.7,0),new THREE.Vector3(0,ER*1.7,0)]),new THREE.LineBasicMaterial({color:0xF09595})));
+const nDot=new THREE.Mesh(new THREE.SphereGeometry(0.18,12,12),new THREE.MeshBasicMaterial({color:0xF09595}));nDot.position.y=ER*1.7;tiltG.add(nDot);
+const marker=new THREE.Mesh(new THREE.SphereGeometry(0.16,16,16),new THREE.MeshBasicMaterial({color:0xEF9F27}));spin.add(marker);
+
+const moonOrbit=new THREE.Group();moonOrbit.rotation.z=5.1*Math.PI/180;earthPos.add(moonOrbit);
+const moon=new THREE.Mesh(new THREE.SphereGeometry(0.8,32,32),moonMat);moonOrbit.add(moon);
+const mp=[];for(let i=0;i<=64;i++){const a=i/64*Math.PI*2;mp.push(new THREE.Vector3(8*Math.cos(a),0,-8*Math.sin(a)))}
+moonOrbit.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(mp),new THREE.LineBasicMaterial({color:0x5F5E5A})));
+
+function planetTex(cols,bands,spot){
+  const c=document.createElement('canvas');c.width=512;c.height=256;const m=c.getContext('2d');
+  m.fillStyle=cols[0];m.fillRect(0,0,512,256);
+  if(bands){let y=0;while(y<256){const h=6+Math.random()*22;m.fillStyle=cols[Math.floor(Math.random()*cols.length)];m.globalAlpha=.55+Math.random()*.45;m.fillRect(0,y,512,h);y+=h}}
+  else{for(let i=0;i<160;i++){m.fillStyle=cols[1+Math.floor(Math.random()*(cols.length-1))];m.globalAlpha=.5;m.beginPath();m.arc(Math.random()*512,Math.random()*256,2+Math.random()*16,0,Math.PI*2);m.fill()}}
+  if(spot){m.globalAlpha=.9;m.fillStyle=spot;m.beginPath();m.ellipse(330,160,26,13,0,0,Math.PI*2);m.fill()}
+  m.globalAlpha=1;return new THREE.CanvasTexture(c);
+}
+const PLANETS=[
+ {id:'me',name:'عطارد',a:18,r:0.9,per:0.2408,spinD:58.6,tilt:0.03,base:0.5,cols:['#8c8a85','#6f6d68','#a5a39d'],d:'58 مليون كم',y:'88 يوماً',dd:'176 يوماً أرضياً',f:'أقرب كوكب للشمس وبدون غلاف جوي تقريباً، فحرارته ترتفع إلى 430° نهاراً وتنزل إلى -180° ليلاً. محوره غير مائل تقريباً، فما عنده فصول.'},
+ {id:'ve',name:'الزهرة',a:28,r:1.9,per:0.6152,spinD:-243,tilt:177.4,base:2,cols:['#e8cf8f','#d9b56b','#f0dca8'],bands:true,d:'108 مليون كم',y:'225 يوماً',dd:'117 يوماً أرضياً',f:'أحر كوكب (حوالي 465°) بسبب غلافها الكثيف من ثاني أكسيد الكربون. تدور عكس أغلب الكواكب، ودورتها حول نفسها (243 يوماً) أطول من سنتها. ميلها قليل فعلياً، فما عندها فصول.'},
+ {id:'ea',name:'الأرض',earth:true,d:'150 مليون كم',y:'365.25 يوماً',dd:'24 ساعة',tilt:23.4,f:'الكوكب الوحيد المعروف بوجود حياة. ميل محورها 23.4° هو سبب الفصول الأربعة، ودورانها حول نفسها سبب الليل والنهار.'},
+ {id:'ma',name:'المريخ',a:56,r:1.4,per:1.8808,spinD:1.03,tilt:25.2,base:4,cols:['#c1440e','#8f2f0a','#e07a4a'],d:'228 مليون كم',y:'687 يوماً',dd:'24 ساعة و39 دقيقة',f:'ميل محوره 25° قريب من ميل الأرض، لذلك عنده أربعة فصول مثلنا، بس كل فصل أطول بمرتين تقريباً لأن سنته 687 يوماً.'},
+ {id:'ju',name:'المشتري',a:78,r:4.5,per:11.86,spinD:0.41,tilt:3.1,base:1,cols:['#d8c3a5','#b08d6a','#e9dcc8','#a0724f'],bands:true,spot:'#b5523b',d:'778 مليون كم',y:'11.9 سنة',dd:'9 ساعات و56 دقيقة',f:'أكبر كواكب المجموعة الشمسية، وهو كوكب غازي. البقعة الحمراء العظيمة عاصفة أكبر من الأرض. ميله صغير، فما عنده فصول تُذكر.'},
+ {id:'sa',name:'زحل',a:100,r:3.8,per:29.46,spinD:0.44,tilt:26.7,base:3,rings:true,cols:['#e3d3a8','#cdb680','#f0e4c4'],bands:true,d:'1.43 مليار كم',y:'29.5 سنة',dd:'10 ساعات و33 دقيقة',f:'مشهور بحلقاته المكوّنة من قطع جليد وصخور. ميله 26.7°، فعنده فصول، وكل فصل حوالي 7 سنوات أرضية.'},
+ {id:'ur',name:'أورانوس',a:120,r:2.6,per:84.01,spinD:-0.72,tilt:97.8,base:5,rings:true,ringFaint:true,cols:['#9fd8e0','#8ccbd4','#b5e4ea'],bands:true,d:'2.87 مليار كم',y:'84 سنة',dd:'17 ساعة و14 دقيقة',f:'محوره مائل 98°، يعني يدور على جنبه تقريباً. كل قطب يواجه الشمس قرابة 42 سنة متواصلة، ثم يبقى بالظلام 42 سنة. هذي أغرب فصول بالمجموعة الشمسية.'},
+ {id:'ne',name:'نبتون',a:138,r:2.5,per:164.8,spinD:0.67,tilt:28.3,base:0.2,cols:['#3f6fd8','#2f56b0','#5a86e6'],bands:true,d:'4.5 مليار كم',y:'165 سنة',dd:'16 ساعة و6 دقائق',f:'أبعد كوكب عن الشمس، ورياحه الأسرع بالمجموعة الشمسية. ميله 28°، فعنده فصول، بس كل فصل يدوم أكثر من 40 سنة.'}
+];
+const orbitLines=[];
+PLANETS.forEach(p=>{
+  if(p.earth){p.g=earthPos;p.r=ER;return}
+  const pts=[];for(let i=0;i<=160;i++){const a=i/160*Math.PI*2;pts.push(new THREE.Vector3(p.a*Math.cos(a),0,-p.a*Math.sin(a)))}
+  const ol=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x333331}));scene.add(ol);orbitLines.push(ol);
+  p.g=new THREE.Group();scene.add(p.g);
+  const tg=new THREE.Group();tg.rotation.z=-p.tilt*Math.PI/180;p.g.add(tg);
+  p.mesh=new THREE.Mesh(new THREE.SphereGeometry(p.r,48,48),new THREE.MeshPhongMaterial({map:planetTex(p.cols,p.bands,p.spot),shininess:4}));tg.add(p.mesh);
+  if(p.rings){
+    [[1.25,1.7,p.ringFaint?.25:.75],[1.75,2.3,p.ringFaint?.15:.5]].forEach(([i,o,op])=>{
+      const rg=new THREE.Mesh(new THREE.RingGeometry(p.r*i,p.r*o,96),new THREE.MeshPhongMaterial({color:0xd9c9a0,transparent:true,opacity:op,side:THREE.DoubleSide}));
+      rg.rotation.x=-Math.PI/2;tg.add(rg);
+    });
+  }
+});
+
+function surf(lat,lon,r){const u=(lon+180)/360*Math.PI*2,la=lat*Math.PI/180;return new THREE.Vector3(-r*Math.cos(u)*Math.cos(la),r*Math.sin(la),r*Math.sin(u)*Math.cos(la))}
+
+let day=80,playing=true,follow=false,tiltDeg=23.44,markerLon=44;
+let followTarget=earthPos,showCLabels=false,showPLabels=true,showOthers=true;
+const $=id=>document.getElementById(id);
+const months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function dateStr(d){const dt=new Date(2026,0,1+Math.floor(d));return dt.getDate()+' '+months[dt.getMonth()]}
+function seasonN(d){d=((d%365)+365)%365;if(d>=79&&d<172)return'الربيع';if(d>=172&&d<265)return'الصيف';if(d>=265&&d<355)return'الخريف';return'الشتاء'}
+const opp={'الربيع':'الخريف','الصيف':'الشتاء','الخريف':'الربيع','الشتاء':'الصيف'};
+const seasonOf=lat=>tiltDeg>0?(lat>=0?seasonN(day):opp[seasonN(day)]):'لا فصول';
+function dayLen(latDeg,decl){
+  const lat=latDeg*Math.PI/180;
+  let cosH=-Math.tan(lat)*Math.tan(decl);
+  if(Math.abs(Math.abs(latDeg)-90)<0.01)cosH=Math.abs(decl)<1e-3?0:(Math.sign(lat)*decl>0?-2:2);
+  return cosH<=-1?24:cosH>=1?0:Math.acos(cosH)*24/Math.PI;
+}
+function fmtLen(Hh){if(Hh>=24)return'24 ساعة (نهار دائم)';if(Hh<=0)return'0 (ليل دائم)';let h=Math.floor(Hh),m=Math.round((Hh-h)*60);if(m===60){h++;m=0}return h+' س '+m+' د'}
+
+function setMarker(){
+  const v=+$('lat').value;
+  marker.position.copy(surf(v,markerLon,ER*1.01));
+  $('latv').textContent=Math.abs(v)+'° '+(v>0?'شمالاً':v<0?'جنوباً':'');
+}
+
+const cgrid=$('cgrid');const lblBox=$('labels');
+COUNTRIES.forEach(c=>{
+  const d=document.createElement('div');d.className='cc';d.innerHTML=`<div class="nm"><span class="sw" style="background:${c.col}"></span>${c.name}</div><div class="se"></div><div class="sm"></div>`;
+  d.onclick=()=>selectCountry(c,true);cgrid.appendChild(d);c.card=d;
+  const l=document.createElement('div');l.className='lbl';l.textContent=c.name;l.onclick=()=>selectCountry(c,true);lblBox.appendChild(l);c.lbl=l;
+});
+
+const pgrid=$('pgrid');
+PLANETS.forEach(p=>{
+  const d=document.createElement('div');d.className='cc';d.innerHTML=`<div class="nm">${p.name}</div><div class="sm">${p.d}</div>`;
+  d.onclick=()=>selectPlanet(p);pgrid.appendChild(d);p.card=d;
+  const l=document.createElement('div');l.className='plbl';l.textContent=p.name;l.onclick=()=>selectPlanet(p);lblBox.appendChild(l);p.lbl=l;
+});
+function showPlanetInfo(p){
+  PLANETS.forEach(k=>k.card.classList.toggle('sel',k===p));
+  $('pinfo').innerHTML=`<b style="font-weight:500;font-size:16px">${p.name}</b><div class="g">
+  <div><div class="k">البعد عن الشمس</div><div class="v">${p.d}</div></div>
+  <div><div class="k">طول السنة</div><div class="v">${p.y}</div></div>
+  <div><div class="k">طول اليوم</div><div class="v">${p.dd}</div></div>
+  <div><div class="k">ميل المحور</div><div class="v">${p.tilt}°</div></div></div>${p.f}`;
+}
+function selectPlanet(p){
+  showPlanetInfo(p);
+  if(p.earth){followTarget=earthPos;follow=true;$('follow').classList.add('on');controls.target.copy(earthPos.position);camera.position.copy(earthPos.position).add(new THREE.Vector3(10,6,14));return}
+  if(!showOthers)toggleOthers();
+  followTarget=p.g;follow=true;$('follow').classList.remove('on');
+  controls.target.copy(p.g.position);
+  camera.position.copy(p.g.position).add(new THREE.Vector3(p.r*4,p.r*2.2,p.r*6));
+}
+function toggleOthers(){
+  showOthers=!showOthers;$('others').classList.toggle('on',showOthers);
+  PLANETS.forEach(p=>{if(!p.earth)p.g.visible=showOthers});orbitLines.forEach(o=>o.visible=showOthers);
+}
+
+function selectCountry(c,moveCam){
+  selected=c;markerLon=c.lon;$('lat').value=c.lat;setMarker();drawTexture();
+  COUNTRIES.forEach(k=>{k.card.classList.toggle('sel',k===c);k.lbl.classList.toggle('sel',k===c)});
+  if(moveCam){
+    const wp=spin.localToWorld(surf(c.lat,c.lon,ER));
+    const n=wp.sub(earthPos.position).normalize();
+    follow=true;followTarget=earthPos;$('follow').classList.add('on');showPlanetInfo(PLANETS[2]);
+    controls.target.copy(earthPos.position);
+    camera.position.copy(earthPos.position).add(n.multiplyScalar(12)).add(new THREE.Vector3(0,2,0));
+  }
+  refreshInfo(true);
+}
+
+function whyText(decl,declDeg){
+  const c=selected;
+  if(!c)return'اختر دولة من الأعلى أو اضغط عليها فوق الأرض.';
+  if(tiltDeg===0)return`<b>بدون ميل المحور لا توجد فصول.</b> الشمس تبقى عمودية فوق خط الاستواء طول السنة، والنهار في ${c.name} يبقى 12 ساعة تقريباً كل يوم. شغّل الميل مرة ثانية لترجع الفصول.`;
+  const north=c.lat>=0,hemi=north?'الشمالي':'الجنوبي';
+  const toward=north?declDeg:-declDeg;
+  const Hh=dayLen(c.lat,decl),alt=90-Math.abs(c.lat-declDeg);
+  const s=seasonOf(c.lat);
+  let t=`<b>${c.name}</b> تقع في النصف ${hemi} من الأرض (خط عرض ${Math.abs(c.lat)}° ${north?'شمالاً':'جنوباً'}). بتاريخ <b>${dateStr(day)}</b>: `;
+  if(Math.abs(declDeg)<2)t+=`محور الأرض في هذا الوقت لا يميل نحو الشمس ولا بعيداً عنها، فالنصفان يأخذان ضوءاً متساوياً تقريباً، والشمس عمودية قرب خط الاستواء. `;
+  else if(toward>0)t+=`النصف ${hemi} <b>مائل نحو الشمس</b>، والشمس عمودية فوق خط عرض ${Math.abs(declDeg).toFixed(1)}° ${declDeg>0?'شمالاً':'جنوباً'}، يعني بنفس جهة ${c.name}. `;
+  else t+=`النصف ${hemi} <b>مائل بعيداً عن الشمس</b>، والشمس عمودية فوق خط عرض ${Math.abs(declDeg).toFixed(1)}° ${declDeg>0?'شمالاً':'جنوباً'}، يعني بالنصف الثاني من الأرض. `;
+  t+=`<br>النتيجة: الشمس ترتفع وقت الظهر إلى <b>${alt>0?Math.round(alt)+'°':'تحت الأفق'}</b>، وطول النهار <b>${fmtLen(Hh)}</b>. `;
+  if(toward>2)t+=`الأشعة تسقط بزاوية أقرب للعمودي فتتركز حرارتها، والنهار أطول من الليل، فيسخن الجو. `;
+  else if(toward<-2)t+=`الأشعة تسقط مائلة فتتوزع حرارتها على مساحة أكبر، والنهار أقصر من الليل، فيبرد الجو. `;
+  else t+=`الليل والنهار متقاربان والحرارة معتدلة. `;
+  const exp={'الربيع':'النهار يطول يوماً بعد يوم لأن هذا النصف يتجه نحو أقصى ميل باتجاه الشمس.','الصيف':'هذا النصف مائل نحو الشمس، والنهار طويل والأشعة شبه عمودية.','الخريف':'النهار يقصر يوماً بعد يوم لأن هذا النصف يبتعد عن الميل نحو الشمس.','الشتاء':'هذا النصف مائل بعيداً عن الشمس، والنهار قصير والأشعة مائلة.'};
+  t+=`<br><b>الفصل في ${c.name} الآن: ${s}.</b> ${exp[s]}`;
+  const iq=seasonOf(33),south=seasonOf(-30);
+  if(!north)t+=`<br>لاحظ: بنفس هذا التاريخ العراق في <b>${iq}</b>، لأن النصفين يتبادلان الفصول دائماً.`;
+  else if(c.id!=='iq')t+=`<br>لاحظ: بنفس هذا التاريخ الأرجنتين وأستراليا وجنوب أفريقيا في <b>${south}</b>.`;
+  else t+=`<br>لاحظ: بنفس هذا التاريخ أستراليا والأرجنتين وجنوب أفريقيا في <b>${south}</b>.`;
+  if(c.id==='no')t+=`<br>شمال النرويج يقع داخل الدائرة القطبية (فوق 66.5°): في الصيف الشمس ما تغيب أسابيع (شمس منتصف الليل)، وفي الشتاء ما تشرق أسابيع (الليل القطبي). جرّب خط عرض 70° وانقلاب الصيف ثم الشتاء.`;
+  if(c.id==='ca')t+=`<br>كندا واسعة جداً من الجنوب للشمال، فأقصى شمالها يعيش نهاراً وليلاً قطبيين مثل شمال النرويج.`;
+  return t;
+}
+
+let lastInfo=0,curDecl=0;
+function refreshInfo(force){
+  const now=performance.now();if(!force&&now-lastInfo<200)return;lastInfo=now;
+  const declDeg=curDecl*180/Math.PI;
+  COUNTRIES.forEach(c=>{c.card.querySelector('.se').textContent=seasonOf(c.lat);c.card.querySelector('.sm').textContent='النهار: '+fmtLen(dayLen(c.lat,curDecl))});
+  $('why').innerHTML=whyText(curDecl,declDeg);
+}
+
+const prev=new THREE.Vector3(),tmp=new THREE.Vector3();
+function update(){
+  const t=tiltDeg*Math.PI/180;
+  tiltG.rotation.z=-t;
+  tropN.visible=tropS.visible=tiltDeg>0;
+  const alpha=Math.PI+(day-172)/365.25*Math.PI*2;
+  earthPos.position.set(R*Math.cos(alpha),0,-R*Math.sin(alpha));
+  spin.rotation.y=(day%1)*Math.PI*2+alpha;
+  moon.position.set(8*Math.cos(day/27.32*Math.PI*2),0,-8*Math.sin(day/27.32*Math.PI*2));
+  moon.lookAt(earthPos.position);
+  PLANETS.forEach(p=>{if(p.earth)return;const an=p.base+day/365.25/p.per*Math.PI*2;p.g.position.set(p.a*Math.cos(an),0,-p.a*Math.sin(an));p.mesh.rotation.y=day/p.spinD*Math.PI*2});
+  const axis=new THREE.Vector3(Math.sin(t),Math.cos(t),0);
+  const sunDir=earthPos.position.clone().negate().normalize();
+  curDecl=Math.asin(Math.max(-1,Math.min(1,axis.dot(sunDir))));
+  const declDeg=curDecl*180/Math.PI;
+  const latDeg=+$('lat').value;
+  $('dl').textContent=fmtLen(dayLen(latDeg,curDecl));
+  const altv=90-Math.abs(latDeg-declDeg);
+  $('alt').textContent=altv<=0?'تحت الأفق':Math.round(altv)+'°';
+  $('dec').textContent=Math.abs(declDeg).toFixed(1)+'° '+(declDeg>0.05?'شمالاً':declDeg<-0.05?'جنوباً':'(الاستواء)');
+  const s=tiltDeg>0?seasonN(day):'لا فصول';
+  $('sn').textContent=s;$('ssouth').textContent=tiltDeg>0?opp[s]:'لا فصول';
+  $('dayv').textContent=dateStr(day);
+  $('day').value=day%365;
+  $('hud').innerHTML='التاريخ: '+dateStr(day)+'<br>الشمال: '+s+' · الجنوب: '+(tiltDeg>0?opp[s]:'لا فصول')+(selected?'<br>'+selected.name+': '+seasonOf(selected.lat):'');
+}
+function placeLabels(){
+  const camDist=camera.position.distanceTo(earthPos.position);
+  const show=showCLabels&&camDist<45;
+  PLANETS.forEach(p=>{
+    if(!showPLabels||(!p.earth&&!showOthers)){p.lbl.style.display='none';return}
+    const wp=p.g.position.clone().add(new THREE.Vector3(0,p.r+0.6,0)).project(camera);
+    if(wp.z>1||Math.abs(wp.x)>1.1||Math.abs(wp.y)>1.1){p.lbl.style.display='none';return}
+    p.lbl.style.display='block';p.lbl.style.left=((wp.x+1)/2*W())+'px';p.lbl.style.top=((1-wp.y)/2*H())+'px';
+  });
+  COUNTRIES.forEach(c=>{
+    const wp=spin.localToWorld(surf(c.lat,c.lon,ER*1.02));
+    const n=tmp.copy(wp).sub(earthPos.position);
+    const toCam=camera.position.clone().sub(wp);
+    const vis=show&&n.dot(toCam)>0;
+    if(!vis){c.lbl.style.display='none';return}
+    const p=wp.clone().project(camera);
+    c.lbl.style.display='block';
+    c.lbl.style.left=((p.x+1)/2*W())+'px';c.lbl.style.top=((1-p.y)/2*H()-16)+'px';
+  });
+}
+const clock=new THREE.Clock();
+function loop(){
+  const dt=Math.min(clock.getDelta(),0.1);
+  if(playing){day+=dt*(+$('spd').value);if(day>=365)day-=365}
+  prev.copy(followTarget.position);
+  update();
+  if(follow){camera.position.add(followTarget.position.clone().sub(prev));controls.target.copy(followTarget.position)}
+  controls.update();
+  renderer.render(scene,camera);
+  placeLabels();
+  refreshInfo(false);
+  requestAnimationFrame(loop);
+}
+drawTexture();
+update();
+selectCountry(COUNTRIES[0],false);
+showPlanetInfo(PLANETS[2]);
+loop();
+
+const ray=new THREE.Raycaster();let down=null;
+renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
+renderer.domElement.addEventListener('pointerup',e=>{
+  if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;
+  const r=renderer.domElement.getBoundingClientRect();
+  ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);
+  const hit=ray.intersectObject(spin)[0];if(!hit||!hit.uv)return;
+  const lon=hit.uv.x*360-180,lat=hit.uv.y*180-90;
+  const inside=(p)=>{let ins=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const xi=p[i][0],yi=p[i][1],xj=p[j][0],yj=p[j][1];if(((yi>lat)!==(yj>lat))&&(lon<(xj-xi)*(lat-yi)/(yj-yi)+xi))ins=!ins}return ins};
+  const c=COUNTRIES.find(k=>[k.poly].concat(k.extra||[]).some(inside));
+  if(c)selectCountry(c,false);
+});
+
+const setPlay=p=>{playing=p;$('play').textContent=p?'إيقاف':'تشغيل'};
+$('play').onclick=()=>setPlay(!playing);
+$('follow').onclick=()=>{
+  const onEarth=follow&&followTarget===earthPos;
+  if(!onEarth){selectPlanet(PLANETS[2])}
+  else{follow=false;$('follow').classList.remove('on');controls.target.set(0,0,0);camera.position.copy(HOME)}};
+$('clbl').onclick=()=>{showCLabels=!showCLabels;$('clbl').classList.toggle('on',showCLabels);$('clbl').textContent=showCLabels?'إخفاء أسماء الدول عن الأرض':'إظهار أسماء الدول على الأرض'};
+$('plblb').onclick=()=>{showPLabels=!showPLabels;$('plblb').classList.toggle('on',showPLabels)};
+$('others').onclick=toggleOthers;
+$('ovt').onclick=()=>{const b=$('ovb'),h=b.style.display==='none';b.style.display=h?'block':'none';$('ovt').textContent=h?'إخفاء التحكم':'إظهار التحكم'};
+$('tilt').onclick=()=>{tiltDeg=tiltDeg>0?0:23.44;$('tilt').classList.toggle('on',tiltDeg>0);$('tilt').textContent=tiltDeg>0?'ميل المحور 23.4°':'بدون ميل (0°)';update();refreshInfo(true)};
+$('spd').oninput=()=>{$('spdv').textContent=(+$('spd').value).toFixed(1).replace('.0','')+' يوم/ثانية'};
+$('day').oninput=()=>{day=+$('day').value;update();refreshInfo(true)};
+$('lat').oninput=()=>{selected=null;markerLon=0;COUNTRIES.forEach(k=>{k.card.classList.remove('sel');k.lbl.classList.remove('sel')});drawTexture();setMarker();refreshInfo(true)};
+document.querySelectorAll('button[data-d]').forEach(b=>b.onclick=()=>{day=+b.dataset.d;setPlay(false);update();refreshInfo(true)});
+window.addEventListener('resize',()=>{renderer.setSize(W(),H());camera.aspect=W()/H();camera.updateProjectionMatrix()});
+})();
+</script>
+</body>
+</html>

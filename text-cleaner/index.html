@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منظف النص المنسوخ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet utility, like an airline ops desk tool — fast, exact, no decoration
+   IDEA: an x-ray of the copied line — the hidden characters made visible, then removed
+   PICTURE: the pasted text itself, with every tab and odd space drawn as a red mark
+   COLOUR and TYPE: white paper, near-black ink, one signal red for the hidden marks; Plex Arabic + Plex Mono
+   LAYOUT: one column, paste box → x-ray → clean result with a big copy button */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef0ec,#0f1113);--paper:light-dark(#fff,#191c1f);--ink:light-dark(#121417,#eef0f2);
+--mute:light-dark(#5d646c,#9aa2ab);--line:light-dark(#d9ddd6,#2b3035);--red:light-dark(#d7192d,#ff5d6c);
+--redbg:light-dark(#fde7e9,#3a1a1e);--ok:light-dark(#121417,#eef0f2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,14px)}
+h1{font-size:clamp(28px,4.5vw,40px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+.lead{color:var(--mute);margin:0 0 22px}
+kbd{font:600 13px "IBM Plex Mono",monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--paper)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.lab{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;margin-bottom:10px}
+.lab small{font-weight:400;color:var(--mute);font-size:14px}
+textarea{width:100%;min-height:120px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:12px;
+ font:16px/1.7 "IBM Plex Mono",monospace;background:transparent;color:inherit;direction:ltr;text-align:left}
+textarea:focus,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.xray{direction:ltr;text-align:left;font:16px/2 "IBM Plex Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;
+ padding:12px;border-radius:10px;background:var(--bg);min-height:56px}
+.xray .m{display:inline-block;background:var(--redbg);color:var(--red);border-radius:4px;padding:0 3px;margin:0 1px;font-weight:600;line-height:1.5}
+.xray .t{min-width:2.4em;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:var(--mute)}
+.legend b{color:var(--red);font:600 14px "IBM Plex Mono",monospace;background:var(--redbg);border-radius:4px;padding:0 4px;margin-inline-end:4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.chip{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:transparent;color:inherit;
+ font:600 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip code{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:isolate}
+.tog{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:15px}
+.tog input{width:20px;height:20px;accent-color:var(--red)}
+.out{direction:ltr;text-align:left;font:600 18px/1.8 "IBM Plex Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;
+ padding:14px;border:2px solid var(--ink);border-radius:10px;min-height:60px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.copy{min-height:48px;padding:0 26px;border:0;border-radius:10px;background:var(--red);color:#fff;font:700 17px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.ghost{min-height:48px;padding:0 18px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;font:600 15px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.stat{font-size:14px;color:var(--mute)}
+.stat b{color:var(--ink)}
+.toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:var(--paper);
+ padding:12px 22px;border-radius:30px;font-weight:600;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.note{font-size:13px;color:var(--mute);margin-top:6px}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:600px){.card{padding:14px}.out{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>منظف النص المنسوخ</h1>
+  <p class="lead">اضغط <kbd>Ctrl</kbd> + <kbd>V</kbd> بأي مكان بالصفحة: النص ينظف من التابات والمسافات الغريبة والرموز المخفية، وينسخ نظيف لحاله.</p>
+
+  <section class="card">
+    <div class="lab"><span>النص الأصلي</span><small>تكدر تكتب أو تعدل هنا مباشرة</small></div>
+    <textarea id="src" spellcheck="false" aria-label="النص الأصلي"></textarea>
+  </section>
+
+  <section class="card">
+    <div class="lab"><span>شنو جان مخفي بالنص</span><small id="found"></small></div>
+    <div class="xray" id="xray" aria-live="polite"></div>
+    <div class="legend">
+      <span><b>⇥</b>تاب (الفراغ الطويل)</span>
+      <span><b>⍽</b>مسافة غريبة (NBSP وأخواتها)</span>
+      <span><b>◆</b>رمز مخفي (اتجاه نص، عرض صفر)</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="lab"><span>النتيجة النظيفة</span></div>
+    <div class="opts" role="group" aria-label="الفاصل بين الأعمدة" id="seps"></div>
+    <div class="opts">
+      <label class="tog"><input type="checkbox" id="auto" checked> انسخ تلقائياً بعد اللصق</label>
+      <label class="tog"><input type="checkbox" id="empty" checked> احذف الأسطر الفارغة</label>
+    </div>
+    <div class="out" id="out"></div>
+    <div class="bar">
+      <button class="copy" id="copy">نسخ النتيجة</button>
+      <button class="ghost" id="clear">مسح</button>
+      <span class="stat" id="stat"></span>
+    </div>
+    <p class="note">الإعدادات تنحفظ بهذا المتصفح.</p>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const SAMPLE = "Item 1\tApples\t12\nItem\u00a02\tOranges\u200e\t30\n\t";
+const SEPS = [
+  {id:"space", label:"مسافة", v:" "},
+  {id:"pipe", label:"<code>|</code>", v:" | "},
+  {id:"dash", label:"<code>-</code>", v:" - "},
+  {id:"comma", label:"فارزة <code>,</code>", v:", "},
+  {id:"keep", label:"خليه تاب (لإكسل)", v:"\t"}
+];
+const INVIS = /[​-‏‪-‮⁠-⁩؜﻿­]/g;
+const ODD = /[   -   　\v\f]/;
+const GAP = /[ \t   -   　\v\f]*[\t   -   　\v\f][ \t   -   　\v\f]*/g;
+
+const $ = id => document.getElementById(id);
+const src = $("src"), out = $("out"), xray = $("xray");
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem("cleaner."+k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("cleaner."+k, JSON.stringify(v)); }catch(e){} }
+};
+let sep = store.get("sep", "space");
+$("auto").checked = store.get("auto", true);
+$("empty").checked = store.get("empty", true);
+
+function esc(s){ return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function clean(text){
+  const v = (SEPS.find(s => s.id === sep) || SEPS[0]).v;
+  let lines = text.replace(/\r\n?/g, "\n").split("\n").map(l =>
+    l.replace(INVIS, "").replace(/^\s+|\s+$/g, "").replace(GAP, v).replace(/ {2,}/g, " ")
+  );
+  if ($("empty").checked) lines = lines.filter(l => l !== "");
+  return lines.join("\n").replace(/^\n+|\n+$/g, "");
+}
+
+function count(text){
+  let t = 0, o = 0, i = 0;
+  for (const ch of text){
+    if (ch === "\t") t++;
+    else if (ODD.test(ch)) o++;
+    else if (INVIS.test(ch)) i++;
+    INVIS.lastIndex = 0;
+  }
+  return {t, o, i};
+}
+
+function xrayHtml(text){
+  let h = "";
+  for (const ch of text){
+    if (ch === "\t") h += '<span class="m t">⇥</span>';
+    else if (ODD.test(ch)) h += '<span class="m" title="U+' + ch.codePointAt(0).toString(16).toUpperCase().padStart(4,"0") + '">⍽</span>';
+    else if (/[​-‏‪-‮⁠-⁩؜﻿­]/.test(ch)) h += '<span class="m" title="U+' + ch.codePointAt(0).toString(16).toUpperCase().padStart(4,"0") + '">◆</span>';
+    else h += esc(ch);
+  }
+  return h || '<span style="color:var(--mute)">الصق نص حتى تشوف شنو بداخله</span>';
+}
+
+function render(){
+  const text = src.value;
+  const c = count(text);
+  const total = c.t + c.o + c.i;
+  xray.innerHTML = xrayHtml(text);
+  $("found").textContent = text ? (total ? total + " رمز مزعج" : "ماكو شي مخفي") : "";
+  const res = clean(text);
+  out.textContent = res;
+  $("stat").innerHTML = text ? "انشال: <b>" + c.t + "</b> تاب، <b>" + c.o + "</b> مسافة غريبة، <b>" + c.i + "</b> رمز مخفي" : "";
+  return res;
+}
+
+function drawSeps(){
+  $("seps").innerHTML = '<span class="stat" style="margin-inline-end:4px">الفاصل:</span>' +
+    SEPS.map(s => '<button class="chip" data-id="' + s.id + '" aria-pressed="' + (s.id === sep) + '">' + s.label + '</button>').join("");
+}
+
+let tt;
+function toast(msg){ const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 1800); }
+
+function copyOut(){
+  const v = out.textContent;
+  if (!v) { toast("ماكو شي ينسخ"); return; }
+  navigator.clipboard.writeText(v).then(() => toast("انسخ نظيف ✓"), () => {
+    const r = document.createRange(); r.selectNodeContents(out);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    toast("ظللته لك، اضغط Ctrl + C");
+  });
+}
+
+document.addEventListener("paste", e => {
+  const text = e.clipboardData && e.clipboardData.getData("text/plain");
+  if (text == null) return;
+  e.preventDefault();
+  src.value = text;
+  render();
+  if ($("auto").checked) copyOut();
+});
+
+src.addEventListener("input", render);
+$("seps").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  sep = b.dataset.id; store.set("sep", sep); drawSeps(); render();
+});
+$("auto").addEventListener("change", e => store.set("auto", e.target.checked));
+$("empty").addEventListener("change", e => { store.set("empty", e.target.checked); render(); });
+$("copy").addEventListener("click", copyOut);
+$("clear").addEventListener("click", () => { src.value = ""; render(); src.focus(); });
+
+src.value = SAMPLE;
+drawSeps();
+render();
+}
+</script>
+</body>
+</html>

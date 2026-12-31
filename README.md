@@ -1,0 +1,38 @@
+# المختبر التفاعلي | Interactive Lab
+
+Interactive simulators and tools in Arabic, collected in one gallery.
+
+**Open the gallery:** https://hassansadiq44-coder.github.io/interactive-lab/
+
+## محاكيات ثلاثية الأبعاد | 3D simulators
+
+- [Four-cylinder engine](https://hassansadiq44-coder.github.io/interactive-lab/four-cylinder-engine/): محرك 4 سلندر. شوف المحرك من الداخل: الأشواط الأربعة والقطع بأسمائها.
+- [Automatic gearbox](https://hassansadiq44-coder.github.io/interactive-lab/automatic-gearbox/): الگير الأوتوماتيكي. شلون ينتقل العزم وتتبدل السرعات داخل الگير.
+- [Self-priming water pump](https://hassansadiq44-coder.github.io/interactive-lab/water-pump/): ماطور الماي. شلون يسحب الماطور الماي ويرفع ضغطه.
+- [Cinematic house](https://hassansadiq44-coder.github.io/interactive-lab/house-cinematic/): البيت السينمائي. بيت 7.5 × 20 متر، من الشروق لليل، ويا تصميم مقترح.
+- [Walk-through house model](https://hassansadiq44-coder.github.io/interactive-lab/house-model/): مجسم البيت. مجسم ومخطط تتمشى بيه غرفة غرفة.
+
+## علوم وتقنية | Science and technology
+
+- [Astronomy guide](https://hassansadiq44-coder.github.io/astronomy-guide/): الدليل الفلكي التفاعلي. دليل ثلاثي الأبعاد من القمر للنسبية.
+- [Cinematic Earth and Moon](https://hassansadiq44-coder.github.io/interactive-lab/astronomy-cinematic/): الأرض والقمر، بشكل سينمائي. تجربة واقعية للأرض والقمر بصور ناسا.
+- [Day, night and seasons](https://hassansadiq44-coder.github.io/interactive-lab/solar-system-seasons/): الليل والنهار والفصول. اختار دولة وشوف ليش تتغير الفصول.
+- [Inside a 2 nm chip](https://hassansadiq44-coder.github.io/interactive-lab/inside-a-chip/): داخل معالج 2 نانومتر. رحلة بالمقاييس من المتر إلى الذرة.
+- [Math reference](https://hassansadiq44-coder.github.io/math-reference/): مرجع الرياضيات التفاعلي. من المتوسط إلى لابلاس، ويا مختبرات تغيّر قيمها.
+
+## من الصخرة إلى الذكاء | From rock to AI, in three parts
+
+- [The journey](https://hassansadiq44-coder.github.io/interactive-lab/rock-to-ai/): 1. من الصخرة إلى الذكاء. رحلة الإنسان ويا عناصر الأرض عبر العصور.
+- [The industry tree](https://hassansadiq44-coder.github.io/interactive-lab/industry-tree/): 2. شجرة الصناعة. ادمج المواد واكتشف 54 اختراع.
+- [Take it apart](https://hassansadiq44-coder.github.io/interactive-lab/take-it-apart/): 3. فكّك أي شيء. فكّك جهاز حديث وتتبّع قطعه لعناصرها.
+
+## ألعاب وأدوات | Games and tools
+
+- [Domino trainer](https://hassansadiq44-coder.github.io/domino-trainer/): مدرّب الدومينو الرباعي. العب، اقرأ كل نزلة، وتعلّم تحسبها.
+- [Pasted-text cleaner](https://hassansadiq44-coder.github.io/interactive-lab/text-cleaner/): منظف النص المنسوخ. يشيل الرموز والمسافات المخفية من النص.
+
+## Run it
+
+Plain HTML and JavaScript with no build step. Open any folder's `index.html` in a modern browser. The 3D pages load Three.js from a CDN, so they need an internet connection. The Earth and Moon images in the cinematic page come from NASA.
+
+Designed and directed by Hasan Sadeq Kadhim, built with AI tools.
