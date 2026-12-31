@@ -19,6 +19,7 @@ Interactive simulators and tools in Arabic, collected in one gallery.
 - [Cinematic Earth and Moon](https://hassansadiq44-coder.github.io/interactive-lab/astronomy-cinematic/): الأرض والقمر، بشكل سينمائي. تجربة واقعية للأرض والقمر بصور ناسا.
 - [Day, night and seasons](https://hassansadiq44-coder.github.io/interactive-lab/solar-system-seasons/): الليل والنهار والفصول. اختار دولة وشوف ليش تتغير الفصول.
 - [Nano Lab, inside a 2 nm chip](https://hassansadiq44-coder.github.io/interactive-lab/inside-a-chip/): مختبر النانو. رحلة من المتر إلى الذرة، ومجسم ترانزستور واختبار.
+- [Mada, your brain vs the world](https://hassansadiq44-coder.github.io/interactive-lab/mada-brain/): مَدى. خمس محطات تقارن إشارات دماغك برسائل العالم، ويا المصادر.
 - [Evolution lab](https://hassansadiq44-coder.github.io/interactive-lab/evolution-lab/): رحلة التطوّر. 12 فصلاً تفاعلياً بالتاريخ الطبيعي، ويا المصادر العلمية.
 - [Madar, Arabic language encyclopedia](https://hassansadiq44-coder.github.io/interactive-lab/madar-arabic/): مَدار العربية. 96 درساً بالنحو والبلاغة والشعر، ويا تدريبات تفاعلية.
 - [Math reference](https://hassansadiq44-coder.github.io/math-reference/): مرجع الرياضيات التفاعلي. من المتوسط إلى لابلاس، ويا مختبرات تغيّر قيمها.
@@ -41,6 +42,13 @@ Interactive simulators and tools in Arabic, collected in one gallery.
 - [Pasted-text cleaner](https://hassansadiq44-coder.github.io/interactive-lab/text-cleaner/): منظف النص المنسوخ. يشيل الرموز والمسافات المخفية من النص.
 - [Domino score](https://hassansadiq44-coder.github.io/interactive-lab/domino-score/): دومينو سكور. دفتر نتائج للدومينو، يجمع نقاط الفريقين جولة بجولة.
 - [Session Keeper](https://hassansadiq44-coder.github.io/interactive-lab/session-keeper/): حارس الجلسة. إضافة كروم تحافظ على تسجيل دخولك بالمواقع.
+
+## تنزيل لأندرويد | Android APK downloads
+
+- [Daftari](https://hassansadiq44-coder.github.io/interactive-lab/apk/daftari.apk): دفتري
+- [Family adventures](https://hassansadiq44-coder.github.io/interactive-lab/apk/family-adventures.apk): مغامرات العائلة الكريمة
+- [Roaa and Kazim](https://hassansadiq44-coder.github.io/interactive-lab/apk/roaa-kazim.apk): مغامرات رؤى وكاظم
+- [Yalla Humam](https://hassansadiq44-coder.github.io/interactive-lab/apk/yalla-humam.apk): يلا هُمام
 
 ## Run it
 
