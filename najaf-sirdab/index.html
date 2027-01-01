@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سرداب النجف</title>
+<link rel="stylesheet" href="cairo.css">
+<style>
+:root{color-scheme:dark;--ink:#f5f0e6;--dim:#bdb5a6;--line:rgba(255,240,214,.17);--ac:#6fc7d6;--pane:rgba(18,13,9,.78)}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--ink);font:16px/1.55 Cairo,Tahoma,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+header{position:fixed;top:0;right:0;left:0;padding:12px 16px 34px;background:linear-gradient(#000b,#0005 60%,#0000);pointer-events:none}
+h1{margin:0;font-size:28px;line-height:1.2;font-weight:700}#sub{margin:2px 0 0;color:#ddd5c6;font-size:15px;max-width:44ch;min-height:1.5em}
+#mute{float:left;pointer-events:auto;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:rgba(18,13,9,.55);display:grid;place-items:center}#mute svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#mute[aria-pressed=true]{background:var(--ac);color:#06181c}
+#pane{position:fixed;bottom:0;right:0;left:0;padding:6px 14px 10px;background:var(--pane);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);max-height:60vh;overflow-y:auto}
+#tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+#tabs button{font-size:15px;color:var(--dim);border-bottom:2px solid transparent;padding:0 2px}#tabs [aria-selected=true]{color:var(--ink);border-color:var(--ac);font-weight:700}
+#card{margin:8px 0 0;font-size:15px;line-height:1.5}#card b{color:var(--ac)}
+#ctl{display:flex;align-items:center;gap:12px;margin-top:6px}#ctl label{flex:1}#ctl span{display:flex;justify-content:space-between;gap:10px;font-size:15px}#sv{font-weight:700;color:var(--ac);text-align:end}
+#play{flex:none;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}#play svg{width:18px;height:18px;fill:currentColor}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--ac);direction:ltr}
+.chips{display:flex;gap:6px;margin-top:6px}.chips button{flex:1;border:1px solid var(--line);border-radius:10px;font-size:14px;padding:0 4px;line-height:1.3}.chips [aria-pressed=true]{border-color:var(--ac);color:var(--ac);font-weight:700}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.row button{border:1px solid var(--line);border-radius:10px;font-size:15px;padding:0 4px;min-height:44px}.row [aria-pressed=true],.row [aria-expanded=true]{background:rgba(255,240,214,.16)}#ba[aria-pressed=true]{background:var(--ink);color:#120d09;font-weight:700}
+.box{padding-top:10px}[hidden]{display:none!important}
+.fx{display:flex;width:100%;align-items:center;gap:12px;text-align:start;border-bottom:1px solid var(--line);padding:7px 0;line-height:1.4}
+.fx i{flex:none;width:38px;height:22px;border-radius:11px;background:#4a4239;position:relative}.fx i::after{content:"";position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:right .15s}.fx[aria-pressed=true] i{background:#2f8fa0}.fx[aria-pressed=true] i::after{right:19px}
+.fx b{font-weight:700;font-size:15px}.fx small{display:block;color:var(--dim);font-size:14px}
+#facts p{margin:0 0 8px;font-size:15px}#facts .n{color:var(--dim)}#facts h2{font-size:16px;margin:12px 0 4px}#facts a{color:var(--ac)}
+#lg{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:6px}#lg i{flex:1;height:8px;border-radius:4px;background:linear-gradient(to right,#1a55ff,#06c6f2 27%,#ffcc2e 50%,#ff6b0d 72%,#ff1408)}
+#ch{margin-top:6px}#ch svg{display:block;width:100%;height:auto}#ch text{font-family:Cairo;fill:#d6cdbd;font-size:11px}
+#lb{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+#lb button,#lb output{position:absolute;top:0;left:0;min-height:0;padding:3px 7px;font-size:13px;line-height:1.3;white-space:nowrap;background:rgba(18,13,9,.72);border-radius:6px}#lb button{pointer-events:auto}#lb button::after{content:"";position:absolute;inset:-8px -4px}#lb .s{background:var(--ac);color:#06181c;font-weight:700}#lb output{font-weight:700;border:1px solid var(--line)}
+#joy{position:fixed;width:120px;height:120px;border-radius:50%;background:rgba(18,13,9,.4);border:1px solid rgba(255,240,214,.35);touch-action:none;left:16px}#joy i{position:absolute;inset:35px;border-radius:50%;background:rgba(255,246,230,.88)}
+#ph{position:fixed;right:0;left:0;bottom:0;padding:12px 16px 16px;background:var(--pane);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}#ph p{margin:0 0 6px;font-size:15px}#ph label{display:block;font-size:15px}#ph .row,#shot .row{grid-template-columns:1fr 1fr}#phs{background:var(--ac)!important;color:#06181c;font-weight:700}
+#shot{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;padding:14px;gap:10px}#shot img{flex:1;min-height:0;object-fit:contain;-webkit-touch-callout:default}#shot p{margin:0;text-align:center}#shot a{display:grid;place-items:center;min-height:44px;border-radius:10px;background:var(--ac);color:#06181c;font-weight:700;text-decoration:none}
+#plan{position:fixed;inset:0;background:#15100b;display:flex;flex-direction:column}#plh{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap-reverse;padding:10px 12px;border-bottom:1px solid var(--line)}.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow-x:auto}.seg button{padding:0 9px;font-size:14px;color:var(--dim);white-space:nowrap}.seg [aria-pressed=true]{background:var(--ink);color:#120d09;font-weight:700}#plx{border:1px solid var(--line);border-radius:10px;padding:0 14px}
+#pls{flex:1;min-height:0;padding:8px}#pls svg{width:100%;height:100%}#pls svg{direction:ltr}#pls text{font-family:Cairo;fill:#f5f0e6;text-anchor:middle}
+#load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#000;padding:20px}#load p{margin:6px 0;color:var(--dim)}#load strong{font-size:32px;line-height:1.2}
+body.clean header,body.clean #pane,body.clean #lb,body.clean #joy{display:none}
+@media(min-width:900px){#pane{left:auto;top:0;width:390px;max-height:none;border-top:0;border-left:1px solid var(--line);padding:16px 18px}header{right:390px;padding:20px 26px 46px}h1{font-size:40px}#pls{padding:20px}}
+@media(max-height:480px){h1{font-size:22px}#sub{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="gl" aria-label="بيت نجفي تراثي بسراديبه، ثلاثي الأبعاد"></canvas>
+<div id="lb"></div>
+<header><button id="mute" aria-pressed="false" aria-label="شغّل الصوت"></button><h1>سرداب النجف</h1><p id="sub"></p></header>
+<section id="pane">
+<div id="tabs" role="tablist"></div><p id="card" hidden></p>
+<div id="ch" hidden></div>
+<div id="ctl"><button id="play" aria-label="تشغيل"></button><label for="rng"><span><em id="sn" style="font-style:normal"></em><b id="sv"></b></span><input type="range" id="rng" min="0" max="1" step="0.0005"></label></div>
+<div id="lg" hidden><span>حار 46°</span><i></i><span>بارد 24°</span></div>
+<div class="chips" id="jump" hidden></div><div class="chips" id="date" hidden><button id="auto" aria-pressed="false" hidden>جولة تلقائية</button><button data-d="196" aria-pressed="true">15 تموز</button><button data-d="0" aria-pressed="false">اليوم</button></div>
+<div class="row"><button id="nm" aria-pressed="false">الأسماء</button><button id="ba" aria-pressed="false">قبل</button><button id="bin" aria-expanded="false" aria-controls="facts">الشرح</button><button id="bfx" aria-expanded="false" aria-controls="fx">التقنيات</button><button id="bpl">المخطط</button><button id="bph">صورة</button></div>
+<div class="box" id="fx" hidden></div><div class="box" id="facts" hidden></div>
+</section>
+<div id="joy" hidden aria-label="عصا المشي"><i></i></div>
+<div id="ph" hidden><p>دوس على الشي اللي تريده واضح</p><label><span>قوة الغباش</span><input type="range" id="phr" min="0" max="1" step="0.01" value="0.4"></label><div class="row"><button id="phx">رجوع</button><button id="phs">خذ الصورة</button></div></div>
+<div id="shot" hidden><img id="shi" alt="لقطة من البيت"><p>اضغط مطوّل على الصورة حتى تحفظها</p><div class="row"><a id="shd" download="سرداب النجف.jpg">نزّل الصورة</a><button id="shx">رجوع</button></div></div>
+<div id="plan" hidden role="dialog" aria-label="المخطط بالقياسات"><div id="plh"><div class="seg" id="plg"></div><button id="plx">رجوع</button></div><div id="pls"></div></div>
+<div id="load"><div><strong>سرداب النجف</strong><p id="lt">يبني البيت ويحفر السراديب</p></div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="shaders.js"></script>
+<script src="textures.js"></script>
+<script src="thermal.js"></script>
+<script src="sound.js"></script>
+<script src="house.js"></script>
+<script src="bake.js"></script>
+<script src="app.js"></script>
+</body></html>
