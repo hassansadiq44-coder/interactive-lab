@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بيت أبو رسول</title>
+<link rel="stylesheet" href="cairo.css">
+<style>
+:root{color-scheme:dark;--ink:#f3f1ec;--dim:#b4bac4;--line:rgba(255,255,255,.16);--ice:#ffb45e;--pane:rgba(9,11,15,.74)}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--ink);font:16px/1.55 Cairo,Tahoma,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+header{position:fixed;top:0;right:0;left:0;padding:14px 16px 40px;background:linear-gradient(#000c,#0006 60%,#0000);pointer-events:none}
+h1{margin:0;font-size:32px;line-height:1.15;font-weight:700}#sub{margin:4px 0 0;color:var(--dim);font-size:15px;max-width:46ch}
+#pane{position:fixed;bottom:0;right:0;left:0;padding:8px 14px 12px;background:var(--pane);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);max-height:58vh;overflow-y:auto}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+#tabs button{font-size:15px;color:var(--dim);border-bottom:2px solid transparent;padding:0 2px}#tabs [aria-selected=true]{color:var(--ink);border-color:var(--ice);font-weight:700}
+#sl{display:block;margin-top:8px}#sl span{display:flex;justify-content:space-between;gap:10px;font-size:15px}#sl b{font-weight:700;color:var(--ice);text-align:end}
+input[type=range]{width:100%;height:34px;margin:0;accent-color:var(--ice);direction:ltr}
+.row{display:flex;gap:8px}.row button{flex:1;border:1px solid var(--line);border-radius:10px;font-size:15px;padding:0 8px}
+#ba[aria-pressed=true]{background:var(--ink);color:#0a0c10;font-weight:700}
+.more[aria-expanded=true]{background:rgba(255,255,255,.14)}
+.box{padding-top:10px}.box[hidden],#nm[hidden]{display:none}
+.fx{display:flex;width:100%;align-items:center;gap:12px;text-align:start;border-bottom:1px solid var(--line);padding:7px 0;line-height:1.4}
+.fx i{flex:none;width:38px;height:22px;border-radius:11px;background:#3a3f48;position:relative}.fx i::after{content:"";position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:right .15s}
+.fx[aria-pressed=true] i{background:#b8701c}.fx[aria-pressed=true] i::after{right:19px}
+.fx b{font-weight:700;font-size:15px}.fx small{display:block;color:var(--dim);font-size:14px}
+#facts p{margin:0 0 8px;font-size:15px}#facts .n{color:var(--dim);font-size:14px}
+#hs{float:left;display:flex;pointer-events:auto;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:rgba(9,11,15,.5)}#hs button{padding:0 12px;font-size:15px;color:var(--dim)}#hs [aria-pressed=true]{background:var(--ink);color:#0a0c10;font-weight:700}
+#sub{min-height:1.5em}#ctl{display:flex;align-items:center;gap:12px}#ctl label{flex:1}#play{flex:none;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}#play svg{width:18px;height:18px;fill:currentColor}
+#cy{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:9px}#cy div{border-radius:8px;padding:3px 4px;text-align:center;font-size:14px;line-height:1.35;color:#fff;transition:background .12s}#cy b{display:block;font-weight:700}
+#card{margin:10px 0 2px;font-size:15px;line-height:1.5}#card b{color:var(--ice);font-weight:700}#card span{color:var(--dim)}
+.row{margin-top:4px}.row button{padding:0 4px}.row #nm[aria-pressed=true]{background:rgba(255,255,255,.14)}
+#lb{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#lb button{position:absolute;top:0;left:0;pointer-events:auto;min-height:0;padding:4px 7px;font-size:13px;line-height:1.25;white-space:nowrap;background:rgba(9,11,15,.66);border-radius:6px}#lb button::after{content:"";position:absolute;inset:-7px -3px}#lb .s{background:var(--ice);color:#160a02;font-weight:700}
+#load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#000;padding:20px}#load p{margin:6px 0;color:var(--dim)}#load strong{font-size:32px;line-height:1.2}
+#more{display:grid;grid-template-columns:1fr 1fr;gap:8px}#more[hidden]{display:none}#more button{border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:start;line-height:1.35}#more b{display:block;font-size:15px}#more small{display:block;color:var(--dim);font-size:13px}#more button:disabled{opacity:.55;cursor:default}#more [aria-pressed=true]{border-color:var(--ice)}
+#joy{position:fixed;width:124px;height:124px;border-radius:50%;background:rgba(9,11,15,.42);border:1px solid rgba(255,255,255,.35);touch-action:none;left:18px}#joy i{position:absolute;inset:36px;border-radius:50%;background:rgba(255,255,255,.85)}
+#ph,#aro{position:fixed;right:0;left:0;bottom:0;padding:12px 16px 16px;background:var(--pane);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}#ph p,#aro p{margin:0 0 6px;font-size:15px}#ph label{display:block;font-size:15px}#phs{background:var(--ice)!important;color:#160a02;font-weight:700}
+#shot{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;padding:14px;gap:10px}#shot img{flex:1;min-height:0;object-fit:contain;-webkit-touch-callout:default}#shot p{margin:0;text-align:center}#shot a{flex:1;display:grid;place-items:center;min-height:44px;border-radius:10px;background:var(--ice);color:#160a02;font-weight:700;text-decoration:none}
+#plt{margin:0;padding:8px 14px 0;color:var(--dim);font-size:14px}@media(min-width:660px){#plt{display:none}}#plan{position:fixed;inset:0;background:#0d1116;display:flex;flex-direction:column}#plh{display:flex;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line)}.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button,#plx{padding:0 16px}#plx{border:1px solid var(--line);border-radius:10px}.seg [aria-pressed=true]{background:var(--ink);color:#0a0c10;font-weight:700}#pls{flex:1;overflow:auto;padding:10px 6px 30px}#pls svg{display:block;margin:auto;width:100%;max-width:900px;min-width:620px;height:auto}#plan text{fill:#f3f1ec;font-family:Cairo,Tahoma,sans-serif;text-anchor:middle}
+#shot[hidden],#plan[hidden],#ph[hidden],#aro[hidden],#joy[hidden],#shd[hidden]{display:none}
+body.clean header,body.clean #pane,body.clean #lb,body.clean #joy{display:none}
+@media(min-width:900px){#pane{left:auto;top:0;width:390px;max-height:none;border-top:0;border-inline-end:0;border-left:1px solid var(--line);padding:18px}header{right:390px;padding:22px 28px 50px}h1{font-size:42px}}
+@media(max-height:480px){h1{font-size:24px}#sub{display:none}}
+</style></head><body>
+<canvas id="gl" aria-label="مجسم بيت أبو رسول ثلاثي الأبعاد"></canvas>
+<div id="lb"></div>
+<header><h1 id="ttl">بيت أبو رسول</h1><p id="sub"></p></header>
+<section id="pane">
+<div id="tabs" role="tablist"></div>
+<p id="card" hidden></p><div id="ctl"><button id="play" aria-label="تشغيل أو توقيف"></button><label id="sl" for="rng"><span><em id="sn" style="font-style:normal"></em><b id="sv"></b></span><input type="range" id="rng" min="0" max="1" step="0.0005"></label></div>
+<div class="row"><button id="nm" aria-pressed="false">الأسماء</button><button id="ba" aria-pressed="false">قبل</button><button class="more" id="bfx" aria-expanded="false" aria-controls="fx">التقنيات</button><button class="more" id="bin" aria-expanded="false" aria-controls="facts">الشرح</button><button class="more" id="bmo" aria-expanded="false" aria-controls="more">المزيد</button></div>
+<div class="box" id="more" hidden><button id="mfw"><b>مشي حر</b><small>امشي وين ما تريد بالبيت كله</small></button><button id="mpl"><b>المخطط</b><small>الطابقين بالقياسات</small></button><button id="mph"><b>صورة</b><small>غبّش الخلفية واحفظ لقطة</small></button><button id="mar"><b>على الطاولة</b><small id="arn">البيت مصغّر گدامك بالكاميرا</small></button></div>
+<div class="box" id="fx" hidden></div><div class="box" id="facts" hidden></div>
+</section>
+<div id="joy" hidden aria-label="عصا المشي"><i></i></div>
+<div id="ph" hidden><p id="phh">دوس على الشي اللي تريده واضح</p><label><span>قوة الغباش</span><input type="range" id="phr" min="0" max="1" step="0.01" value="0.45"></label><div class="row"><button id="phx">رجوع</button><button id="phs">خذ الصورة</button></div></div>
+<div id="shot" hidden><img id="shi" alt="لقطة من البيت"><p id="sht"></p><div class="row"><a id="shd" download="بيت أبو رسول.jpg" hidden>نزّل الصورة</a><button id="shx">رجوع</button></div></div>
+<div id="plan" hidden role="dialog" aria-label="المخطط"><div id="plh"><div class="seg"><button data-l="0" aria-pressed="true">الأرضي</button><button data-l="1" aria-pressed="false">الثاني</button><button data-l="2" aria-pressed="false">الثالث</button></div><button id="plx">رجوع</button></div><p id="plt">اسحب المخطط يمين ويسار حتى تشوفه كله</p><div id="pls"></div></div>
+<div id="aro" hidden><p id="art">حرّك الموبايل على الطاولة لحد ما تطلع الدائرة، وبعدها دوس</p><div class="row"><button data-z="50">1:50</button><button data-z="25">1:25</button><button data-z="10">1:10</button><button data-z="1">حقيقي</button><button id="arx">رجوع</button></div></div>
+<div id="load"><div><strong>بيت أبو رسول</strong><p id="lt">يبني البيت ويفرشه</p></div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="shaders.js"></script>
+<script src="data.js"></script>
+<script src="textures.js"></script>
+<script src="layout.js"></script>
+<script src="house.js"></script>
+<script src="bake-corner.js"></script>
+<script src="app.js"></script>
+</body></html>

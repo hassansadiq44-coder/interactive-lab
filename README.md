@@ -11,6 +11,7 @@ Interactive simulators and tools in Arabic, collected in one gallery.
 - [Automatic gearbox](https://hassansadiq44-coder.github.io/interactive-lab/automatic-gearbox/): الگير الأوتوماتيكي. شلون ينتقل العزم وتتبدل السرعات داخل الگير.
 - [Self-priming water pump](https://hassansadiq44-coder.github.io/interactive-lab/water-pump/): ماطور الماي. شلون يسحب الماطور الماي ويرفع ضغطه.
 - [Cinematic house](https://hassansadiq44-coder.github.io/interactive-lab/house-cinematic/): البيت السينمائي. بيت 7.5 × 20 متر: من الشروق لليل، ومشي حر بالغرف، ومخطط بالقياسات، ووضع تصوير، والبيت على طاولتك بالكاميرا.
+- [Abu Rasoul's house](https://hassansadiq44-coder.github.io/interactive-lab/abu-rasoul-house/): بيت أبو رسول. بيت ركن 380 متر مربع بثلاث طوابق: مشي حر بالغرف والسطوح، درجين وبيتونتين، وكيربي، ومخطط بالقياسات.
 
 ## علوم وتقنية | Science and technology
 
