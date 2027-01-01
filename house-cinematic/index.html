@@ -32,6 +32,13 @@ input[type=range]{width:100%;height:34px;margin:0;accent-color:var(--ice);direct
 #lb{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #lb button{position:absolute;top:0;left:0;pointer-events:auto;min-height:0;padding:4px 7px;font-size:13px;line-height:1.25;white-space:nowrap;background:rgba(9,11,15,.66);border-radius:6px}#lb button::after{content:"";position:absolute;inset:-7px -3px}#lb .s{background:var(--ice);color:#160a02;font-weight:700}
 #load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#000;padding:20px}#load p{margin:6px 0;color:var(--dim)}#load strong{font-size:32px;line-height:1.2}
+#more{display:grid;grid-template-columns:1fr 1fr;gap:8px}#more[hidden]{display:none}#more button{border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:start;line-height:1.35}#more b{display:block;font-size:15px}#more small{display:block;color:var(--dim);font-size:13px}#more button:disabled{opacity:.55;cursor:default}#more [aria-pressed=true]{border-color:var(--ice)}
+#joy{position:fixed;width:124px;height:124px;border-radius:50%;background:rgba(9,11,15,.42);border:1px solid rgba(255,255,255,.35);touch-action:none;left:18px}#joy i{position:absolute;inset:36px;border-radius:50%;background:rgba(255,255,255,.85)}
+#ph,#aro{position:fixed;right:0;left:0;bottom:0;padding:12px 16px 16px;background:var(--pane);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}#ph p,#aro p{margin:0 0 6px;font-size:15px}#ph label{display:block;font-size:15px}#phs{background:var(--ice)!important;color:#160a02;font-weight:700}
+#shot{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;padding:14px;gap:10px}#shot img{flex:1;min-height:0;object-fit:contain;-webkit-touch-callout:default}#shot p{margin:0;text-align:center}#shot a{flex:1;display:grid;place-items:center;min-height:44px;border-radius:10px;background:var(--ice);color:#160a02;font-weight:700;text-decoration:none}
+#plan{position:fixed;inset:0;background:#0d1116;display:flex;flex-direction:column}#plh{display:flex;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line)}.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button,#plx{padding:0 16px}#plx{border:1px solid var(--line);border-radius:10px}.seg [aria-pressed=true]{background:var(--ink);color:#0a0c10;font-weight:700}#pls{flex:1;overflow:auto;padding:10px 6px 30px}#pls svg{display:block;margin:auto;width:100%;max-width:560px;height:auto}#plan text{fill:#f3f1ec;font-family:Cairo,Tahoma,sans-serif;text-anchor:middle}
+#shot[hidden],#plan[hidden],#ph[hidden],#aro[hidden],#joy[hidden],#shd[hidden]{display:none}
+body.clean header,body.clean #pane,body.clean #lb,body.clean #joy{display:none}
 @media(min-width:900px){#pane{left:auto;top:0;width:390px;max-height:none;border-top:0;border-inline-end:0;border-left:1px solid var(--line);padding:18px}header{right:390px;padding:22px 28px 50px}h1{font-size:42px}}
 @media(max-height:480px){h1{font-size:24px}#sub{display:none}}
 </style></head><body>
@@ -41,9 +48,15 @@ input[type=range]{width:100%;height:34px;margin:0;accent-color:var(--ice);direct
 <section id="pane">
 <div id="tabs" role="tablist"></div>
 <p id="card" hidden></p><div id="ctl"><button id="play" aria-label="تشغيل أو توقيف"></button><label id="sl" for="rng"><span><em id="sn" style="font-style:normal"></em><b id="sv"></b></span><input type="range" id="rng" min="0" max="1" step="0.0005"></label></div>
-<div class="row"><button id="nm" aria-pressed="false">الأسماء</button><button id="ba" aria-pressed="false">قبل</button><button class="more" id="bfx" aria-expanded="false" aria-controls="fx">التقنيات</button><button class="more" id="bin" aria-expanded="false" aria-controls="facts">الشرح</button></div>
+<div class="row"><button id="nm" aria-pressed="false">الأسماء</button><button id="ba" aria-pressed="false">قبل</button><button class="more" id="bfx" aria-expanded="false" aria-controls="fx">التقنيات</button><button class="more" id="bin" aria-expanded="false" aria-controls="facts">الشرح</button><button class="more" id="bmo" aria-expanded="false" aria-controls="more">المزيد</button></div>
+<div class="box" id="more" hidden><button id="mfw"><b>مشي حر</b><small>امشي وين ما تريد بالبيت كله</small></button><button id="mpl"><b>المخطط</b><small>الطابقين بالقياسات</small></button><button id="mph"><b>صورة</b><small>غبّش الخلفية واحفظ لقطة</small></button><button id="mar"><b>على الطاولة</b><small id="arn">البيت مصغّر گدامك بالكاميرا</small></button></div>
 <div class="box" id="fx" hidden></div><div class="box" id="facts" hidden></div>
 </section>
+<div id="joy" hidden aria-label="عصا المشي"><i></i></div>
+<div id="ph" hidden><p id="phh">دوس على الشي اللي تريده واضح</p><label><span>قوة الغباش</span><input type="range" id="phr" min="0" max="1" step="0.01" value="0.45"></label><div class="row"><button id="phx">رجوع</button><button id="phs">خذ الصورة</button></div></div>
+<div id="shot" hidden><img id="shi" alt="لقطة من البيت"><p id="sht"></p><div class="row"><a id="shd" download="البيت السينمائي.jpg" hidden>نزّل الصورة</a><button id="shx">رجوع</button></div></div>
+<div id="plan" hidden role="dialog" aria-label="المخطط"><div id="plh"><div class="seg"><button data-l="0" aria-pressed="true">الأرضي</button><button data-l="1" aria-pressed="false">الثاني</button></div><button id="plx">رجوع</button></div><div id="pls"></div></div>
+<div id="aro" hidden><p id="art">حرّك الموبايل على الطاولة لحد ما تطلع الدائرة، وبعدها دوس</p><div class="row"><button data-z="50">1:50</button><button data-z="25">1:25</button><button data-z="10">1:10</button><button data-z="1">حقيقي</button><button id="arx">رجوع</button></div></div>
 <div id="load"><div><strong>البيت السينمائي</strong><p id="lt">يبني البيت ويفرشه</p></div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script src="shaders.js"></script>
@@ -51,5 +64,7 @@ input[type=range]{width:100%;height:34px;margin:0;accent-color:var(--ice);direct
 <script src="textures.js"></script>
 <script src="layout.js"></script>
 <script src="house.js"></script>
+<script src="bake-real.js"></script>
+<script src="bake-best.js"></script>
 <script src="app.js"></script>
 </body></html>
